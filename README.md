@@ -1,6 +1,6 @@
 # Alexios Papaioannou’s portfolio
 
-The public portfolio brings together ten independent websites, a collection of decision tools, Cloudflare deployments and implementation case studies.
+The portfolio opens with three applied AI case studies and a working [PromptGrade lab](https://alexios-portfolio.pages.dev/#prompt-lab). It also includes ten independent websites, decision tools, Cloudflare deployments and three engineering case studies.
 
 **[Open the portfolio](https://alexios-portfolio.pages.dev/) · [Browse the project atlas](https://alexios-portfolio.pages.dev/projects)**
 
@@ -41,6 +41,10 @@ bun run build
 The featured work, main websites, project descriptions, contact links and case studies live in [portfolio.ts](src/data/portfolio.ts). Each main website has a destination, a reader task and a matching image. Optimized website artwork lives in [public/network](public/network). Historical repository and Pages records live separately in [inventory.ts](src/data/inventory.ts).
 
 The homepage renders the main website links on the server. Visitors can filter the collection, preview a project, or open its website directly. The searchable atlas is available at **/projects**, and case studies have permanent **/work/** routes.
+
+## Interactive prompt lab
+
+The [local evaluator](src/lib/promptScore.ts) uses the scoring portion of [PromptGrade v2](https://github.com/douphealth/neural-prompt-coach/blob/1af14baff885dd8eb8fd8f0742a22c5276b4efb6/src/lib/promptAnalyzer.ts). It checks eight structural dimensions without storing or transmitting prompt text. A score describes prompt structure, not the truth of a model response. When updating the rubric, keep the linked [scoring report](https://github.com/douphealth/neural-prompt-coach/blob/1af14baff885dd8eb8fd8f0742a22c5276b4efb6/docs/scoring-consistency.md), examples and [regression tests](src/test/applied-ai.test.tsx) aligned.
 
 ## Deployment
 

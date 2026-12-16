@@ -15,10 +15,10 @@ export function PortfolioIntro() {
     setActive((current) => (current + direction + features.length) % features.length);
 
   return (
-    <section className="studio-hero" aria-labelledby="intro-title">
-      <div className="studio-stage" role="region" aria-label="Featured projects">
+    <section className="photo-strip" aria-label="More projects in pictures">
+      <div className="wrap photo-inner" role="region" aria-label="Featured projects">
         <a
-          className="studio-photo"
+          className="photo-frame"
           href={feature.url}
           target="_blank"
           rel="noreferrer"
@@ -30,69 +30,31 @@ export function PortfolioIntro() {
             alt={feature.cover.alt}
             width={1280}
             height={800}
-            fetchPriority="high"
+            loading="lazy"
           />
-          <span className="studio-credit">
-            <small>{feature.discipline}</small>
-            <strong>
-              {feature.name} <ArrowUpRight size={20} />
-            </strong>
-          </span>
         </a>
-        <div className="studio-message">
-          <p className="studio-byline">
-            <span /> Alexios Papaioannou · Founder & operator
+        <div className="photo-text">
+          <p className="small-label">
+            Beyond AI / {active + 1} of {features.length}
           </p>
-          <h1 id="intro-title">
-            Independent sites.
-            <br />
-            <em>Practical tools.</em>
-          </h1>
-          <p className="studio-lede">
-            I publish websites, build decision tools and engineer the search systems that help
-            people discover them.
-          </p>
-          <div className="studio-actions">
-            <a href="#websites">
-              Explore my websites <ArrowDown size={16} />
-            </a>
-            <a href="#contact">
-              Work with me <ArrowUpRight size={16} />
-            </a>
-          </div>
-        </div>
-        <div className="studio-filmstrip">
-          <div className="studio-caption" aria-live="polite">
-            <span>In the portfolio</span>
+          <div aria-live="polite">
+            <h2>
+              <a href={feature.url} target="_blank" rel="noreferrer">
+                {feature.name} <ArrowUpRight />
+              </a>
+            </h2>
             <p>{feature.blurb}</p>
           </div>
           <div className="folio-controls">
             <button type="button" onClick={() => change(-1)} aria-label="Previous featured project">
               <ArrowLeft size={18} />
             </button>
-            <span>
-              {active + 1} / {features.length}
-            </span>
             <button type="button" onClick={() => change(1)} aria-label="Next featured project">
               <ArrowRight size={18} />
             </button>
           </div>
         </div>
       </div>
-      <nav aria-label="Explore the portfolio" className="studio-shortcuts">
-        <a href="#websites">
-          Main websites <span>{mainSites.length}</span>
-        </a>
-        <a href="#latest">
-          Recent releases <span>{recentProjects.length}</span>
-        </a>
-        <a href="#lab">
-          Cloudflare builds <ArrowDown size={14} />
-        </a>
-        <Link to="/projects">
-          Project atlas <ArrowUpRight size={14} />
-        </Link>
-      </nav>
     </section>
   );
 }
@@ -111,11 +73,9 @@ export function LatestWork() {
       <div className="folio-section-head">
         <div>
           <p className="folio-kicker">
-            <span /> From the studio
+            <span /> Independent tools
           </p>
-          <h2 id="latest-title">
-            Recent <em>releases.</em>
-          </h2>
+          <h2 id="latest-title">More from the studio</h2>
         </div>
         <Link to="/projects" className="folio-text-link">
           Full project atlas <ArrowUpRight size={16} />

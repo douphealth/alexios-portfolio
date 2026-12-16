@@ -14,7 +14,23 @@ export const Route = createFileRoute("/work/$slug")({
     const s = loaderData?.study;
     const title = s ? `${s.title} | Alexios Papaioannou` : "Case study | Alexios Papaioannou";
     const desc = s?.tagline ?? "Source-backed case study.";
-    return { links: s ? [{ rel: "canonical", href: `https://alexios-portfolio.pages.dev/work/${s.slug}` }] : [], meta: [{ title }, { name: "description", content: desc }, { property: "og:title", content: title }, { property: "og:description", content: desc }, { property: "og:type", content: "article" }, { name: "twitter:card", content: "summary_large_image" }] };
+    return {
+      links: s
+        ? [{ rel: "canonical", href: `https://alexios-portfolio.pages.dev/work/${s.slug}` }]
+        : [],
+      meta: [
+        { title },
+        { name: "description", content: desc },
+        { property: "og:title", content: title },
+        { property: "og:description", content: desc },
+        { property: "og:type", content: "article" },
+        { property: "og:image", content: "https://alexios-portfolio.pages.dev/ai-stack.webp" },
+        ...(s
+          ? [{ property: "og:url", content: "https://alexios-portfolio.pages.dev/work/" + s.slug }]
+          : []),
+        { name: "twitter:card", content: "summary_large_image" },
+      ],
+    };
   },
   component: CaseStudyPage,
 });
@@ -29,22 +45,57 @@ function CaseStudyPage() {
     { k: "03 / The evidence", h: "What is verified", b: s.evidence },
   ];
   return (
-    <article className="pt-28">
+    <article className="story pt-32">
       <div className="mx-auto max-w-7xl px-5 md:px-8">
-        <Link to="/" hash="work" className="eyebrow inline-flex items-center gap-2 text-muted-foreground hover:text-foreground"><ArrowLeft className="size-3" /> All case studies</Link>
-        <div className="mt-10 grid gap-12 lg:grid-cols-[1.2fr_1fr] lg:items-end">
+        <Link
+          to="/"
+          hash="work"
+          className="eyebrow inline-flex items-center gap-2 text-muted-foreground hover:text-foreground"
+        >
+          <ArrowLeft className="size-3" /> All case studies
+        </Link>
+        <div className="mt-10 grid gap-12 lg:grid-cols-[1.2fr_1fr] lg:items-center">
           <div className="animate-rise">
-            <p className="eyebrow text-accent">Case study {s.index} · {s.kicker}</p>
-            <h1 className="mt-5 text-5xl font-light leading-[0.95] md:text-7xl">{s.name}<span className="text-accent">.</span></h1>
-            <p className="mt-6 max-w-xl font-display text-2xl italic text-muted-foreground">{s.tagline}</p>
+            <p className="eyebrow text-accent">
+              Case study {s.index} · {s.kicker}
+            </p>
+            <h1 className="mt-5 text-5xl font-medium leading-[1.05] md:text-7xl">
+              {s.name}
+              <span className="text-accent">.</span>
+            </h1>
+            <p className="mt-6 max-w-xl font-display text-2xl italic text-muted-foreground">
+              {s.tagline}
+            </p>
             <div className="mt-8 flex flex-wrap gap-3">
-              <a href={s.repo} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-full bg-ink px-5 py-2.5 text-sm text-ink-foreground transition hover:bg-accent">View source code <ArrowUpRight className="size-4" /></a>
-              {s.live && <a href={s.live} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-full border border-foreground px-5 py-2.5 text-sm transition hover:bg-foreground hover:text-background">Visit project <ArrowUpRight className="size-4" /></a>}
+              {s.repo && (
+                <a
+                  href={s.repo}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-2 rounded-full bg-ink px-5 py-2.5 text-sm text-ink-foreground transition hover:bg-accent"
+                >
+                  View source code <ArrowUpRight className="size-4" />
+                </a>
+              )}
+              {s.live && (
+                <a
+                  href={s.live}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-2 rounded-full border border-foreground px-5 py-2.5 text-sm transition hover:bg-foreground hover:text-background"
+                >
+                  Visit project <ArrowUpRight className="size-4" />
+                </a>
+              )}
             </div>
           </div>
-          <figure className="overflow-hidden border border-foreground shadow-card">
+          <figure className="overflow-hidden rounded-2xl border border-border shadow-card">
             <CaseArt slug={s.slug} steps={s.steps} />
-            <figcaption className="eyebrow border-t border-foreground bg-secondary px-4 py-2 text-muted-foreground">Illustrative system diagram · not live metrics</figcaption>
+            <figcaption className="eyebrow border-t border-foreground bg-secondary px-4 py-2 text-muted-foreground">
+              {s.slug === "promptgrade"
+                ? "Sample score / Safeguarded prompt"
+                : "Illustration / " + s.steps.join(" → ")}
+            </figcaption>
           </figure>
         </div>
 
@@ -53,20 +104,54 @@ function CaseStudyPage() {
             <Reveal key={x.k} className="grid gap-6 py-12 md:grid-cols-[220px_1fr_1.4fr]">
               <p className="eyebrow text-accent">{x.k}</p>
               <h2 className="text-3xl">{x.h}</h2>
-              <p className="text-lg leading-relaxed text-muted-foreground">{x.b}</p>
+              <div>
+                <p className="text-lg leading-relaxed text-muted-foreground">{x.b}</p>
+                {x.b === s.evidence && s.proof && (
+                  <a className="text-link mt-5" href={s.proof.url} rel="noreferrer" target="_blank">
+                    {s.proof.label}
+                    <ArrowUpRight size={16} />
+                  </a>
+                )}
+                {x.b === s.evidence && s.slug === "promptgrade" && (
+                  <Link to="/" hash="prompt-lab" className="text-link mt-5">
+                    Try the scoring engine <ArrowUpRight size={16} />
+                  </Link>
+                )}
+                {x.b === s.implementation && s.technologies && (
+                  <div className="story-tags">
+                    {s.technologies.map((t) => (
+                      <span key={t}>{t}</span>
+                    ))}
+                  </div>
+                )}
+              </div>
             </Reveal>
           ))}
         </div>
 
-        <Reveal className="my-20 bg-primary p-10 text-primary-foreground md:p-14">
+        <Reveal className="my-16 rounded-2xl bg-primary p-6 text-primary-foreground md:p-14">
           <p className="eyebrow text-sun">Measurement plan</p>
-          <h2 className="mt-4 text-4xl md:text-5xl">Results should be measured, <em>not invented.</em></h2>
+          <h2 className="mt-4 text-4xl md:text-5xl">How I’d test it</h2>
           <p className="mt-6 max-w-2xl text-lg opacity-85">{s.measurement}</p>
-          <a href={mailto(`Project like ${s.name}`)} className="mt-8 inline-flex items-center gap-2 rounded-full bg-accent px-5 py-2.5 text-sm text-accent-foreground transition hover:bg-sun hover:text-ink">Discuss a related project <ArrowUpRight className="size-4" /></a>
+          <a
+            href={mailto(`Project like ${s.name}`)}
+            className="mt-8 inline-flex items-center gap-2 rounded-full bg-accent px-5 py-2.5 text-sm text-accent-foreground transition hover:bg-sun hover:text-ink"
+          >
+            Discuss a related project <ArrowUpRight className="size-4" />
+          </a>
         </Reveal>
 
-        <Link to="/work/$slug" params={{ slug: next.slug }} className="group mb-24 flex items-end justify-between border-t border-foreground pt-8">
-          <div><p className="eyebrow text-muted-foreground">Next case study</p><p className="mt-2 font-display text-4xl transition group-hover:text-accent md:text-6xl">{next.name}</p></div>
+        <Link
+          to="/work/$slug"
+          params={{ slug: next.slug }}
+          className="group mb-24 flex items-end justify-between border-t border-foreground pt-8"
+        >
+          <div>
+            <p className="eyebrow text-muted-foreground">Next case study</p>
+            <p className="mt-2 font-display text-4xl transition group-hover:text-accent md:text-6xl">
+              {next.name}
+            </p>
+          </div>
           <ArrowUpRight className="size-10 transition group-hover:rotate-45" />
         </Link>
       </div>

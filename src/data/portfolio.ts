@@ -275,6 +275,7 @@ export const mainSites: MainSite[] = [
   },
   {
     name: "OpenClaw Skills Hub",
+    caseStudy: "openclaw-skills-hub",
     url: "https://openclaw-skillshub.com/",
     category: "AI products",
     discipline: "Agent skills",
@@ -291,7 +292,8 @@ export const mainSites: MainSite[] = [
 export const cloudflarePicks: Project[] = [
   {
     name: "PromptGrade",
-    url: "https://neural-prompt-coach.pages.dev/",
+    caseStudy: "promptgrade",
+    url: "https://promptgrade.efficientgptprompts.com/",
     repo: "https://github.com/douphealth/neural-prompt-coach",
     category: "AI products",
     discipline: "Prompt design",
@@ -308,6 +310,7 @@ export const cloudflarePicks: Project[] = [
   },
   {
     name: "QuizForge AI",
+    caseStudy: "quizforge-ai",
     url: "https://quiz-forge-ai-pro.pages.dev/",
     repo: "https://github.com/douphealth/quiz-forge-ai-pro",
     category: "AI products",
@@ -349,7 +352,7 @@ export const projects: Project[] = [
     name: "Mission Control",
     flagship: true,
     url: "https://mission-control-21072026.pages.dev/",
-    repo: "https://github.com/douphealth/mission-control-21072026",
+
     category: "Operations",
     blurb: "One timeline for websites, builds, tasks and infrastructure.",
     caseStudy: "mission-control",
@@ -439,14 +442,94 @@ export type CaseStudy = {
   implementation: string;
   evidence: string;
   measurement: string;
-  repo: string;
+  repo?: string;
+  proof?: { url: string; label: string };
+  technologies?: string[];
   live?: string;
 };
 
 export const caseStudies: CaseStudy[] = [
   {
-    slug: "index-engine",
+    slug: "promptgrade",
     index: "01",
+    name: "PromptGrade",
+    kicker: "Prompt evaluation",
+    title: "PromptGrade: a reproducible scoring rubric",
+    tagline: "What changed between two prompts? I built a score you can take apart.",
+    problem: "A rewrite can sound more polished without giving a model clearer instructions.",
+    built: "A transparent, eight-part prompt checker that runs in the browser.",
+    steps: ["Parse", "Score", "Explain"],
+    why: "A single number is a poor writing coach. If I change the audience or remove a constraint, I want to see exactly which check changed, and why. I also want the same input to give the same result twice.",
+    implementation:
+      "I separated prompt evaluation from model generation. The scorer recognizes whole words and explicit phrases, checks eight dimensions and averages the results. A rewrite goes back through the same rubric as the original. The score is a structural check, not a prediction of model quality.",
+    evidence:
+      "I ran a set of 15 prompts three times per engine. The revised scorer returned the same score on each repeat. One useful regression case: “specific” must not count as an “if” condition. You can try the actual scoring code on this portfolio.",
+    measurement:
+      "To test whether a rewrite helps, run both prompts against the same model and compare outputs against the task’s acceptance criteria. Hold the model settings fixed, repeat the runs and review errors without seeing which prompt produced each answer.",
+    repo: "https://github.com/douphealth/neural-prompt-coach",
+    live: "https://promptgrade.efficientgptprompts.com/",
+    proof: {
+      url: "https://github.com/douphealth/neural-prompt-coach/blob/1af14baff885dd8eb8fd8f0742a22c5276b4efb6/docs/scoring-consistency.md",
+      label: "Scoring report · 15 prompts",
+    },
+    technologies: ["TypeScript", "Local scoring", "Regression tests"],
+  },
+  {
+    slug: "quizforge-ai",
+    index: "02",
+    name: "QuizForge AI",
+    kicker: "Generative workflows",
+    title: "QuizForge AI: from WordPress articles to quizzes",
+    tagline: "How do you turn an article into a quiz without handing the model the publish button?",
+    problem:
+      "Turning a finished article into a quiz meant copying text between a CMS, an AI tool and an editor.",
+    built:
+      "A WordPress import, model-assisted drafting and a separate review and HTML export flow.",
+    steps: ["Import", "Generate", "Review"],
+    why: "The hard part is not writing four choices. It is keeping each answer attached to the source material while giving an editor a chance to catch a plausible but incorrect question.",
+    implementation:
+      "A WordPress proxy retrieves the article. An edge function passes the selected content and quiz settings to a model through OpenRouter. Questions return as structured data. Saving the quiz and exporting embeddable HTML are separate operations, so the draft can be checked before publication.",
+    evidence:
+      "The generation code specifies question types, answer formats and explanations. Its validation handles the shape of the response. A well-formed response can still be factually wrong, so I keep editorial review in the workflow.",
+    measurement:
+      "Review a sample against the source, classify wrong answers separately from formatting errors and record how often an editor has to rewrite a question. Those failure modes need different fixes.",
+    repo: "https://github.com/douphealth/quiz-forge-ai-pro",
+    live: "https://quiz-forge-ai-pro.pages.dev/",
+    proof: {
+      url: "https://github.com/douphealth/quiz-forge-ai-pro/blob/7d3dd0e1eb7248f31effefa22e61e645cb78cbfb/supabase/functions/gemini-analyze/index.ts",
+      label: "Generation pipeline",
+    },
+    technologies: ["WordPress REST", "Edge functions", "OpenRouter"],
+  },
+  {
+    slug: "openclaw-skills-hub",
+    index: "03",
+    name: "OpenClaw Skills Hub",
+    kicker: "Agent tooling",
+    title: "OpenClaw Skills Hub: identity and trust for agent skills",
+    tagline: "Two publishers can use the same skill name. Which one are you looking at?",
+    problem: "A familiar skill name can point to more than one publisher.",
+    built:
+      "A directory that lets people compare registry listings and inspect the source before choosing.",
+    steps: ["Find", "Compare", "Inspect"],
+    why: "A download count can be useful for discovery. It does not say what a piece of code will do when an agent runs it. I wanted the directory to make that distinction visible before anyone chose a skill.",
+    implementation:
+      "For skills with registry profiles, I group matching names but keep the publisher, version and source link attached to each listing. If a name is ambiguous, the interface shows the competing publishers rather than silently treating them as one project.",
+    evidence:
+      "The profile component builds its public metadata from registry facts and links back to each publisher’s listing. A registry entry is not a security review, and the absence of a warning is not a guarantee.",
+    measurement:
+      "Test profiles that share a name, profiles with a single owner and records with incomplete metadata. The key check is whether the displayed publisher, version and source all refer to the same listing.",
+    repo: "https://github.com/douphealth/claw-skills-hub",
+    live: "https://openclaw-skillshub.com/",
+    proof: {
+      url: "https://github.com/douphealth/claw-skills-hub/blob/65d98c506b35e0dfa1e712b82b7da3f65a094315/src/components/RegistrySkillProfile.tsx",
+      label: "Registry profile component",
+    },
+    technologies: ["React", "Registry data", "Source attribution"],
+  },
+  {
+    slug: "index-engine",
+    index: "04",
     name: "Index Engine",
     kicker: "Technical search",
     title: "Index Engine — Search Indexation Architecture",
@@ -457,16 +540,16 @@ export const caseStudies: CaseStudy[] = [
     steps: ["Discover", "Diagnose", "Prioritize"],
     why: "Large publishing portfolios can contain indexable pages that do not appear in Google Search. Manual diagnosis is difficult to scale across properties.",
     implementation:
-      "The documented architecture inventories URLs, evaluates indexing obstacles, prioritizes recoverable issues, and exchanges work requests with a scheduled Windows agent using a Cloudflare-hosted dashboard.",
+      "I split the work between a scheduled agent and a protected Cloudflare dashboard. The agent inventories URLs and ranks recoverable issues. The dashboard lets me review the evidence and request a follow-up check.",
     evidence:
-      "The public README describes a protected dashboard, D1 and KV persistence, and a PC agent that polls roughly every ten minutes. This documents architecture, not a live-indexing success measurement.",
+      "The repository documents the worker, the agent and the data stored in D1 and KV. A submission is a request to a search engine. It is not proof of indexing.",
     measurement:
-      "Reconcile GSC indexed URL counts and Search Analytics clicks before and after deployment for defined properties and periods. No validated uplift is claimed here.",
+      "Compare indexing status and search clicks for the same set of URLs before and after a fix. Keep pages with missing inspection data separate from pages known to be excluded.",
     repo: "https://github.com/douphealth/index-engine",
   },
   {
     slug: "foodscan",
-    index: "02",
+    index: "05",
     name: "Open FoodScan",
     kicker: "Everyday intelligence",
     title: "Open FoodScan — Food Intelligence",
@@ -479,7 +562,7 @@ export const caseStudies: CaseStudy[] = [
     implementation:
       "The public repository documents a barcode-driven consumer app that distinguishes recent recorded prices, historical prices, estimates and records without verified pricing.",
     evidence:
-      "The repository README identifies version 80.0.0 and a daily price-refresh workflow. These are source-reported implementation details; scan volume and production reliability are not measured here.",
+      "The source separates recorded prices by market and currency. Open the pricing rules to see why a previous observation is different from a current price.",
     measurement:
       "Measure successful product scans, resolved alternatives, incomplete-record refusals and conversion events using real instrumentation.",
     repo: "https://github.com/douphealth/foodscan",
@@ -487,7 +570,7 @@ export const caseStudies: CaseStudy[] = [
   },
   {
     slug: "mission-control",
-    index: "03",
+    index: "06",
     name: "Mission Control",
     kicker: "Operating systems",
     title: "Mission Control — Digital Operations Platform",
@@ -498,35 +581,30 @@ export const caseStudies: CaseStudy[] = [
     steps: ["Capture", "Prioritize", "Review"],
     why: "Repository changes, publishing workflows, tasks, content audits, cloud deployments and personal operations can fragment decision making.",
     implementation:
-      "The documented platform unifies a central timeline, capture actions, prioritized tasks, and modular views for websites, GitHub and Cloudflare resources.",
+      "I brought the timeline, task capture and priority queue together with separate views of the GitHub repositories and Cloudflare deployments.",
     evidence:
-      "The public README documents explainable priorities, task capture, weekly review and module navigation. It does not independently prove that every integration is live and healthy.",
+      "The dashboard brings the project timeline and deployment inventory together. A completed build only establishes that code shipped. It cannot tell me whether an authenticated integration still works.",
     measurement:
       "Review authenticated inventory completeness, cross-device synchronization durability, uptime and task completion metrics before reporting measured gains.",
-    repo: "https://github.com/douphealth/mission-control-21072026",
+
     live: "https://mission-control-21072026.pages.dev/",
   },
 ];
 
-export const method = [
+export const heroLayers = [
+  { title: "Source", copy: "Start with an article, a prompt or a registry record." },
+  { title: "Model", copy: "Use a model for drafting. Use rules where repeatability matters." },
+  { title: "Review", copy: "Show the source and leave the final decision to a person." },
+] as const;
+
+export const promptSamples = [
+  { label: "First draft", text: "Write a blog post about marketing" },
   {
-    title: "Find the real signal",
-    body: "Start with the questions people actually ask and the bottlenecks preventing existing pages and products from being found.",
+    label: "With context",
+    text: "Write a 500-word blog post about email marketing for small business owners. Use a friendly tone and include 3 examples.",
   },
   {
-    title: "Design the useful solution",
-    body: "Define the smallest product or fix that answers a concrete need — not a presentation slide.",
+    label: "With safeguards",
+    text: "You are an email marketing editor.\nAudience: small business owners starting a newsletter.\nTask: write a 500-word blog post about email marketing. Explain how to compare two campaigns by reply rate.\nFormat: use a friendly tone and include 3 examples and a comparison table.\nRules: only use the supplied figures. If a figure is missing, say so. Do not invent results. Verify each claim against the examples.\nInput:\n[CAMPAIGN DATA]",
   },
-  {
-    title: "Build and connect",
-    body: "Ship code, content and infrastructure as one system, with traceable source and deployments.",
-  },
-  {
-    title: "Make it discoverable",
-    body: "Crawlable architecture, clean indexation and publishing that matches real search intent.",
-  },
-  {
-    title: "Measure and improve",
-    body: "Use real instrumentation to decide what deserves the next improvement. No results claimed without data.",
-  },
-];
+] as const;

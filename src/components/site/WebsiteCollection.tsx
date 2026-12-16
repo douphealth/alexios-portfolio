@@ -7,7 +7,7 @@ const topics = ["All websites", ...new Set(mainSites.map((site) => site.topic))]
 export function WebsiteCollection() {
   const [topic, setTopic] = useState(topics[0]);
   const [query, setQuery] = useState("");
-  const [selection, setSelection] = useState("Plantastic Haven");
+  const [selection, setSelection] = useState("Efficient GPT Prompts");
   const words = query.trim().toLowerCase().split(/\s+/).filter(Boolean);
   const sites = mainSites.filter((site) => {
     const text = [site.name, site.url, site.discipline, site.blurb, site.action.label]
@@ -24,11 +24,9 @@ export function WebsiteCollection() {
       <header className="collection-heading">
         <div>
           <p className="folio-kicker">
-            <span /> Independent publishing & software
+            <span /> The publishing network
           </p>
-          <h2 id="websites-title">
-            My website <em>collection.</em>
-          </h2>
+          <h2 id="websites-title">Independent websites</h2>
         </div>
         <label className="collection-search">
           <Search size={17} aria-hidden="true" />
