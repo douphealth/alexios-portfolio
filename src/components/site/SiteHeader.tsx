@@ -1,65 +1,129 @@
 import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { Link } from "@tanstack/react-router";
-import { ArrowUpRight, Search } from "lucide-react";
-import { cn } from "@/lib/utils";
-const CommandPalette = lazy(() => import("./CommandPalette").then((module) => ({ default: module.CommandPalette })));
-
+import { ArrowUpRight, Menu, Search, X } from "lucide-react";
+const CommandPalette = lazy(() =>
+  import("./CommandPalette").then((m) => ({ default: m.CommandPalette })),
+);
 
 const nav = [
-  { label: "Websites", hash: "websites" },
-  { label: "Latest", hash: "latest" },
-  { label: "Case studies", hash: "work" },
-
-  { label: "About", hash: "about" },
+  ["Work", "work"],
+  ["Prompt lab", "prompt-lab"],
+  ["Websites", "websites"],
+  ["About", "about"],
 ] as const;
 
 export function SiteHeader() {
-  const searchButton = useRef<HTMLButtonElement>(null);
+  const search = useRef<HTMLButtonElement>(null);
+  const menu = useRef<HTMLButtonElement>(null);
   const [open, setOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
+  const [expanded, setExpanded] = useState(false);
   useEffect(() => {
-    function shortcut(event: KeyboardEvent) {
-      if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
-        event.preventDefault();
-        setOpen((previous) => !previous);
+    function key(e: KeyboardEvent) {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        setExpanded(false);
+        setOpen((v) => !v);
+      }
+      if (e.key === "Escape" && expanded) {
+        setExpanded(false);
+        menu.current?.focus();
       }
     }
-    window.addEventListener("keydown", shortcut);
-    return () => window.removeEventListener("keydown", shortcut);
-  }, []);
-  useEffect(() => {
-    const on = () => setScrolled(window.scrollY > 24);
-    on();
-    window.addEventListener("scroll", on, { passive: true });
-    return () => window.removeEventListener("scroll", on);
-  }, []);
+    function close() {
+      setExpanded(false);
+    }
+    window.addEventListener("keydown", key);
+    window.addEventListener("hashchange", close);
+    return () => {
+      window.removeEventListener("keydown", key);
+      window.removeEventListener("hashchange", close);
+    };
+  }, [expanded]);
   return (
     <>
-      <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:bg-ink focus:px-4 focus:py-2 focus:text-ink-foreground">Skip to content</a>
-      <header className={cn("fixed inset-x-0 top-0 z-50 transition-all duration-500", scrolled ? "border-b border-border bg-background/85 backdrop-blur-md" : "bg-background")}>
-        <div className="scroll-progress absolute inset-x-0 bottom-0 h-0.5 bg-accent" aria-hidden />
-        <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-6 px-5 md:px-8">
-          <Link to="/" className="group flex items-center gap-2.5" aria-label="Alexios Papaioannou — home">
-            <span className="folio-monogram" aria-hidden="true">ap<span>.</span></span>
-            <span className="folio-wordmark">Alexios Papaioannou</span>
+      <a className="skip" href="#main">
+        Skip to content
+      </a>
+      <header
+        className="site-bar"
+        onBlur={(e) => {
+          if (!e.currentTarget.contains(e.relatedTarget)) setExpanded(false);
+        }}
+      >
+        <div className="wrap bar-inner">
+          <Link
+            to="/"
+            className="brand"
+            aria-label="Alexios Papaioannou — home"
+            onClick={() => setExpanded(false)}
+          >
+            <img alt="" src="/ap-mark.svg" width={39} height={39} />
+            <span>Alexios Papaioannou</span>
           </Link>
-          <nav className="hidden items-center gap-6 lg:flex" aria-label="Primary">
-            {nav.map((n) => (
-              <Link key={n.hash} to="/" hash={n.hash} className="link-underline text-sm">{n.label}</Link>
-            ))}
-            <Link to="/projects" className="link-underline text-sm">Atlas</Link>
-          </nav>
-          <div className="flex items-center gap-2">
-            <button ref={searchButton} aria-haspopup="dialog" onClick={() => setOpen(true)} className="flex items-center gap-2 rounded-full border border-border px-3 py-1.5 text-sm text-muted-foreground transition hover:border-foreground hover:text-foreground" aria-label="Open command palette">
-              <Search className="size-3.5" /> <span>Search</span>
+          <div className="bar-tools">
+            <button
+              type="button"
+              ref={search}
+              aria-label="Open command palette"
+              aria-haspopup="dialog"
+              className="icon-btn"
+              onClick={() => {
+                setExpanded(false);
+                setOpen(true);
+              }}
+            >
+              <Search size={18} />
             </button>
-            <a href="/#contact" className="hidden items-center gap-1 rounded-full bg-ink px-4 py-1.5 text-sm text-ink-foreground transition hover:bg-accent sm:inline-flex">
-              Work with me <ArrowUpRight className="size-3.5" />
+            <a className="contact-btn" href="/#contact" onClick={() => setExpanded(false)}>
+              Get in touch <ArrowUpRight size={16} />
             </a>
+            <button
+              type="button"
+              className="icon-btn menu-toggle"
+              ref={menu}
+              aria-controls="primary-nav"
+              aria-expanded={expanded}
+              aria-label={expanded ? "Close menu" : "Open menu"}
+              onClick={() => setExpanded((v) => !v)}
+            >
+              {expanded ? <X size={20} /> : <Menu size={20} />}
+            </button>
           </div>
+          <nav
+            id="primary-nav"
+            aria-label="Primary"
+            data-open={expanded}
+            onClick={() => setExpanded(false)}
+          >
+            {nav.map(([title, hash]) => (
+              <Link key={hash} to="/" hash={hash}>
+                {title}
+              </Link>
+            ))}
+            <Link to="/projects">Project atlas</Link>
+            <a className="mobile-only" href="/#contact">
+              Get in touch <ArrowUpRight size={16} />
+            </a>
+          </nav>
         </div>
       </header>
-      {open && <Suspense fallback={<span role="status" className="sr-only">Opening search</span>}><CommandPalette open={open} setOpen={(value) => {setOpen(value); if (!value) searchButton.current?.focus();}} /></Suspense>}
+      {open && (
+        <Suspense
+          fallback={
+            <span role="status" className="sr-only">
+              Opening search
+            </span>
+          }
+        >
+          <CommandPalette
+            open={open}
+            setOpen={(v) => {
+              setOpen(v);
+              if (!v) search.current?.focus();
+            }}
+          />
+        </Suspense>
+      )}
     </>
   );
 }

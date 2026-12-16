@@ -10,7 +10,9 @@ describe("preflight", () => {
   it("flags tracking params and http", () => {
     const r = preflight("http://example.com/Post?utm_source=x");
     const fails = r.checks.filter((c) => !c.ok).map((c) => c.label);
-    expect(fails).toEqual(expect.arrayContaining(["Served over HTTPS", "No tracking parameters", "Lowercase path"]));
+    expect(fails).toEqual(
+      expect.arrayContaining(["Uses an HTTPS URL", "No tracking parameters", "Lowercase path"]),
+    );
   });
   it("rejects invalid input", () => {
     expect(preflight("").error).toBeTruthy();

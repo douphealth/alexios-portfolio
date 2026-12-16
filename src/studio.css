@@ -1,191 +1,3 @@
-/* A photographic masthead, with the project destination available in every frame. */
-.studio-hero {
-  max-width: 98rem;
-  margin: 0 auto;
-  padding: 4.8rem clamp(0.75rem, 2.2vw, 2.5rem) 0;
-}
-.studio-stage {
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  background: #16231f;
-  color: #fffdf4;
-  border-radius: 1.1rem;
-}
-.studio-photo {
-  position: absolute;
-  inset: 0 0 5.7rem;
-  overflow: hidden;
-}
-.studio-photo img {
-  width: 80%;
-  height: 100%;
-  margin-left: auto;
-  object-fit: cover;
-  object-position: 60% center;
-  animation: film-in 0.55s ease-out both;
-}
-.studio-photo::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background:
-    linear-gradient(
-      90deg,
-      #12241f 1%,
-      rgba(17, 34, 28, 0.96) 20%,
-      rgba(17, 34, 28, 0.65) 44%,
-      transparent 80%
-    ),
-    linear-gradient(0deg, rgba(8, 17, 14, 0.4), transparent 45%);
-}
-.studio-credit {
-  position: absolute;
-  bottom: 2rem;
-  right: clamp(1rem, 3vw, 3rem);
-  z-index: 1;
-  display: grid;
-  gap: 0.25rem;
-  text-align: right;
-  color: white;
-  text-shadow: 0 1px 12px #101b16;
-}
-.studio-credit small,
-.studio-byline,
-.studio-caption > span {
-  font: 600 0.69rem/1.45 var(--font-mono);
-  letter-spacing: 0.13em;
-  text-transform: uppercase;
-}
-.studio-credit strong {
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-  gap: 0.55rem;
-  font: 450 clamp(1.45rem, 2.7vw, 2.7rem)/1 var(--font-display);
-  letter-spacing: -0.035em;
-}
-.studio-message {
-  position: relative;
-  pointer-events: none;
-  width: fit-content;
-  max-width: 65%;
-  align-self: center;
-  padding: clamp(3rem, 5vw, 5rem) 0 clamp(3rem, 5.5vw, 5.5rem) clamp(1.5rem, 5vw, 5.3rem);
-}
-.studio-byline {
-  display: flex;
-  gap: 0.7rem;
-  align-items: center;
-  color: #d7e8cb;
-}
-.studio-byline > span {
-  width: 1.9rem;
-  height: 2px;
-  background: #dbf493;
-}
-.studio-message h1 {
-  font-weight: 340;
-  font-size: clamp(3.35rem, 6.65vw, 6.8rem);
-  line-height: 0.96;
-  letter-spacing: -0.065em;
-  margin: 1.5rem 0;
-}
-.studio-message h1 em {
-  color: #d9eea5;
-  font-weight: 330;
-}
-.studio-lede {
-  max-width: 27rem;
-  font-size: clamp(1rem, 1.4vw, 1.22rem);
-  line-height: 1.55;
-  color: #f0f1e6;
-}
-.studio-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.7rem;
-  margin-top: 1.8rem;
-}
-.studio-actions a {
-  pointer-events: auto;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.55rem;
-  min-height: 44px;
-  padding: 0.74rem 1.1rem;
-  border-radius: 4rem;
-  font-size: 0.93rem;
-  font-weight: 600;
-  color: white;
-  border: 1px solid #a1b1a3;
-  background: #172922;
-}
-.studio-actions a:first-child {
-  background: #dfefb1;
-  border-color: #dfefb1;
-  color: #172922;
-}
-.studio-actions a:hover,
-.studio-actions a:focus-visible {
-  background: white;
-  color: #13251e;
-}
-.studio-filmstrip {
-  position: relative;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  min-height: 5.7rem;
-  gap: 1.6rem;
-  background: #152921;
-  border-top: 1px solid #859c734f;
-  padding: 1rem clamp(1.3rem, 4vw, 3.8rem);
-}
-.studio-caption {
-  display: flex;
-  align-items: center;
-  gap: 1.6rem;
-}
-.studio-caption > span {
-  color: #c8df98;
-  white-space: nowrap;
-}
-.studio-caption p {
-  max-width: 43rem;
-  line-height: 1.5;
-  font-size: 0.95rem;
-}
-.studio-shortcuts {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  column-gap: clamp(1rem, 5vw, 5rem);
-  border-bottom: 1px solid var(--border);
-  padding: 0.75rem 0;
-}
-.studio-shortcuts a {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  font-size: 0.92rem;
-  font-weight: 580;
-  padding: 0.45rem;
-}
-.studio-shortcuts a:hover,
-.collection-row > a:hover {
-  color: var(--primary);
-  text-decoration: underline;
-  text-underline-offset: 0.25em;
-}
-.studio-shortcuts span {
-  font: 0.68rem var(--font-mono);
-  border: 1px solid var(--border);
-  border-radius: 2rem;
-  padding: 0.17rem 0.4rem;
-}
 .site-collection {
   max-width: 76rem;
   width: calc(100% - 4rem);
@@ -200,20 +12,20 @@
   gap: 1.5rem;
 }
 .collection-heading h2 {
-  font-weight: 350;
+  font-weight: 550;
   letter-spacing: -0.067em;
   font-size: clamp(3rem, 5.4vw, 5.4rem);
   line-height: 1.04;
   margin-top: 0.65rem;
 }
 .collection-heading em {
-  color: var(--primary);
+  color: var(--foreground);
 }
 .collection-search {
   display: flex;
   align-items: center;
   gap: 0.6rem;
-  border-bottom: 1px solid var(--primary);
+  border-bottom: 1px solid var(--border);
   padding: 0.65rem 0;
 }
 .collection-search input {
@@ -241,8 +53,8 @@
   border-radius: 3rem;
 }
 .collection-topics button[aria-pressed="true"] {
-  background: var(--ink);
-  color: var(--ink-foreground);
+  background: var(--foreground);
+  color: var(--ink);
 }
 .collection-topics > span {
   margin-left: auto;
@@ -264,7 +76,7 @@
 }
 .collection-row[data-selected="true"] {
   background: var(--secondary);
-  box-shadow: inset 3px 0 var(--primary);
+  box-shadow: inset 3px 0 var(--accent);
 }
 .collection-row button {
   display: flex;
@@ -309,7 +121,7 @@
 }
 .collection-sticky {
   position: sticky;
-  top: 5.2rem;
+  top: 6rem;
   overflow: hidden;
   border: 1px solid var(--border);
   border-radius: 0.7rem;
@@ -333,7 +145,7 @@
 .collection-preview-copy h3 {
   font-size: clamp(2.2rem, 4.1vw, 3.8rem);
   letter-spacing: -0.06em;
-  font-weight: 370;
+  font-weight: 550;
   line-height: 1.06;
   margin: 0.65rem 0;
   overflow-wrap: break-word;
@@ -369,81 +181,12 @@
   }
 }
 @media (max-width: 800px) {
-  .studio-message {
-    max-width: 75%;
-  }
-  .studio-caption {
-    display: grid;
-    gap: 0.2rem;
-  }
-  .studio-filmstrip {
-    min-height: 6rem;
-  }
   .collection-explorer {
     grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
     gap: 0 1rem;
   }
 }
 @media (max-width: 680px) {
-  .studio-hero {
-    padding: 4.45rem 0.6rem 0;
-  }
-  .studio-stage {
-    border-radius: 0.65rem;
-  }
-  .studio-photo {
-    inset: 0 0 auto;
-    height: 14rem;
-  }
-  .studio-photo img {
-    width: 100%;
-    object-position: 50% 42%;
-  }
-  .studio-photo::after {
-    background: linear-gradient(0deg, #16231f 0%, rgba(11, 25, 20, 0.1) 55%);
-  }
-  .studio-credit {
-    bottom: 1rem;
-    right: 1rem;
-  }
-  .studio-message {
-    padding: 0 1.2rem 1.65rem;
-    max-width: 100%;
-    margin-top: 13.7rem;
-  }
-  .studio-byline {
-    font-size: 0.58rem;
-  }
-  .studio-message h1 {
-    font-size: clamp(2.75rem, 10.5vw, 4.8rem);
-    margin: 0.85rem 0;
-  }
-  .studio-actions {
-    margin-top: 1.05rem;
-  }
-  .studio-filmstrip {
-    padding: 0.8rem 1.05rem;
-    min-height: 5rem;
-    gap: 0.65rem;
-  }
-  .studio-caption p {
-    font-size: 0.78rem;
-  }
-  .studio-caption > span {
-    display: none;
-  }
-  .studio-filmstrip .folio-controls {
-    gap: 0.2rem;
-  }
-  .studio-shortcuts {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 0 0.4rem;
-  }
-  .studio-shortcuts a {
-    justify-content: center;
-    min-height: 44px;
-  }
   .site-collection {
     width: calc(100% - 2.4rem);
   }
@@ -488,7 +231,6 @@
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .studio-photo img,
   .collection-sticky {
     animation: none;
   }
