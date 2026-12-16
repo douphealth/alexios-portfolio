@@ -46,7 +46,7 @@
  * classes (e.g. --color-primary -> bg-primary, text-primary).
  *
  * The :root and .dark blocks define the actual color values using oklch.
- * All colors MUST use oklch format.
+ * Site appearance tokens use light-dark() with contrast-tested pairs.
  *
  * To add a new semantic color:
  * 1. Add the variable to :root (light value) and .dark (dark value)
@@ -108,28 +108,28 @@
 
 :root {
   --radius: 0.8rem;
-  --background: oklch(0.16 0.005 260);
-  --foreground: oklch(0.964 0.006 86);
-  --card: oklch(0.201 0.006 255);
+  --background: light-dark(#f6f2e9, #0a0b0d);
+  --foreground: light-dark(#1c1916, #f3f1e9);
+  --card: light-dark(#fffefa, #141518);
   --card-foreground: var(--foreground);
-  --popover: oklch(0.211 0.008 267);
+  --popover: light-dark(#fffcf6, #1b1b20);
   --popover-foreground: var(--foreground);
-  --primary: oklch(0.246 0.009 266);
+  --primary: light-dark(#e9e2d5, #222327);
   --primary-foreground: var(--foreground);
-  --secondary: oklch(0.236 0.008 258);
+  --secondary: light-dark(#efe8db, #1d1e22);
   --secondary-foreground: var(--foreground);
-  --muted: oklch(0.255 0.007 260);
-  --muted-foreground: oklch(0.758 0.01 265);
-  --accent: oklch(0.744 0.168 43);
-  --accent-foreground: oklch(0.15 0.008 60);
-  --destructive: oklch(0.68 0.21 27);
-  --destructive-foreground: oklch(0.98 0 0);
-  --border: oklch(0.96 0.005 270 / 15%);
-  --input: oklch(0.96 0.005 270 / 25%);
-  --ring: oklch(0.8 0.147 54);
-  --ink: oklch(0.188 0.006 265);
-  --ink-foreground: oklch(0.963 0.008 80);
-  --sun: oklch(0.807 0.142 56);
+  --muted: light-dark(#eee8dd, #232429);
+  --muted-foreground: light-dark(#554c43, #b4b6bd);
+  --accent: light-dark(#9f3c14, #ff8048);
+  --accent-foreground: light-dark(#fffefa, #11100e);
+  --destructive: light-dark(#a72723, #ff9186);
+  --destructive-foreground: light-dark(#fffefa, #130e0d);
+  --border: light-dark(#76615061, #ffffff32);
+  --input: light-dark(#716354b3, #e5e3dd6e);
+  --ring: light-dark(#a64017, #ff995e);
+  --ink: light-dark(#2d251e, #111216);
+  --ink-foreground: light-dark(#f5f0e7, #f3f1e9);
+  --sun: light-dark(#8b350f, #ffb47b);
   --chart-1: oklch(0.646 0.222 41.116);
   --chart-2: oklch(0.6 0.118 184.704);
   --chart-3: oklch(0.398 0.07 227.392);
@@ -161,6 +161,12 @@
 @layer base {
   html {
     scroll-behavior: smooth;
+    color-scheme: light dark;
+  }
+  html[data-theme="day"] {
+    color-scheme: light;
+  }
+  html[data-theme="night"] {
     color-scheme: dark;
   }
   body {

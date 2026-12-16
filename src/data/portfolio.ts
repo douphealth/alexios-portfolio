@@ -130,6 +130,7 @@ export type MainSite = Project & {
   discipline: string;
   image: string;
   alt: string;
+  illustration?: { medium: string; large: string };
   action: { label: string; url: string };
 };
 
@@ -191,8 +192,12 @@ export const mainSites: MainSite[] = [
     discipline: "Prompt design",
     topic: "Creative tools",
     blurb: "Explore structured prompts for creative writing, research and repeatable AI workflows.",
-    image: "/network/efficientgptprompts.webp",
-    alt: "Efficient GPT Prompts brand mark",
+    image: "/network/studio/efficientgptprompts-thumb.webp",
+    alt: "Two illuminated panels showing a text prompt and an abstract scoring checklist",
+    illustration: {
+      medium: "/network/studio/efficientgptprompts-600.webp",
+      large: "/network/studio/efficientgptprompts-1200.webp",
+    },
     action: {
       label: "Browse the prompt library",
       url: "https://efficientgptprompts.com/ai-prompt-library/",
@@ -223,8 +228,12 @@ export const mainSites: MainSite[] = [
     topic: "Everyday life",
     blurb:
       "Explore numerology traditions, life-path interpretations and interactive number calculators.",
-    image: "/network/mysticaldigits.webp",
-    alt: "Interwoven golden orbit rings",
+    image: "/network/studio/mysticaldigits-thumb.webp",
+    alt: "A bronze numerology dial with etched rings and a moonstone centre",
+    illustration: {
+      medium: "/network/studio/mysticaldigits-600.webp",
+      large: "/network/studio/mysticaldigits-1200.webp",
+    },
     action: {
       label: "Explore the calculators",
       url: "https://mysticaldigits.com/numerology-calculators/",
@@ -239,8 +248,12 @@ export const mainSites: MainSite[] = [
     topic: "Everyday life",
     blurb:
       "Identify signs of mouse activity and work through practical prevention and home inspection guides.",
-    image: "/network/micegoneguide.webp",
-    alt: "Kitchen cabinets and baseboards in a home",
+    image: "/network/studio/micegoneguide-thumb.webp",
+    alt: "A flashlight, pencil and ruler draw attention to a small gap beneath a baseboard",
+    illustration: {
+      medium: "/network/studio/micegoneguide-600.webp",
+      large: "/network/studio/micegoneguide-1200.webp",
+    },
     action: { label: "Open the control planner", url: "https://elimination.micegoneguide.com/" },
     repo: "https://github.com/douphealth/micegoneguide",
   },
@@ -251,8 +264,12 @@ export const mainSites: MainSite[] = [
     discipline: "Focus & habits",
     topic: "Work & growth",
     blurb: "Explore practical methods for sustained focus, habit formation and learning.",
-    image: "/network/gearuptogrow.webp",
-    alt: "A coastal path through the trees",
+    image: "/network/studio/gearuptogrow-thumb.webp",
+    alt: "An open planner and sage-green focus timer in morning light",
+    illustration: {
+      medium: "/network/studio/gearuptogrow-600.webp",
+      large: "/network/studio/gearuptogrow-1200.webp",
+    },
     action: { label: "Explore focus guides", url: "https://gearuptogrow.com/focus/" },
     repo: "https://github.com/douphealth/gearuptogrow",
   },
@@ -264,8 +281,12 @@ export const mainSites: MainSite[] = [
     topic: "Creative tools",
     blurb:
       "Compress, resize and convert images privately in your browser, including WebP, AVIF, JPEG and PNG.",
-    image: "/network/imagealchemy.webp",
-    alt: "ImageAlchemy image compression interface",
+    image: "/network/studio/imagealchemy-thumb.webp",
+    alt: "A desert photograph passes through violet glass layers and emerges as a smaller image",
+    illustration: {
+      medium: "/network/studio/imagealchemy-600.webp",
+      large: "/network/studio/imagealchemy-1200.webp",
+    },
     action: {
       label: "Open the image resizer",
       url: "https://imagealchemy.app/tools/image-resizer",
@@ -282,8 +303,12 @@ export const mainSites: MainSite[] = [
     topic: "Creative tools",
     blurb:
       "Browse agent skills by task, read installation guides and inspect the available trust information.",
-    image: "/network/openclaw-skillshub.webp",
-    alt: "OpenClaw Skills Hub brand artwork",
+    image: "/network/studio/openclaw-skillshub-thumb.webp",
+    alt: "A teal inspection lens examines one of three interconnected agent-skill tiles",
+    illustration: {
+      medium: "/network/studio/openclaw-skillshub-600.webp",
+      large: "/network/studio/openclaw-skillshub-1200.webp",
+    },
     action: { label: "Read the install guide", url: "https://openclaw-skillshub.com/install/" },
     repo: "https://github.com/douphealth/claw-skills-hub",
   },

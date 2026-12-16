@@ -1,3 +1,4 @@
+import { BOOT_THEME, THEME_COLORS } from "@/lib/appearance";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import {
   Outlet,
@@ -90,7 +91,6 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
           "Founder portfolio: technical SEO, indexation and AI product engineering with source-backed case studies.",
       },
       { name: "author", content: "Alexios Papaioannou" },
-      { name: "theme-color", content: "#0a0b0d" },
       { property: "og:title", content: "Alexios Papaioannou | Applied AI & Product Engineering" },
       {
         property: "og:description",
@@ -122,8 +122,15 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 
 function RootShell({ children }: { children: ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <head>
+        <meta
+          name="theme-color"
+          id="browser-theme"
+          content={THEME_COLORS.day}
+          suppressHydrationWarning
+        />
+        <script dangerouslySetInnerHTML={{ __html: BOOT_THEME }} />
         <HeadContent />
       </head>
       <body>

@@ -135,7 +135,7 @@ function CaseStudyPage() {
           <p className="mt-6 max-w-2xl text-lg opacity-85">{s.measurement}</p>
           <a
             href={mailto(`Project like ${s.name}`)}
-            className="mt-8 inline-flex items-center gap-2 rounded-full bg-accent px-5 py-2.5 text-sm text-accent-foreground transition hover:bg-sun hover:text-ink"
+            className="mt-8 inline-flex items-center gap-2 rounded-full bg-accent px-5 py-2.5 text-sm text-accent-foreground transition hover:opacity-85"
           >
             Discuss a related project <ArrowUpRight className="size-4" />
           </a>

@@ -218,18 +218,18 @@ function Preflight() {
                 setRes(null);
               }}
               placeholder="example.com/your-page"
-              className="min-w-0 flex-1 rounded-full border border-primary-foreground/30 bg-transparent px-6 py-3.5 placeholder:text-primary-foreground/40 focus:border-sun focus:outline-none"
+              className="min-w-0 flex-1 rounded-full border border-input bg-transparent px-6 py-3.5 placeholder:text-muted-foreground focus:border-sun focus:outline-none"
               inputMode="url"
               autoComplete="url"
             />
-            <button className="inline-flex items-center justify-center gap-2 rounded-full bg-sun px-6 py-3.5 font-medium text-ink transition hover:bg-accent hover:text-accent-foreground">
+            <button className="inline-flex items-center justify-center gap-2 rounded-full bg-accent px-6 py-3.5 font-medium text-accent-foreground transition hover:opacity-85">
               Create checklist <ArrowUpRight className="size-4" />
             </button>
           </form>
           <p className="eyebrow mt-4 opacity-60">Runs locally. Only share a public URL.</p>
         </Reveal>
         <div
-          className="min-h-[15rem] rounded-2xl border border-primary-foreground/25 bg-ink/30 p-6"
+          className="min-h-[15rem] rounded-2xl border border-border bg-card p-6"
           aria-live="polite"
         >
           {!res && (
@@ -254,7 +254,7 @@ function Preflight() {
                     <span
                       className={cn(
                         "mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full",
-                        c.ok ? "bg-sun text-ink" : "bg-accent text-accent-foreground",
+                        c.ok ? "bg-secondary text-foreground" : "bg-accent text-accent-foreground",
                       )}
                     >
                       {c.ok ? <Check className="size-3" /> : <X className="size-3" />}
@@ -312,7 +312,7 @@ function Intake() {
     window.location.href = mailto(`Project enquiry — ${url || "website"}`, body);
   };
   const field =
-    "w-full rounded-2xl border border-border bg-card px-5 py-3.5 focus:border-foreground focus:outline-none";
+    "w-full rounded-2xl border border-border bg-card px-5 py-3.5 placeholder:text-muted-foreground focus:border-foreground focus:outline-none";
   return (
     <form onSubmit={submit} className="grid gap-4 text-left">
       <div className="grid gap-3 sm:grid-cols-2">

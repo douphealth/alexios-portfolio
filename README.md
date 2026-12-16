@@ -46,6 +46,12 @@ The homepage renders the main website links on the server. Visitors can filter t
 
 The [local evaluator](src/lib/promptScore.ts) uses the scoring portion of [PromptGrade v2](https://github.com/douphealth/neural-prompt-coach/blob/1af14baff885dd8eb8fd8f0742a22c5276b4efb6/src/lib/promptAnalyzer.ts). It checks eight structural dimensions without storing or transmitting prompt text. A score describes prompt structure, not the truth of a model response. When updating the rubric, keep the linked [scoring report](https://github.com/douphealth/neural-prompt-coach/blob/1af14baff885dd8eb8fd8f0742a22c5276b4efb6/docs/scoring-consistency.md), examples and [regression tests](src/test/applied-ai.test.tsx) aligned.
 
+## Appearance and website artwork
+
+Day/night follows the device by default. The sun/moon control saves a visitor’s choice in their browser, and **Use device theme** in the footer restores the default. Site-wide color tokens adapt without a flash or a server request.
+
+The website explorer’s original project illustrations are in [public/network/studio](public/network/studio). Keep thumbnail, medium and large images separate so the page only requests the size it needs. Illustrations are labelled and don't depict actual product interfaces.
+
 ## Deployment
 
 The existing Cloudflare Pages project builds from GitHub. After pushing to **main**, check the Cloudflare Pages result on that commit and open the production URL above. To roll back a release, revert its commit and push the revert. The [Lovable project](https://lovable.dev/projects/e7da7d2b-43a7-4547-bf6c-a4ae6d407d4e) remains connected to this repository.

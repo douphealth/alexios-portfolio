@@ -1,6 +1,7 @@
 import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { ArrowUpRight, Menu, Search, X } from "lucide-react";
+import { ThemeToggle } from "./ThemeToggle";
 const CommandPalette = lazy(() =>
   import("./CommandPalette").then((m) => ({ default: m.CommandPalette })),
 );
@@ -61,6 +62,7 @@ export function SiteHeader() {
             <span>Alexios Papaioannou</span>
           </Link>
           <div className="bar-tools">
+            <ThemeToggle />
             <button
               type="button"
               ref={search}

@@ -63,9 +63,17 @@ export function WebsiteCollection() {
                   type="button"
                   aria-label={`Preview ${site.name}`}
                   aria-pressed={active === site}
+                  aria-controls={active === site ? "website-preview" : undefined}
                   onClick={() => setSelection(site.name)}
                 >
-                  <img src={site.image} alt="" width={70} height={48} loading="lazy" />
+                  <img
+                    src={site.image}
+                    alt=""
+                    width={70}
+                    height={48}
+                    decoding="async"
+                    loading="lazy"
+                  />
                   <span>
                     <strong>{site.name}</strong>
                     <small>{site.discipline}</small>
@@ -82,20 +90,40 @@ export function WebsiteCollection() {
               </div>
               {active === site && (
                 <article
+                  id="website-preview"
                   className="collection-preview"
                   style={{ gridRowEnd: `span ${sites.length}` }}
                   aria-label={`${site.name} preview`}
                 >
                   <div className="collection-sticky" key={site.url}>
-                    <div className="collection-art">
+                    <figure
+                      className="collection-art"
+                      data-illustrated={Boolean(site.illustration)}
+                    >
                       <img
-                        src={site.image}
+                        src={site.illustration?.medium ?? site.image}
+                        srcSet={
+                          site.illustration
+                            ? `${site.illustration.medium} 600w, ${site.illustration.large} 1200w`
+                            : undefined
+                        }
+                        sizes={
+                          site.illustration
+                            ? "(max-width: 680px) 90vw, (max-width: 1050px) 49vw, (max-width: 1400px) 51vw, 732px"
+                            : undefined
+                        }
                         alt={site.alt}
-                        width={530}
-                        height={295}
+                        width={site.illustration ? 1200 : 530}
+                        height={site.illustration ? 800 : 295}
+                        decoding="async"
                         loading="lazy"
                       />
-                    </div>
+                      {site.illustration && (
+                        <figcaption className="collection-art-label">
+                          Project illustration
+                        </figcaption>
+                      )}
+                    </figure>
                     <div className="collection-preview-copy">
                       <p className="folio-kicker">
                         <span /> {new URL(site.url).hostname}

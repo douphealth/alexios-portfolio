@@ -1,3 +1,4 @@
+import { UseDeviceTheme } from "./ThemeToggle";
 import { Link } from "@tanstack/react-router";
 import { GITHUB_URL } from "@/data/portfolio";
 
@@ -23,6 +24,7 @@ export function SiteFooter() {
           <a target="_blank" rel="noreferrer" href={GITHUB_URL}>
             GitHub ↗
           </a>
+          <UseDeviceTheme />
         </nav>
         <span>© {new Date().getFullYear()}</span>
       </div>
