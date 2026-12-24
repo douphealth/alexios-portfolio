@@ -1,9 +1,9 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { ArrowDown, ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
-import { mainSites, recentProjects, type Project } from "@/data/portfolio";
+import { appTopics, mainSites, recentProjects, type Project } from "@/data/portfolio";
 
-const features = [...mainSites, ...recentProjects].filter(
+const features = ([...mainSites, ...recentProjects] as Project[]).filter(
   (project): project is Project & { cover: { src: string; alt: string }; url: string } =>
     Boolean(project.cover && project.url),
 );
@@ -59,21 +59,38 @@ export function PortfolioIntro() {
   );
 }
 
+const NEWEST = 6;
+const topics = appTopics.map((name) => ({
+  name,
+  apps: recentProjects.filter((app) => app.group === name),
+}));
+/** What “Show all” adds below the newest cards: short rows per topic instead of more cards. */
+const olderTopics = topics
+  .map(({ name, apps }) => ({
+    name,
+    apps: apps.filter((app) => recentProjects.indexOf(app) >= NEWEST),
+  }))
+  .filter(({ apps }) => apps.length > 0);
+
 export function LatestWork() {
   const [filter, setFilter] = useState("All");
   const [expanded, setExpanded] = useState(false);
-  const categories = ["All", ...new Set(recentProjects.map((project) => project.category))];
-  const matches = recentProjects.filter(
-    (project) => filter === "All" || project.category === filter,
-  );
-  const visible = expanded ? matches : matches.slice(0, 6);
+  const index = useRef<HTMLDivElement>(null);
+  // The “Show all” button disappears when used, so the keyboard position moves to the new rows.
+  useEffect(() => {
+    if (expanded) index.current?.focus({ preventScroll: true });
+  }, [expanded]);
+  const all = filter === "All";
+  const matches = all ? recentProjects : topics.find((topic) => topic.name === filter)!.apps;
+  const cards = all ? matches.slice(0, NEWEST) : matches;
+  const shown = all && expanded ? matches.length : cards.length;
 
   return (
     <section id="latest" className="folio-latest" aria-labelledby="latest-title">
       <div className="folio-section-head">
         <div>
           <p className="folio-kicker">
-            <span /> Independent tools
+            <span /> Apps and tools / Newest first
           </p>
           <h2 id="latest-title">More from the studio</h2>
         </div>
@@ -81,24 +98,34 @@ export function LatestWork() {
           Full project atlas <ArrowUpRight size={16} />
         </Link>
       </div>
-      <div className="folio-filter" role="group" aria-label="Filter recent projects">
-        {categories.map((item) => (
+      <div className="folio-filter" role="group" aria-label="Filter apps by topic">
+        {[{ name: "All", apps: recentProjects }, ...topics].map(({ name, apps }) => (
           <button
             type="button"
-            key={item}
-            aria-pressed={filter === item}
+            key={name}
+            aria-pressed={filter === name}
             onClick={() => {
-              setFilter(item);
+              setFilter(name);
               setExpanded(false);
             }}
           >
-            {item}
+            {name} <small aria-hidden="true">{apps.length}</small>
           </button>
         ))}
       </div>
       <ul className="release-grid">
-        {visible.map((p) => (
+        {cards.map((p) => (
           <li key={p.name}>
+            <div className="release-shot">
+              <img
+                src={p.shot.src}
+                alt={p.shot.alt}
+                width={800}
+                height={450}
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
             <p className="folio-discipline">{p.discipline}</p>
             <h3>
               <a href={p.url} target="_blank" rel="noreferrer">
@@ -110,23 +137,45 @@ export function LatestWork() {
               <a href={p.url} target="_blank" rel="noreferrer" aria-label={`Visit ${p.name}`}>
                 Visit website <ArrowUpRight size={13} />
               </a>
-              <a
-                href={p.repo}
-                target="_blank"
-                rel="noreferrer"
-                aria-label={`View ${p.name} source on GitHub`}
-              >
-                Source
-              </a>
+              {p.repo && (
+                <a
+                  href={p.repo}
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label={`View ${p.name} source on GitHub`}
+                >
+                  Source
+                </a>
+              )}
             </div>
           </li>
         ))}
       </ul>
+      {all && expanded && (
+        <div className="app-index" ref={index} tabIndex={-1} role="group" aria-label="Older apps">
+          {olderTopics.map(({ name, apps }) => (
+            <section key={name} aria-label={name}>
+              <h3 className="folio-discipline">{name}</h3>
+              <ul>
+                {apps.map((p) => (
+                  <li key={p.name}>
+                    <a href={p.url} target="_blank" rel="noreferrer">
+                      <span>{p.name}</span>
+                      <ArrowUpRight size={17} />
+                      <p>{p.blurb}</p>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          ))}
+        </div>
+      )}
       <div className="folio-results">
         <span aria-live="polite">
-          {visible.length} of {matches.length} projects
+          {shown} of {matches.length} apps
         </span>
-        {visible.length < matches.length && (
+        {shown < matches.length && (
           <button type="button" className="folio-text-link" onClick={() => setExpanded(true)}>
             Show all {matches.length} <ArrowDown size={15} />
           </button>

@@ -47,6 +47,9 @@ export function CommandPalette({
           <CommandItem onSelect={() => go(() => navigate({ to: "/", hash: "websites" }))}>
             Explore the main website collection
           </CommandItem>
+          <CommandItem onSelect={() => go(() => navigate({ to: "/", hash: "latest" }))}>
+            Browse apps and tools by topic
+          </CommandItem>
           <CommandItem onSelect={() => go(() => navigate({ to: "/projects" }))}>
             Project atlas — every public record
           </CommandItem>

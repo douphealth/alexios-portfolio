@@ -15,7 +15,7 @@ export function SiteFooter() {
             Work
           </Link>
           <Link to="/" hash="latest">
-            Releases
+            Apps
           </Link>
           <Link to="/" hash="preflight">
             URL checker

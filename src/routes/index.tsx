@@ -5,6 +5,7 @@ import portrait from "@/assets/alexios-portrait.webp";
 import {
   caseStudies,
   mainSites,
+  recentProjects,
   cloudflarePicks,
   mailto,
   GITHUB_URL,
@@ -20,7 +21,7 @@ import { cn } from "@/lib/utils";
 const base = "https://alexios-portfolio.pages.dev/";
 const title = "Alexios Papaioannou | AI Tools, Agents & Product Engineering";
 const description =
-  "Explore Alexios Papaioannou’s AI projects, try the PromptGrade scoring engine, and inspect how he builds with models, source data and human review.";
+  "Explore Alexios Papaioannou’s AI projects, websites and apps, try the PromptGrade scoring engine, and see how he builds with source data and human review.";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
@@ -73,11 +74,18 @@ export const Route = createFileRoute("/")({
                   url: base + "work/" + c.slug,
                 })),
               },
-              hasPart: mainSites.map((site) => ({
-                "@type": "WebSite",
-                name: site.name,
-                url: site.url,
-              })),
+              hasPart: [
+                ...mainSites.map((site) => ({
+                  "@type": "WebSite",
+                  name: site.name,
+                  url: site.url,
+                })),
+                ...recentProjects.map((app) => ({
+                  "@type": "WebApplication",
+                  name: app.name,
+                  url: app.url,
+                })),
+              ],
             },
           ],
         }),

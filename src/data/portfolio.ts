@@ -18,13 +18,107 @@ export type Project = {
   cover?: { src: string; alt: string };
 };
 
-export const recentProjects: Project[] = [
+/** Topics of the app collection on the home page, in the order of the filter buttons. */
+export const appTopics = [
+  "AI & software",
+  "Health & running",
+  "Home, plants & pets",
+  "Money, work & travel",
+  "Making & fun",
+] as const;
+
+export type App = Project & {
+  url: string;
+  discipline: string;
+  group: (typeof appTopics)[number];
+  /** A real picture of the live app: 800 × 450 WebP in public/apps, under 45 KB. */
+  shot: { src: string; alt: string };
+};
+
+/** Set this to false to take Pithami off the list. */
+const SHOW_PITHAMI: boolean = true;
+
+const pithami: App = {
+  name: "Pithami",
+  url: "https://pithami.pages.dev/",
+  category: "Decision tools",
+  discipline: "Room planning",
+  group: "Home, plants & pets",
+  blurb:
+    "Measure a room with your phone and see how the furniture you already own could fit better.",
+  shot: { src: "/apps/pithami.webp", alt: "Pithami with a furnished room seen from above" },
+};
+
+/** Newest first. The first six are shown before a visitor picks a topic. */
+export const recentProjects: App[] = [
+  {
+    name: "Best at What",
+    url: "https://pinpoint-ai-47c.pages.dev/",
+    category: "AI products",
+    discipline: "AI model comparison",
+    group: "AI & software",
+    blurb:
+      "See which AI models score highest on independent tests, what each would cost you and which one suits your job.",
+    shot: {
+      src: "/apps/best-at-what.webp",
+      alt: "Best at What with AI models shown as balls, larger for a higher score",
+    },
+  },
+  {
+    name: "Topsoil",
+    url: "https://plants.plantastichaven.com/",
+    category: "Decision tools",
+    discipline: "Houseplant care",
+    group: "Home, plants & pets",
+    blurb:
+      "Find out if a houseplant needs water today and why, or look up whether it is toxic to pets and children.",
+    shot: { src: "/apps/topsoil.webp", alt: "Topsoil asking: does it need water today?" },
+  },
+  {
+    name: "Long Light",
+    url: "https://run.gearuptofit.com/",
+    category: "Decision tools",
+    discipline: "Running plans",
+    group: "Health & running",
+    blurb:
+      "Find out what you can run today and get a plan that is built from it and changes after every run.",
+    shot: { src: "/apps/long-light.webp", alt: "Long Light with the words Start where you are" },
+  },
+  {
+    name: "Your Year",
+    url: "https://year.mysticaldigits.com/",
+    category: "Creative tools",
+    discipline: "Private journal",
+    group: "Making & fun",
+    blurb:
+      "See your life as rows of nine years and add a lamp for each thing that happened, in a journal that stays on your phone.",
+    shot: {
+      src: "/apps/your-year.webp",
+      alt: "Your Year with an example life drawn as rows of years",
+    },
+  },
+  ...(SHOW_PITHAMI ? [pithami] : []),
+  {
+    name: "Plaka",
+    url: "https://plaka-3d.pages.dev/",
+    category: "Creative tools",
+    discipline: "3D printing",
+    group: "Making & fun",
+    blurb:
+      "Pick a design such as a pot, box or hook, type your measurements and download a 3MF file to print. No CAD needed.",
+    shot: { src: "/apps/plaka.webp", alt: "Plaka with a plant pot and sliders for its size" },
+  },
   {
     name: "Signalroom",
     url: "https://signalroom.store/",
     repo: "https://github.com/douphealth/signal-room",
     category: "Operations",
     discipline: "Status monitoring",
+    group: "AI & software",
+    shot: {
+      src: "/apps/signalroom.webp",
+      alt: "Signalroom showing how many services are clear or need attention",
+    },
     blurb:
       "See which AI and developer services are reporting incidents, then open the provider’s own status report.",
   },
@@ -34,6 +128,8 @@ export const recentProjects: Project[] = [
     repo: "https://github.com/douphealth/stain-solver",
     category: "Decision tools",
     discipline: "Textile care",
+    group: "Home, plants & pets",
+    shot: { src: "/apps/stain-solver.webp", alt: "Stain Solver asking what spilled" },
     blurb: "Choose the spill and fabric to find the first step to take before you wash.",
   },
   {
@@ -42,6 +138,11 @@ export const recentProjects: Project[] = [
     repo: "https://github.com/douphealth/tender-atlas",
     category: "Decision tools",
     discipline: "Procurement",
+    group: "Money, work & travel",
+    shot: {
+      src: "/apps/tender-atlas.webp",
+      alt: "TenderAtlas with a search box and the latest notices",
+    },
     blurb:
       "Find public procurement notices across official sources and follow each opportunity back to its publisher.",
   },
@@ -51,6 +152,11 @@ export const recentProjects: Project[] = [
     repo: "https://github.com/douphealth/solar-payback",
     category: "Decision tools",
     discipline: "Energy modelling",
+    group: "Money, work & travel",
+    shot: {
+      src: "/apps/solar-payback.webp",
+      alt: "SolarPayback start page with solar panels on a roof",
+    },
     blurb:
       "Compare the payback period of a rooftop solar quote using local production estimates and your electricity costs.",
     cover: { src: "/work/solarpayback.webp", alt: "Solar panels on a roof at sunset" },
@@ -61,6 +167,11 @@ export const recentProjects: Project[] = [
     repo: "https://github.com/douphealth/check-the-tag",
     category: "Decision tools",
     discipline: "Laundry care",
+    group: "Home, plants & pets",
+    shot: {
+      src: "/apps/check-the-tag.webp",
+      alt: "Check The Tag with care symbols on a clothing label",
+    },
     blurb:
       "Match the symbols on a garment label to plain-language washing and drying instructions.",
   },
@@ -70,6 +181,8 @@ export const recentProjects: Project[] = [
     repo: "https://github.com/douphealth/stop-that",
     category: "Decision tools",
     discipline: "Digital privacy",
+    group: "AI & software",
+    shot: { src: "/apps/stop-that.webp", alt: "STOP THAT! with a list of annoying notifications" },
     blurb:
       "Look up the setting that controls an unwanted notification, pop-up or autoplay feature.",
   },
@@ -79,6 +192,8 @@ export const recentProjects: Project[] = [
     repo: "https://github.com/douphealth/cabin-volt",
     category: "Decision tools",
     discipline: "Air travel",
+    group: "Money, work & travel",
+    shot: { src: "/apps/cabin-volt.webp", alt: "CabinVolt asking: can this power bank fly?" },
     blurb:
       "Check a power bank against published airline policies and model-specific recall records before packing.",
   },
@@ -88,6 +203,11 @@ export const recentProjects: Project[] = [
     repo: "https://github.com/douphealth/buy-once",
     category: "Decision tools",
     discipline: "Consumer technology",
+    group: "Money, work & travel",
+    shot: {
+      src: "/apps/buy-once.webp",
+      alt: "BuyOnce with a video doorbell, a camera and a smart ring",
+    },
     blurb: "See which smart-device features keep working when you cancel the subscription.",
     cover: { src: "/work/buyonce.webp", alt: "A video doorbell, security camera and smart ring" },
   },
@@ -97,6 +217,8 @@ export const recentProjects: Project[] = [
     repo: "https://github.com/douphealth/fix-or-refund",
     category: "Decision tools",
     discipline: "Consumer rights",
+    group: "Money, work & travel",
+    shot: { src: "/apps/fix-or-refund.webp", alt: "Fix or Refund? start page for broken products" },
     blurb:
       "Explore repair and seller-remedy options for a faulty purchase using EU consumer guidance.",
   },
@@ -106,6 +228,8 @@ export const recentProjects: Project[] = [
     repo: "https://github.com/douphealth/border-cover",
     category: "Decision tools",
     discipline: "Insurance research",
+    group: "Money, work & travel",
+    shot: { src: "/apps/border-cover.webp", alt: "BorderCover Atlas with a car on a coast road" },
     blurb:
       "Research whether a motor policy covers a cross-border trip and trace each condition to its source.",
     cover: {
@@ -119,8 +243,132 @@ export const recentProjects: Project[] = [
     repo: "https://github.com/douphealth/offramp",
     category: "Decision tools",
     discipline: "Subscription management",
+    group: "Money, work & travel",
+    shot: { src: "/apps/offramp.webp", alt: "Offramp with a search box for subscriptions" },
     blurb:
       "Find the cancellation steps for a subscription based on where you signed up and who bills you.",
+  },
+  {
+    name: "FoodScan",
+    caseStudy: "foodscan",
+    url: "https://food-scan.gearuptofit.com/",
+    repo: "https://github.com/douphealth/foodscan",
+    category: "Decision tools",
+    discipline: "Food labels",
+    group: "Health & running",
+    flagship: true,
+    blurb:
+      "Scan food barcodes to read the grade and ingredients, then see which packet compares best.",
+    shot: { src: "/apps/foodscan.webp", alt: "FoodScan asking: which one should I take?" },
+  },
+  {
+    name: "The Daily Table",
+    url: "https://daily-table.gearuptofit.com/",
+    category: "Decision tools",
+    discipline: "Recipes & meal plans",
+    group: "Health & running",
+    blurb:
+      "Enter the food you have at home to see what you can cook now, then plan the week and its shopping.",
+    shot: {
+      src: "/apps/daily-table.webp",
+      alt: "The Daily Table with four dinners on a wooden table",
+    },
+  },
+  {
+    name: "Fitness Plan",
+    url: "https://fitness-plan.gearuptofit.com/",
+    category: "Decision tools",
+    discipline: "Workout plans",
+    group: "Health & running",
+    blurb:
+      "Build an eight-week workout plan around your goal, equipment and free days, then log each session.",
+    shot: { src: "/apps/fitness-plan.webp", alt: "Fitness Plan with an example training week" },
+  },
+  {
+    name: "Shoe Finder",
+    url: "https://gearuptofit.com/shoe-finder/",
+    category: "Decision tools",
+    discipline: "Running shoes",
+    group: "Health & running",
+    blurb:
+      "Answer ten questions about where you run and how you like shoes to feel, and get one pair to try first.",
+    shot: { src: "/apps/shoe-finder.webp", alt: "Shoe Finder asking where you will use the shoes" },
+  },
+  {
+    name: "Watch Match",
+    url: "https://gearuptofit.com/watch-match/",
+    category: "Decision tools",
+    discipline: "Fitness watches",
+    group: "Health & running",
+    blurb:
+      "Compare fitness watches by phone, budget, size and battery life, or take a quiz for a shortlist.",
+    shot: {
+      src: "/apps/watch-match.webp",
+      alt: "Watch Match with two fitness watches side by side",
+    },
+  },
+  {
+    name: "Supplement Match",
+    url: "https://gearuptofit.com/supplement-match/",
+    category: "Decision tools",
+    discipline: "Food & supplements",
+    group: "Health & running",
+    blurb:
+      "Tap what you eat on a normal day to see what your food already covers before you look at supplements.",
+    shot: {
+      src: "/apps/supplement-match.webp",
+      alt: "Supplement Match with an example plate of food",
+    },
+  },
+  {
+    name: "ProCare",
+    url: "https://procare.plantastichaven.com/",
+    category: "Decision tools",
+    discipline: "Plant rescue",
+    group: "Home, plants & pets",
+    blurb:
+      "Answer seven questions about a struggling houseplant and get a seven-day checklist to follow.",
+    shot: { src: "/apps/procare.webp", alt: "ProCare start page with houseplants by a window" },
+  },
+  {
+    name: "Frenchie Care Plan",
+    url: "https://care-plan.frenchyfab.com/",
+    repo: "https://github.com/douphealth/frenchie-care-compass",
+    category: "Decision tools",
+    discipline: "French Bulldog care",
+    group: "Home, plants & pets",
+    blurb:
+      "Answer a few questions about your French Bulldog and get a routine for feeding, exercise and grooming.",
+    shot: {
+      src: "/apps/frenchie-care-plan.webp",
+      alt: "Frenchie Care Plan with a sitting French Bulldog",
+    },
+  },
+  {
+    name: "Mouse Control Planner",
+    url: "https://elimination.micegoneguide.com/",
+    category: "Decision tools",
+    discipline: "Pest control",
+    group: "Home, plants & pets",
+    blurb:
+      "Answer seven questions about the signs you have seen and get steps for today and this week, each with its source.",
+    shot: {
+      src: "/apps/mouse-control-planner.webp",
+      alt: "Mouse Control Planner with a drawing of a house",
+    },
+  },
+  {
+    name: "Mystic Blueprint",
+    url: "https://blueprint.mysticaldigits.com/",
+    category: "Creative tools",
+    discipline: "Numerology",
+    group: "Making & fun",
+    blurb:
+      "Enter a birth name and date to read your six core numerology numbers, for reflection and entertainment.",
+    shot: {
+      src: "/apps/mystic-blueprint.webp",
+      alt: "Mystic Blueprint form for a birth name and date",
+    },
   },
 ];
 
@@ -217,7 +465,10 @@ export const mainSites: MainSite[] = [
       src: "/network/plantastichaven-cover.webp",
       alt: "Philodendrons growing on a sunlit plant shelf",
     },
-    action: { label: "Try the light calculator", url: "https://plantastichaven.com/#calculator" },
+    action: {
+      label: "Try the window light finder",
+      url: "https://plantastichaven.com/#calculator",
+    },
     repo: "https://github.com/douphealth/plantastichaven",
   },
   {
@@ -327,7 +578,7 @@ export const cloudflarePicks: Project[] = [
   },
   {
     name: "GrowOS",
-    url: "https://grow-stack-engine-945df4aa.pages.dev/",
+    url: "https://grow-plan.gearuptogrow.com/",
     repo: "https://github.com/douphealth/grow-stack-engine-945df4aa",
     category: "Decision tools",
     discipline: "Daily planning",
@@ -363,93 +614,6 @@ export const projects: Project[] = [
     category: "Search & publishing",
     blurb: "Discovers, diagnoses and prioritizes URL indexation problems.",
     caseStudy: "index-engine",
-  },
-  {
-    name: "Open FoodScan",
-    flagship: true,
-    url: "https://food-scan.gearuptofit.com/",
-    repo: "https://github.com/douphealth/foodscan",
-    category: "AI products",
-    blurb: "Barcode intelligence with nutrition, allergens and honest price sources.",
-    caseStudy: "foodscan",
-  },
-  {
-    name: "Mission Control",
-    flagship: true,
-    url: "https://mission-control-21072026.pages.dev/",
-
-    category: "Operations",
-    blurb: "One timeline for websites, builds, tasks and infrastructure.",
-    caseStudy: "mission-control",
-  },
-  {
-    name: "Plantastic Haven Pro",
-    url: "https://procare.plantastichaven.com/",
-    category: "AI products",
-    blurb: "Plant care planning companion.",
-  },
-  {
-    name: "Mystic Blueprint",
-    url: "https://blueprint.mysticaldigits.com/",
-    category: "AI products",
-    blurb: "Personal numerology blueprint generator.",
-  },
-  {
-    name: "Frenchie Care Compass",
-    url: "https://care-plan.frenchyfab.com/",
-    repo: "https://github.com/douphealth/frenchie-care-compass",
-    category: "AI products",
-    blurb: "Personalized French Bulldog care plans.",
-  },
-  {
-    name: "Mice Solver Pro",
-    url: "https://elimination.micegoneguide.com/",
-    category: "AI products",
-    blurb: "Step-by-step rodent elimination planner.",
-  },
-  {
-    name: "RunMatch",
-    flagship: true,
-    url: "https://runmatch.gearup-flow-master.pages.dev/",
-    repo: "https://github.com/douphealth/gearuptofit-runmatch-ai-buddy",
-    category: "AI products",
-    blurb: "AI running companion and matcher.",
-  },
-  {
-    name: "Fitness Plan",
-    url: "https://fitness-plan.gearup-flow-master.pages.dev/",
-    category: "AI products",
-    blurb: "Personalized fitness plan builder.",
-  },
-  {
-    name: "Shoe Match",
-    url: "https://gearuptofit.com/shoe-finder/",
-    category: "AI products",
-    blurb: "Find the right running shoe.",
-  },
-  {
-    name: "Watch Match",
-    url: "https://gearuptofit.com/watch-match",
-    category: "AI products",
-    blurb: "Find the right fitness watch.",
-  },
-  {
-    name: "Supplement Match",
-    url: "https://gearuptofit.com/supplement-match",
-    category: "AI products",
-    blurb: "Supplement recommendations with context.",
-  },
-  {
-    name: "GearUpToFit Fitness Plan",
-    url: "https://gearuptofit.com/fitness-plan",
-    category: "AI products",
-    blurb: "On-site fitness planning tool.",
-  },
-  {
-    name: "Backlink Command Center",
-    repo: "https://github.com/douphealth/backlink-command-center",
-    category: "Operations",
-    blurb: "Backlink tracking and outreach operations.",
   },
 ];
 
@@ -488,7 +652,7 @@ export const caseStudies: CaseStudy[] = [
     implementation:
       "I separated prompt evaluation from model generation. The scorer recognizes whole words and explicit phrases, checks eight dimensions and averages the results. A rewrite goes back through the same rubric as the original. The score is a structural check, not a prediction of model quality.",
     evidence:
-      "I ran a set of 15 prompts three times per engine. The revised scorer returned the same score on each repeat. One useful regression case: “specific” must not count as an “if” condition. You can try the actual scoring code on this portfolio.",
+      "I ran a set of 15 prompts three times per engine. The revised scorer returned the same score on each repeat. One useful regression case: “specific” must not count as an “if” condition. The lab on this portfolio runs that scoring code. The live app has moved to a newer version that first works out the kind of job and leaves out checks it doesn’t need, so its score can differ.",
     measurement:
       "To test whether a rewrite helps, run both prompts against the same model and compare outputs against the task’s acceptance criteria. Hold the model settings fixed, repeat the runs and review errors without seeing which prompt produced each answer.",
     repo: "https://github.com/douphealth/neural-prompt-coach",
@@ -575,9 +739,9 @@ export const caseStudies: CaseStudy[] = [
   {
     slug: "foodscan",
     index: "05",
-    name: "Open FoodScan",
+    name: "FoodScan",
     kicker: "Everyday intelligence",
-    title: "Open FoodScan — Food Intelligence",
+    title: "FoodScan — Food Intelligence",
     tagline: "Food decisions made clearer — without pretending uncertain data is fact.",
     problem: "Labels, allergens and prices are difficult to compare reliably.",
     built:
@@ -587,32 +751,11 @@ export const caseStudies: CaseStudy[] = [
     implementation:
       "The public repository documents a barcode-driven consumer app that distinguishes recent recorded prices, historical prices, estimates and records without verified pricing.",
     evidence:
-      "The source separates recorded prices by market and currency. Open the pricing rules to see why a previous observation is different from a current price.",
+      "The source separates recorded prices by market and currency, and gives each one its date, so an old observation is not presented as today’s price.",
     measurement:
       "Measure successful product scans, resolved alternatives, incomplete-record refusals and conversion events using real instrumentation.",
     repo: "https://github.com/douphealth/foodscan",
     live: "https://food-scan.gearuptofit.com/",
-  },
-  {
-    slug: "mission-control",
-    index: "06",
-    name: "Mission Control",
-    kicker: "Operating systems",
-    title: "Mission Control — Digital Operations Platform",
-    tagline: "One place to see the work, the priorities and the next decision.",
-    problem: "Websites, builds, tasks and infrastructure were fragmented across multiple tools.",
-    built:
-      "Unified capture, explainable priorities and a dashboard for specialized management modules.",
-    steps: ["Capture", "Prioritize", "Review"],
-    why: "Repository changes, publishing workflows, tasks, content audits, cloud deployments and personal operations can fragment decision making.",
-    implementation:
-      "I brought the timeline, task capture and priority queue together with separate views of the GitHub repositories and Cloudflare deployments.",
-    evidence:
-      "The dashboard brings the project timeline and deployment inventory together. A completed build only establishes that code shipped. It cannot tell me whether an authenticated integration still works.",
-    measurement:
-      "Review authenticated inventory completeness, cross-device synchronization durability, uptime and task completion metrics before reporting measured gains.",
-
-    live: "https://mission-control-21072026.pages.dev/",
   },
 ];
 

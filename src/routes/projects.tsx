@@ -37,9 +37,7 @@ const rows: Row[] = [
       kind: "Selected" as const,
       meta: [p.category, p.discipline, p.blurb].filter(Boolean).join(" · "),
     })),
-  ...repos
-    .filter((r) => r.url !== "https://github.com/douphealth/mission-control-21072026")
-    .map((r) => ({ name: r.name, url: r.url, kind: "GitHub" as const, meta: r.owner })),
+  ...repos.map((r) => ({ name: r.name, url: r.url, kind: "GitHub" as const, meta: r.owner })),
   ...pagesProjects.map((p) => ({
     name: p.name,
     url: p.url,
@@ -75,8 +73,8 @@ function Atlas() {
         </h1>
         <p className="mt-8 max-w-2xl text-lg text-muted-foreground">
           Explore websites and apps by purpose, or switch to source repositories and deployment
-          records. The Selected filter shows my curated projects. GitHub and Pages records are a
-          historical snapshot, not a live availability check.
+          records. The Selected filter shows my curated projects. GitHub and Pages records are an
+          archive. Every link was last checked on 24 December 2026.
         </p>
 
         <div className="md:sticky md:top-16 z-10 mt-12 flex flex-col gap-3 border-y border-foreground bg-background/95 py-4 backdrop-blur md:flex-row md:items-center">
