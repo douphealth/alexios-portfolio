@@ -10,6 +10,7 @@ const nav = [
   ["Work", "work"],
   ["Prompt lab", "prompt-lab"],
   ["Websites", "websites"],
+  ["Apps", "latest"],
   ["About", "about"],
 ] as const;
 

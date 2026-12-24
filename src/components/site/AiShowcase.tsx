@@ -235,6 +235,7 @@ export function PromptLab() {
             </div>
             <p id="lab-caveat">
               This score measures prompt structure. It can’t tell you if an answer will be accurate.
+              The live PromptGrade app uses a newer version, so its score can differ.
             </p>
           </div>
           <div className="lab-report">
