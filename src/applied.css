@@ -1617,3 +1617,73 @@ html[data-theme="day"] .turn-day {
     margin-left: 0;
   }
 }
+
+/* Round 4, 25 December 2026 */
+/* Fingers: the area that answers a touch is at least 44px high. Nothing looks different. */
+@media (pointer: coarse) {
+  .brand,
+  .icon-btn,
+  .text-link,
+  .folio-text-link,
+  .sample-picker button,
+  .draft-box button,
+  .score-detail summary,
+  .folio-controls button,
+  .folio-filter button,
+  .collection-topics button,
+  .photo-text h2 a,
+  .folio-latest h3 a,
+  .story a.inline-flex,
+  main button.rounded-full {
+    position: relative;
+  }
+  .brand::before,
+  .icon-btn::before,
+  .text-link::before,
+  .folio-text-link::before,
+  .sample-picker button::before,
+  .draft-box button::before,
+  .score-detail summary::before,
+  .folio-controls button::before,
+  .folio-filter button::before,
+  .collection-topics button::before,
+  .photo-text h2 a::before,
+  .folio-latest h3 a::before,
+  .story a.inline-flex::before,
+  main button.rounded-full::before {
+    content: "";
+    position: absolute;
+    inset: -7px -3px;
+  }
+  .sample-picker button::before,
+  .folio-controls button::before,
+  .folio-filter button::before,
+  .collection-topics button::before,
+  main button.rounded-full::before {
+    inset: -4px -3px;
+  }
+  .photo-text h2 a::before,
+  .folio-latest h3 a::before {
+    inset: -10px -3px;
+  }
+  .story a.eyebrow.inline-flex::before {
+    inset: -14px -3px;
+  }
+  .endbar nav {
+    row-gap: 0;
+  }
+  .endbar nav a,
+  .device-theme {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+  .device-theme {
+    gap: 0.3em;
+  }
+  /* Under 16px an iPhone zooms the page when the field is opened. */
+  main select.rounded-full {
+    min-height: 44px;
+    font-size: 16px;
+  }
+}
