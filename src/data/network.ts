@@ -504,7 +504,7 @@ export const groups: Group[] = [
       app("Homeswitch", {
         subject: "Home internet",
         who: "Parents, and anyone who wants a quiet dinner",
-        does: "Shows who is on the home Wi-Fi and cuts the internet for any device.",
+        does: "Shows who is on the home Wi-Fi and cuts the internet for the device they choose.",
         gives: "One switch for the house. It runs on their own computer.",
         built: "Node.js without dependencies, and a page in the browser",
         shot: "/apps/homeswitch.webp",
@@ -596,7 +596,7 @@ export const programs: Program[] = [
     watches: "Whether AI crawlers can open each page, and how directly the page answers.",
     decides: "Makes small, safe repairs, then checks them on the live page.",
     stops: "Anything larger goes on a short list for me.",
-    built: "Python, on a daily schedule",
+    built: "Python, on a schedule",
     sites: true,
   }),
   program({
@@ -606,7 +606,7 @@ export const programs: Program[] = [
     watches: "Every product link: missing, wrong, dead or without its disclosure.",
     decides: "Places real products and checks each product box again every day.",
     stops: "Every change is backed up and can be undone from its dashboard.",
-    built: "Python, on a daily schedule",
+    built: "Python, on a schedule",
     sites: true,
   }),
   program({
@@ -732,19 +732,19 @@ export const rules: { title: string; text: string; seen: string[] }[] = [
 export const runs: { place: string; what: string }[] = [
   {
     place: "WordPress",
-    what: "Eight content sites, each with its own design, calculators and checks written for it.",
+    what: "Eight content sites, with page designs and tools I wrote for them.",
   },
   {
     place: "Cloudflare",
-    what: "Almost every app, served close to the visitor. There is no server for me to look after.",
+    what: "Most of the apps. Each page is sent from a data centre near the visitor.",
   },
   {
     place: "GitHub",
-    what: "The code, its tests, and the daily timetable of the AEO and Amazon engines.",
+    what: "The code, its tests, and the timetable that starts the AEO and Amazon engines.",
   },
   {
     place: "My own computer",
-    what: "Index Engine works from here, so its passwords never leave the house.",
+    what: "Index Engine runs from here and reports to its private dashboard.",
   },
 ];
 

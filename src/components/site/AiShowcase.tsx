@@ -172,7 +172,12 @@ export function Work() {
               >
                 Case study <ArrowRight size={15} />
               </Link>
-              <a href={c.live} rel="noreferrer" target="_blank" aria-label={"Open " + c.name}>
+              <a
+                href={c.live}
+                rel="noreferrer"
+                target="_blank"
+                aria-label={"Open project: " + c.name}
+              >
                 Open project <ArrowUpRight size={15} />
               </a>
             </div>

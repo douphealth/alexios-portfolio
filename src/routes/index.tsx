@@ -125,9 +125,9 @@ function About() {
             working out why a page disappeared from search.
           </p>
           <p>
-            I do the whole job myself: the subject and the writing, the design, the app, the servers
-            it runs on, and the programs that check it afterwards. AI helps me build faster. What
-            goes out is still my decision.
+            I do the whole job myself: the subject and the writing, the design, the app, where it
+            runs, and the programs that check it afterwards. AI helps me build faster. What goes out
+            is still my decision.
           </p>
           <div className="actions">
             <a href={GITHUB_URL} target="_blank" rel="noreferrer" className="text-link">
