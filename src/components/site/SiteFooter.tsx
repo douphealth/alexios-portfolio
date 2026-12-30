@@ -11,16 +11,16 @@ export function SiteFooter() {
           Alexios Papaioannou
         </Link>
         <nav aria-label="Footer">
-          <Link to="/" hash="work">
-            Work
+          <Link to="/" hash="map">
+            The map
           </Link>
-          <Link to="/" hash="latest">
-            Apps
+          <Link to="/" hash="work">
+            Case studies
           </Link>
           <Link to="/" hash="preflight">
             URL checker
           </Link>
-          <Link to="/projects">Atlas</Link>
+          <Link to="/projects">All projects</Link>
           <a target="_blank" rel="noreferrer" href={GITHUB_URL}>
             GitHub ↗
           </a>

@@ -7,7 +7,8 @@ import {
   CommandItem,
   CommandList,
 } from "@/components/ui/command";
-import { caseStudies, projects, mailto, GITHUB_URL } from "@/data/portfolio";
+import { caseStudies, mailto, GITHUB_URL } from "@/data/portfolio";
+import { everything } from "@/data/network";
 
 export function CommandPalette({
   open,
@@ -33,7 +34,7 @@ export function CommandPalette({
               value={`case ${c.name}`}
               onSelect={() => go(() => navigate({ to: "/work/$slug", params: { slug: c.slug } }))}
             >
-              <span className="font-mono text-xs text-accent">{c.index}</span> {c.name}
+              {c.name}
             </CommandItem>
           ))}
         </CommandGroup>
@@ -41,17 +42,17 @@ export function CommandPalette({
           <CommandItem onSelect={() => go(() => navigate({ to: "/", hash: "prompt-lab" }))}>
             Try the PromptGrade prompt lab
           </CommandItem>
-          <CommandItem onSelect={() => go(() => navigate({ to: "/", hash: "work" }))}>
-            Explore AI projects
+          <CommandItem onSelect={() => go(() => navigate({ to: "/", hash: "map" }))}>
+            See everything on one map
           </CommandItem>
-          <CommandItem onSelect={() => go(() => navigate({ to: "/", hash: "websites" }))}>
-            Explore the main website collection
+          <CommandItem onSelect={() => go(() => navigate({ to: "/", hash: "logic" }))}>
+            How a question becomes a website, an app and a program
           </CommandItem>
-          <CommandItem onSelect={() => go(() => navigate({ to: "/", hash: "latest" }))}>
-            Browse apps and tools by topic
+          <CommandItem onSelect={() => go(() => navigate({ to: "/", hash: "programs" }))}>
+            The programs behind the websites
           </CommandItem>
           <CommandItem onSelect={() => go(() => navigate({ to: "/projects" }))}>
-            Project atlas — every public record
+            All projects, with pictures
           </CommandItem>
           <CommandItem onSelect={() => go(() => navigate({ to: "/", hash: "preflight" }))}>
             Run a URL preflight checklist
@@ -68,15 +69,15 @@ export function CommandPalette({
           </CommandItem>
         </CommandGroup>
         <CommandGroup heading="Websites & apps">
-          {projects
+          {everything
             .filter((p) => p.url)
             .map((p) => (
               <CommandItem
                 key={p.name}
-                value={`project ${p.name} ${p.url} ${p.discipline ?? ""} ${p.blurb}`}
+                value={`project ${p.name} ${p.url} ${p.subject} ${p.does}`}
                 onSelect={() => go(() => window.open(p.url, "_blank", "noopener,noreferrer"))}
               >
-                {p.name} <span className="ml-auto text-xs text-muted-foreground">{p.category}</span>
+                {p.name} <span className="ml-auto text-xs text-muted-foreground">{p.kind}</span>
               </CommandItem>
             ))}
         </CommandGroup>

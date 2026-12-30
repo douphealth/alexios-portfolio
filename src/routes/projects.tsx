@@ -1,189 +1,188 @@
 import { useMemo, useState } from "react";
-import { createFileRoute } from "@tanstack/react-router";
-import { ArrowUpRight, Search } from "lucide-react";
-import { projects } from "@/data/portfolio";
-import { repos, pagesProjects } from "@/data/inventory";
-import { cn } from "@/lib/utils";
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { ArrowRight, ArrowUpRight, Search } from "lucide-react";
+import { mainSites, projects } from "@/data/portfolio";
+import { everything, homeOf, programs, type Kind } from "@/data/network";
+import { pagesProjects, repos } from "@/data/inventory";
+import { signs } from "@/components/site/NetworkMap";
 
 export const Route = createFileRoute("/projects")({
   head: () => ({
     links: [{ rel: "canonical", href: "https://alexios-portfolio.pages.dev/projects" }],
     meta: [
-      { title: "Project Atlas — Websites, Apps & Source Code | Alexios Papaioannou" },
+      { title: "All Projects: Websites, Apps, Programs & Source Code | Alexios Papaioannou" },
       {
         name: "description",
         content:
-          "Searchable index of curated websites and apps, public GitHub repositories and Cloudflare Pages projects by Alexios Papaioannou.",
+          "Every website, app and program by Alexios Papaioannou, with a picture, what it does and what it gives. Public source code and older versions are listed below.",
       },
-      { property: "og:title", content: "Project Atlas | Alexios Papaioannou" },
+      { property: "og:title", content: "All projects | Alexios Papaioannou" },
       {
         property: "og:description",
-        content: "Explore websites, decision tools, source code and deployment records.",
+        content: "Websites, apps and programs, with a picture and a plain description of each.",
       },
       { property: "og:type", content: "website" },
+      { property: "og:image", content: "https://alexios-portfolio.pages.dev/share.jpg" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
-  component: Atlas,
+  component: AllProjects,
 });
 
-type Row = { name: string; url: string; kind: "Selected" | "GitHub" | "Pages"; meta: string };
-const rows: Row[] = [
-  ...projects
-    .filter((p) => p.url || p.repo)
-    .map((p) => ({
-      name: p.name,
-      url: (p.url ?? p.repo)!,
-      kind: "Selected" as const,
-      meta: [p.category, p.discipline, p.blurb].filter(Boolean).join(" · "),
-    })),
-  ...repos.map((r) => ({ name: r.name, url: r.url, kind: "GitHub" as const, meta: r.owner })),
-  ...pagesProjects.map((p) => ({
-    name: p.name,
-    url: p.url,
-    kind: "Pages" as const,
-    meta: new URL(p.url).host,
-  })),
+const kinds: { label: string; kind: Kind | null }[] = [
+  { label: "Everything", kind: null },
+  { label: "Websites", kind: "Website" },
+  { label: "Apps", kind: "App" },
+  { label: "Programs", kind: "Program" },
 ];
-const kinds = ["All", "Selected", "GitHub", "Pages"] as const;
-const PAGE = 30;
 
-function Atlas() {
-  const [q, setQ] = useState("");
-  const [kind, setKind] = useState<(typeof kinds)[number]>("All");
-  const [sort, setSort] = useState<"relevant" | "az">("relevant");
-  const [shown, setShown] = useState(PAGE);
+/** Repositories of something on this page. The rest are older versions and experiments. */
+const inUse = new Set([...projects, ...mainSites].flatMap((p) => p.repo ?? []));
+const current = repos.filter((r) => inUse.has(r.url));
+const older = repos.filter((r) => !inUse.has(r.url));
+
+function AllProjects() {
+  const [query, setQuery] = useState("");
+  const [kind, setKind] = useState<Kind | null>(null);
   const list = useMemo(() => {
-    const s = q.trim().toLowerCase();
-    let r = rows.filter(
-      (x) =>
-        (kind === "All" || x.kind === kind) &&
-        (!s || `${x.name} ${x.meta} ${x.url}`.toLowerCase().includes(s)),
-    );
-    if (sort === "az") r = [...r].sort((a, b) => a.name.localeCompare(b.name));
-    return r;
-  }, [q, kind, sort]);
+    const words = query.trim().toLowerCase().split(/\s+/).filter(Boolean);
+    return everything.filter((item) => {
+      const text = [item.name, item.kind, item.subject, item.who, item.does, item.gives, item.url]
+        .join(" ")
+        .toLowerCase();
+      return (!kind || item.kind === kind) && words.every((word) => text.includes(word));
+    });
+  }, [query, kind]);
 
   return (
-    <section className="atlas pb-28 pt-32">
-      <div className="mx-auto max-w-7xl px-5 md:px-8">
-        <p className="eyebrow text-accent">Portfolio directory</p>
-        <h1 className="mt-4 text-6xl font-light leading-[0.92] md:text-8xl">
-          The project <em className="text-muted-foreground">atlas.</em>
-        </h1>
-        <p className="mt-8 max-w-2xl text-lg text-muted-foreground">
-          Explore websites and apps by purpose, or switch to source repositories and deployment
-          records. The Selected filter shows my curated projects. GitHub and Pages records are an
-          archive. Every link was last checked on 24 December 2026.
+    <section className="atlas wrap all-projects">
+      <header className="map-head">
+        <h1>All projects</h1>
+        <p>
+          Each one with a picture, what it does and what it gives. To see how they belong together,{" "}
+          <Link to="/" hash="map" className="inline-link">
+            open the map
+          </Link>
+          .
         </p>
-
-        <div className="md:sticky md:top-16 z-10 mt-12 flex flex-col gap-3 border-y border-foreground bg-background/95 py-4 backdrop-blur md:flex-row md:items-center">
-          <label className="relative flex-1">
-            <span className="sr-only">Search records</span>
-            <Search className="absolute left-4 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
-            <input
-              value={q}
-              onChange={(e) => {
-                setQ(e.target.value);
-                setShown(PAGE);
-              }}
-              placeholder={`Search ${rows.length} records…`}
-              className="w-full rounded-full border border-border bg-card py-2.5 pl-11 pr-4 focus:border-foreground focus:outline-none"
-            />
-          </label>
-          <div className="flex flex-wrap gap-2">
-            {kinds.map((k) => (
-              <button
-                key={k}
-                onClick={() => {
-                  setKind(k);
-                  setShown(PAGE);
-                }}
-                aria-pressed={kind === k}
-                className={cn(
-                  "rounded-full border px-4 py-2 text-sm transition",
-                  kind === k
-                    ? "border-ink bg-ink text-ink-foreground"
-                    : "border-border hover:border-foreground",
-                )}
-              >
-                {k}{" "}
-                <span className="font-mono text-xs opacity-60">
-                  {k === "All" ? rows.length : rows.filter((r) => r.kind === k).length}
-                </span>
-              </button>
-            ))}
-            <select
-              value={sort}
-              onChange={(e) => setSort(e.target.value as "relevant" | "az")}
-              className="rounded-full border border-border bg-card px-4 py-2 text-sm"
-              aria-label="Sort"
-            >
-              <option value="relevant">Most relevant</option>
-              <option value="az">Name A–Z</option>
-            </select>
-          </div>
-        </div>
-
-        <p className="eyebrow mt-6 text-muted-foreground" aria-live="polite">
-          {list.length} matching records
-        </p>
-        {list.length === 0 ? (
-          <div className="py-24 text-center">
-            <p className="font-display text-3xl italic">Nothing matched those filters.</p>
+      </header>
+      <div className="all-tools">
+        <label className="all-search">
+          <Search size={18} aria-hidden="true" />
+          <span className="sr-only">Search all projects</span>
+          <input
+            type="search"
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            placeholder="Search by name or need, for example solar"
+          />
+        </label>
+        <div className="logic-tabs" role="group" aria-label="Show">
+          {kinds.map((k) => (
             <button
-              onClick={() => {
-                setQ("");
-                setKind("All");
-              }}
-              className="mt-4 link-underline"
+              type="button"
+              key={k.label}
+              aria-pressed={kind === k.kind}
+              onClick={() => setKind(k.kind)}
             >
-              Clear filters
+              {k.label}
             </button>
-          </div>
-        ) : (
-          <ul className="mt-4 divide-y divide-border border-b border-border">
-            {list.slice(0, shown).map((r) => (
-              <li key={r.kind + r.url}>
-                <a
-                  href={r.url}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="group grid grid-cols-[minmax(0,1fr)_auto] items-center gap-4 py-4 transition hover:bg-card md:grid-cols-[110px_minmax(0,1fr)_minmax(0,1fr)_auto] md:px-3"
-                >
-                  <span
-                    className={cn(
-                      "eyebrow hidden md:block",
-                      r.kind === "Selected" ? "text-accent" : "text-muted-foreground",
+          ))}
+        </div>
+      </div>
+      <p className="all-count" role="status">
+        {list.length} {list.length === 1 ? "project" : "projects"}
+      </p>
+      {list.length === 0 && (
+        <p className="all-empty">
+          Nothing matches that.{" "}
+          <button
+            type="button"
+            className="inline-link"
+            onClick={() => {
+              setQuery("");
+              setKind(null);
+            }}
+          >
+            Show everything
+          </button>
+        </p>
+      )}
+      <ul className="all-grid">
+        {list.map((item) => {
+          const program = programs.find((p) => p.id === item.id);
+          const Sign = program && signs[program.sign];
+          const home = homeOf(item);
+          const link = item.url ?? item.repo;
+          return (
+            <li key={item.id}>
+              {item.shot ? (
+                <img
+                  src={item.shot.src}
+                  alt={item.shot.alt}
+                  width={800}
+                  height={450}
+                  loading="lazy"
+                  decoding="async"
+                />
+              ) : (
+                <div className="map-shot-sign" aria-hidden="true">
+                  {Sign && <Sign size={52} strokeWidth={1.3} />}
+                </div>
+              )}
+              <div>
+                <p className="map-kind">{item.subject}</p>
+                <h2>
+                  {link ? (
+                    <a href={link} target="_blank" rel="noreferrer">
+                      {item.name} <ArrowUpRight size={19} />
+                    </a>
+                  ) : (
+                    item.name
+                  )}
+                </h2>
+                <p>{item.does}</p>
+                <p className="all-gives">{item.gives}</p>
+                {(home || item.caseStudy) && (
+                  <p className="all-more">
+                    {home && <span>Made for {home.name}</span>}
+                    {item.caseStudy && (
+                      <Link to="/work/$slug" params={{ slug: item.caseStudy }}>
+                        How I built it <ArrowRight size={15} />
+                      </Link>
                     )}
-                  >
-                    {r.kind}
-                  </span>
-                  <span className="min-w-0 wrap-anywhere text-xl">{r.name}</span>
-                  <span className="hidden truncate font-mono text-xs text-muted-foreground md:block">
-                    {r.meta}
-                  </span>
-                  <ArrowUpRight className="size-4 transition group-hover:rotate-45 group-hover:text-accent" />
+                  </p>
+                )}
+              </div>
+            </li>
+          );
+        })}
+      </ul>
+      <section className="all-code" aria-labelledby="code-title">
+        <h2 id="code-title">Public source code</h2>
+        <ul>
+          {current.map((r) => (
+            <li key={r.url}>
+              <a href={r.url} target="_blank" rel="noreferrer">
+                {r.name} <ArrowUpRight size={16} />
+              </a>
+            </li>
+          ))}
+        </ul>
+        <details>
+          <summary>Older versions and experiments ({older.length + pagesProjects.length})</summary>
+          <p>Kept for the record. The work above replaced most of them.</p>
+          <ul>
+            {[...older, ...pagesProjects].map((r) => (
+              <li key={r.url}>
+                <a href={r.url} target="_blank" rel="noreferrer">
+                  {r.name} <ArrowUpRight size={16} />
                 </a>
               </li>
             ))}
           </ul>
-        )}
-        {shown < list.length && (
-          <div className="mt-10 text-center">
-            <button
-              onClick={() => setShown((s) => s + PAGE)}
-              className="rounded-full border border-foreground px-6 py-3 transition hover:bg-foreground hover:text-background"
-            >
-              Load more · {list.length - shown} remaining
-            </button>
-          </div>
-        )}
-        <p className="eyebrow mt-12 max-w-3xl text-muted-foreground">
-          The Pages archive lists historical deployments. Use the Selected filter for the curated
-          portfolio.
-        </p>
-      </div>
+        </details>
+      </section>
     </section>
   );
 }

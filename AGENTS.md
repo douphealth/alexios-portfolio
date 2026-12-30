@@ -31,4 +31,5 @@ use the editor.
 
 ## Project rules
 - Portfolio content (projects, case studies, contact) lives in `src/data/portfolio.ts`; the public repo/Pages snapshot lives in `src/data/inventory.ts`. Edit data there, not in components — keeps pages consistent.
+- The map on the home page and the /projects gallery read `src/data/network.ts`: who each project is for, what it does, what it gives, and which programs look after which sites. Every app or website there needs a record in `portfolio.ts` first. Figures carry the date they were counted (`COUNTED_ON`).
 - Never publish invented metrics, uptime, testimonials or traffic claims; diagrams are labelled illustrative — accuracy is the brand.

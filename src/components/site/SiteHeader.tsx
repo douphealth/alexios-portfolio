@@ -7,10 +7,10 @@ const CommandPalette = lazy(() =>
 );
 
 const nav = [
-  ["Work", "work"],
-  ["Prompt lab", "prompt-lab"],
-  ["Websites", "websites"],
-  ["Apps", "latest"],
+  ["The map", "map"],
+  ["How it works", "logic"],
+  ["Programs", "programs"],
+  ["Case studies", "work"],
   ["About", "about"],
 ] as const;
 
@@ -103,7 +103,7 @@ export function SiteHeader() {
                 {title}
               </Link>
             ))}
-            <Link to="/projects">Project atlas</Link>
+            <Link to="/projects">All projects</Link>
             <a className="mobile-only" href="/#contact">
               Get in touch <ArrowUpRight size={16} />
             </a>

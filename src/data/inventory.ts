@@ -596,10 +596,6 @@ export const pagesProjects: PagesProject[] = [
     url: "https://mice-solver-pro.pages.dev/",
   },
   {
-    name: "Alexandra Portfolio",
-    url: "https://alexandra-portfolio-4fl.pages.dev/",
-  },
-  {
     name: "Micegoneguide",
     url: "https://micegoneguide.pages.dev/",
   },

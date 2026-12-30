@@ -10,6 +10,7 @@
 @import "tw-animate-css";
 @import "./studio.css";
 @import "./applied.css";
+@import "./network.css";
 
 @font-face {
   font-family: "Fraunces";
@@ -191,10 +192,9 @@
 }
 
 @utility eyebrow {
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
+  font-size: 0.94rem;
+  line-height: 1.4;
+  letter-spacing: -0.005em;
 }
 @utility grain {
   background-image: var(--grain);

@@ -1,27 +1,20 @@
 import { useEffect, useState, type FormEvent } from "react";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowUpRight, Check, X } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Check, X } from "lucide-react";
 import portrait from "@/assets/alexios-portrait.webp";
-import {
-  caseStudies,
-  mainSites,
-  recentProjects,
-  cloudflarePicks,
-  mailto,
-  GITHUB_URL,
-  CONTACT_EMAIL,
-} from "@/data/portfolio";
-import { WebsiteCollection } from "@/components/site/WebsiteCollection";
-import { AiIntro, Work, PromptLab, MoreWork } from "@/components/site/AiShowcase";
-import { PortfolioIntro, LatestWork } from "@/components/site/PortfolioShowcase";
+import { caseStudies, mailto, GITHUB_URL, CONTACT_EMAIL } from "@/data/portfolio";
+import { allApps, allSites } from "@/data/network";
+import { AiIntro, Work, PromptLab } from "@/components/site/AiShowcase";
+import { NetworkMap } from "@/components/site/NetworkMap";
+import { Logic, Programs, Results } from "@/components/site/HowItWorks";
 import { Reveal } from "@/components/site/Reveal";
 import { preflight, type Check as PCheck } from "@/lib/preflight";
 import { cn } from "@/lib/utils";
 
 const base = "https://alexios-portfolio.pages.dev/";
-const title = "Alexios Papaioannou | AI Tools, Agents & Product Engineering";
+const title = "Alexios Papaioannou | Websites, Apps & the Programs Behind Them";
 const description =
-  "Explore Alexios Papaioannou’s AI projects, websites and apps, try the PromptGrade scoring engine, and see how he builds with source data and human review.";
+  "One map of everything Alexios Papaioannou builds: 10 websites, 37 apps and 5 programs. Who each one is for, what it does and what it gives people.";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
@@ -31,8 +24,13 @@ export const Route = createFileRoute("/")({
       { property: "og:description", content: description },
       { property: "og:url", content: base },
       { property: "og:type", content: "website" },
-      { property: "og:image", content: base + "ai-stack.webp" },
-      { property: "og:image:alt", content: "Three glass layers representing an AI workflow." },
+      { property: "og:image", content: base + "share.jpg" },
+      { property: "og:image:width", content: "1200" },
+      { property: "og:image:height", content: "630" },
+      {
+        property: "og:image:alt",
+        content: "Websites, apps and the programs behind them, by Alexios Papaioannou.",
+      },
       { name: "twitter:card", content: "summary_large_image" },
     ],
     links: [{ rel: "canonical", href: base }],
@@ -75,12 +73,12 @@ export const Route = createFileRoute("/")({
                 })),
               },
               hasPart: [
-                ...mainSites.map((site) => ({
+                ...allSites.map((site) => ({
                   "@type": "WebSite",
                   name: site.name,
                   url: site.url,
                 })),
-                ...recentProjects.map((app) => ({
+                ...allApps.map((app) => ({
                   "@type": "WebApplication",
                   name: app.name,
                   url: app.url,
@@ -98,37 +96,16 @@ function Home() {
   return (
     <>
       <AiIntro />
+      <NetworkMap />
+      <Logic />
+      <Results />
+      <Programs />
       <Work />
       <PromptLab />
-      <MoreWork />
-      <PortfolioIntro />
-      <WebsiteCollection />
-      <LatestWork />
-      <Lab />
       <About />
       <Preflight />
       <Contact />
     </>
-  );
-}
-
-function Lab() {
-  return (
-    <section id="lab" className="wrap other-tools" aria-label="Cloudflare builds">
-      <div>
-        <p className="small-label">Cloudflare builds</p>
-        <h2>Tools to try</h2>
-      </div>
-      <div>
-        {cloudflarePicks.map((p) => (
-          <a target="_blank" rel="noreferrer" key={p.name} href={p.url}>
-            <span>{p.name}</span>
-            <p>{p.blurb}</p>
-            <ArrowUpRight size={17} />
-          </a>
-        ))}
-      </div>
-    </section>
   );
 }
 
@@ -148,16 +125,16 @@ function About() {
             working out why a page disappeared from search.
           </p>
           <p>
-            With QuizForge, I want a model to draft the questions. With PromptGrade, I want a
-            repeatable rule that I can inspect. Choosing between those two approaches is a big part
-            of my work.
+            I do the whole job myself: the subject and the writing, the design, the app, the servers
+            it runs on, and the programs that check it afterwards. AI helps me build faster. What
+            goes out is still my decision.
           </p>
           <div className="actions">
             <a href={GITHUB_URL} target="_blank" rel="noreferrer" className="text-link">
               Explore my GitHub <ArrowUpRight size={16} />
             </a>
             <Link to="/projects" className="text-link">
-              Project atlas <ArrowUpRight size={16} />
+              All projects <ArrowRight size={16} />
             </Link>
           </div>
         </div>
@@ -207,7 +184,7 @@ function Preflight() {
     <section id="preflight" className="preflight-zone section-pad">
       <div className="wrap grid gap-10 lg:grid-cols-2">
         <Reveal>
-          <p className="small-label">Browser tool / Technical SEO</p>
+          <p className="small-label">Free check</p>
           <h2 className="mt-4">Check a URL</h2>
           <p className="mt-8 max-w-lg text-lg opacity-80">
             Check a URL’s structure for common search issues. This tool doesn’t fetch the page or
@@ -234,7 +211,7 @@ function Preflight() {
               Create checklist <ArrowUpRight className="size-4" />
             </button>
           </form>
-          <p className="eyebrow mt-4 opacity-60">Runs locally. Only share a public URL.</p>
+          <p className="mt-4 text-sm opacity-80">Runs locally. Only share a public URL.</p>
         </Reveal>
         <div
           className="min-h-[15rem] rounded-2xl border border-border bg-card p-6"
@@ -243,7 +220,7 @@ function Preflight() {
           {!res && (
             <div className="flex h-full flex-col items-center justify-center text-center opacity-60">
               <p className="font-display text-3xl italic">Your checklist appears here.</p>
-              <p className="eyebrow mt-3">8 structural checks · instant</p>
+              <p className="mt-3 text-sm">8 structural checks · instant</p>
             </div>
           )}
           {res?.error && <p className="text-sun">{res.error}</p>}
@@ -325,7 +302,7 @@ function Intake() {
     <form onSubmit={submit} className="grid gap-4 text-left">
       <div className="grid gap-3 sm:grid-cols-2">
         <label>
-          <span className="eyebrow mb-1.5 block text-muted-foreground">
+          <span className="mb-1.5 block text-[0.95rem] text-muted-foreground">
             Your website (optional)
           </span>
           <input
@@ -340,7 +317,7 @@ function Intake() {
           />
         </label>
         <label>
-          <span className="eyebrow mb-1.5 block text-muted-foreground">Your email</span>
+          <span className="mb-1.5 block text-[0.95rem] text-muted-foreground">Your email</span>
           <input
             required
             type="email"
@@ -352,7 +329,7 @@ function Intake() {
         </label>
       </div>
       <label>
-        <span className="eyebrow mb-1.5 block text-muted-foreground">
+        <span className="mb-1.5 block text-[0.95rem] text-muted-foreground">
           What do you want to achieve?
         </span>
         <textarea
@@ -364,7 +341,7 @@ function Intake() {
           className={field}
         />
       </label>
-      {checklist && <p className="eyebrow text-accent">✓ Preflight checklist attached</p>}
+      {checklist && <p className="text-sm text-accent">✓ Preflight checklist attached</p>}
       <button className="btn hot mt-2">
         Open email draft <ArrowUpRight className="size-4" />
       </button>

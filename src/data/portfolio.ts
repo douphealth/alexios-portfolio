@@ -18,7 +18,7 @@ export type Project = {
   cover?: { src: string; alt: string };
 };
 
-/** Topics of the app collection on the home page, in the order of the filter buttons. */
+/** Topics of the apps. */
 export const appTopics = [
   "AI & software",
   "Health & running",
@@ -49,8 +49,73 @@ const pithami: App = {
   shot: { src: "/apps/pithami.webp", alt: "Pithami with a furnished room seen from above" },
 };
 
-/** Newest first. The first six are shown before a visitor picks a topic. */
+/** Newest first. */
 export const recentProjects: App[] = [
+  {
+    name: "Homeswitch",
+    url: "https://diakoptis.pages.dev/en/",
+    category: "Decision tools",
+    discipline: "Home internet",
+    group: "Home, plants & pets",
+    blurb:
+      "See who is on your home Wi-Fi and cut the internet for any device from one screen on your own computer.",
+    shot: { src: "/apps/homeswitch.webp", alt: "Homeswitch with a painted house and its devices" },
+  },
+  {
+    name: "Roadmuse",
+    url: "https://douphealth.github.io/roadmuse/",
+    repo: "https://github.com/douphealth/roadmuse",
+    category: "Decision tools",
+    discipline: "Route preview",
+    group: "Money, work & travel",
+    blurb:
+      "Pick two places and see the real road in 3D from the driver’s seat before you go, by car, scooter or bicycle.",
+    shot: { src: "/apps/roadmuse.webp", alt: "Roadmuse with an orange car on a coast road" },
+  },
+  {
+    name: "Kind Tide",
+    url: "https://kind-tide.gearuptofit.com/",
+    category: "Decision tools",
+    discipline: "Daily movement",
+    group: "Health & running",
+    blurb: "Get one calm answer each morning: go, go easy or rest. No watch and no account.",
+    shot: { src: "/apps/kind-tide.webp", alt: "Kind Tide with a red-sailed boat in a harbour" },
+  },
+  {
+    name: "Affiliate Toolkit",
+    url: "https://affiliatemarketingforsuccess.com/tools/",
+    category: "Decision tools",
+    discipline: "Calculators and checkers",
+    group: "Money, work & travel",
+    blurb:
+      "Use 17 free calculators, planners and page checks for a small publishing business, with no sign-up.",
+    shot: {
+      src: "/apps/affiliate-tools.webp",
+      alt: "The list of free affiliate marketing tools",
+    },
+  },
+  {
+    name: "Affiliate Marketing 101",
+    url: "https://affiliate-marketing-101.affiliatemarketingforsuccess.com/",
+    category: "Decision tools",
+    discipline: "Free course",
+    group: "Money, work & travel",
+    blurb: "Learn affiliate marketing in 12 short lessons, each with a question and a task.",
+    shot: {
+      src: "/apps/affiliate-101.webp",
+      alt: "The twelve lessons of Affiliate Marketing 101",
+    },
+  },
+  {
+    name: "Content Planner",
+    url: "https://content-optimizer-pro.affiliatemarketingforsuccess.com/",
+    category: "AI products",
+    discipline: "Topic planning",
+    group: "AI & software",
+    blurb:
+      "Turn one topic into a main page and 4 to 12 supporting pages, with the questions and links for each.",
+    shot: { src: "/apps/content-planner.webp", alt: "Content Planner with one topic to plan" },
+  },
   {
     name: "Best at What",
     url: "https://pinpoint-ai-47c.pages.dev/",
@@ -759,10 +824,20 @@ export const caseStudies: CaseStudy[] = [
   },
 ];
 
+/** The three layers in the picture on the first screen. The counts come from network.ts. */
 export const heroLayers = [
-  { title: "Source", copy: "Start with an article, a prompt or a registry record." },
-  { title: "Model", copy: "Use a model for drafting. Use rules where repeatability matters." },
-  { title: "Review", copy: "Show the source and leave the final decision to a person." },
+  {
+    title: "Websites",
+    copy: "answer the questions people type into a search box: running, dogs, plants, mice, prompts.",
+  },
+  {
+    title: "Apps",
+    copy: "take over when the answer depends on you: your feet, your plant, your suitcase.",
+  },
+  {
+    title: "Programs",
+    copy: "check the sites every day, repair the small things and bring me the decisions.",
+  },
 ] as const;
 
 export const promptSamples = [

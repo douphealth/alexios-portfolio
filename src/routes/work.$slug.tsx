@@ -24,7 +24,7 @@ export const Route = createFileRoute("/work/$slug")({
         { property: "og:title", content: title },
         { property: "og:description", content: desc },
         { property: "og:type", content: "article" },
-        { property: "og:image", content: "https://alexios-portfolio.pages.dev/ai-stack.webp" },
+        { property: "og:image", content: "https://alexios-portfolio.pages.dev/share.jpg" },
         ...(s
           ? [{ property: "og:url", content: "https://alexios-portfolio.pages.dev/work/" + s.slug }]
           : []),
@@ -40,9 +40,9 @@ function CaseStudyPage() {
   const i = caseStudies.findIndex((c) => c.slug === s.slug);
   const next = caseStudies[(i + 1) % caseStudies.length]!;
   const sections = [
-    { k: "01 / The problem", h: "Why it matters", b: s.why },
-    { k: "02 / The implementation", h: "What was built", b: s.implementation },
-    { k: "03 / The evidence", h: "What is verified", b: s.evidence },
+    { k: "The problem", h: "Why it matters", b: s.why },
+    { k: "The work", h: "What was built", b: s.implementation },
+    { k: "The evidence", h: "What is verified", b: s.evidence },
   ];
   return (
     <article className="story pt-32">
@@ -56,9 +56,7 @@ function CaseStudyPage() {
         </Link>
         <div className="mt-10 grid gap-12 lg:grid-cols-[1.2fr_1fr] lg:items-center">
           <div className="animate-rise">
-            <p className="eyebrow text-accent">
-              Case study {s.index} · {s.kicker}
-            </p>
+            <p className="eyebrow text-accent">{s.kicker}</p>
             <h1 className="mt-5 text-5xl font-medium leading-[1.05] md:text-7xl">
               {s.name}
               <span className="text-accent">.</span>
@@ -93,8 +91,8 @@ function CaseStudyPage() {
             <CaseArt slug={s.slug} steps={s.steps} />
             <figcaption className="eyebrow border-t border-foreground bg-secondary px-4 py-2 text-muted-foreground">
               {s.slug === "promptgrade"
-                ? "Sample score / Safeguarded prompt"
-                : "Illustration / " + s.steps.join(" → ")}
+                ? "A sample score, for the prompt with safeguards"
+                : "Illustration: " + s.steps.join(", ").toLowerCase()}
             </figcaption>
           </figure>
         </div>

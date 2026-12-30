@@ -6,18 +6,45 @@ import {
   Check,
   ChevronDown,
   Github,
-  Play,
   RotateCcw,
   X,
 } from "lucide-react";
 import { Link } from "@tanstack/react-router";
 import { caseStudies, heroLayers, promptSamples, GITHUB_URL } from "@/data/portfolio";
 import { scorePrompt, RUBRIC } from "@/lib/promptScore";
+import { allApps, allSites, programs, thumb, type NetworkItem } from "@/data/network";
 import { CaseArt } from "./Illustrations";
+import { showOnMap, signs } from "./NetworkMap";
 import portrait from "@/assets/alexios-portrait.webp";
 
+/** Five pictures for each layer of the first screen, chosen for how different they are. */
+const pictured = (names: string[], from: NetworkItem[]) =>
+  names.map((name) => from.find((item) => item.name === name)!);
+const layers = [
+  {
+    count: allSites.length,
+    items: pictured(
+      [
+        "Mystical Digits",
+        "FrenchyFab",
+        "Affiliate Marketing for Success",
+        "Efficient GPT Prompts",
+        "GearUpToGrow",
+      ],
+      allSites,
+    ),
+  },
+  {
+    count: allApps.length,
+    items: pictured(["Roadmuse", "Kind Tide", "Pithami", "Homeswitch", "Your Year"], allApps),
+  },
+  { count: programs.length, items: programs },
+];
+
 export function AiIntro() {
-  const [layer, setLayer] = useState(1);
+  const [layer, setLayer] = useState(0);
+  const { count, items } = layers[layer]!;
+  const { title, copy } = heroLayers[layer]!;
   return (
     <section className="ap-hero" aria-labelledby="ap-heading">
       <div className="wrap hero-spread">
@@ -29,30 +56,26 @@ export function AiIntro() {
             </span>
           </a>
           <h1 id="ap-heading">
-            I build AI tools
+            Websites, apps
             <br />
-            that show
+            and the programs
             <br />
-            <em>their work.</em>
+            <em>behind them.</em>
           </h1>
           <p>
-            From scoring a prompt to choosing an agent skill, I build software that shows you what
-            it checked and what still needs your judgment.
+            I publish {allSites.length} websites, build the apps that answer what an article can’t,
+            and write the programs that keep it all working. One person, start to finish.
           </p>
           <div className="actions">
-            <a href="#work" className="btn hot">
-              Explore my work <ArrowDown size={17} />
+            <a href="#map" className="btn hot">
+              See it all on one map <ArrowDown size={17} />
             </a>
-            <a href="#prompt-lab" className="btn quiet">
-              <Play size={14} fill="currentColor" /> Try the prompt lab
+            <a href="#logic" className="btn quiet">
+              How it fits together
             </a>
           </div>
         </div>
-        <div
-          className="hero-figure"
-          role="group"
-          aria-label="Explore the three layers of an AI workflow"
-        >
+        <div className="hero-figure" role="group" aria-label="The three layers of my work">
           <div className="hero-art">
             <picture>
               <source media="(max-width: 700px)" srcSet="/ai-stack-mobile.webp" />
@@ -60,7 +83,7 @@ export function AiIntro() {
                 src="/ai-stack.webp"
                 width="1254"
                 height="1254"
-                alt="Three translucent layers illustrating source material, a model and human review."
+                alt="Three layers of glass, one above the other."
                 fetchPriority="high"
               />
             </picture>
@@ -79,8 +102,34 @@ export function AiIntro() {
             ))}
           </div>
           <div id="layer-note" aria-live="polite">
-            <span>0{layer + 1} / 03</span>
-            <p>{heroLayers[layer]!.copy}</p>
+            <p>
+              <b>
+                {count} {title.toLowerCase()}
+              </b>{" "}
+              {copy}
+            </p>
+          </div>
+          <div className="layer-strip" key={title}>
+            {items.map((item) => {
+              const program = programs.find((p) => p.id === item.id);
+              const Sign = program && signs[program.sign];
+              return (
+                <button
+                  type="button"
+                  key={item.id}
+                  className={Sign ? "layer-sign" : undefined}
+                  aria-label={"Show " + item.name + " on the map"}
+                  title={item.name}
+                  onClick={() => showOnMap(item.name)}
+                >
+                  {Sign ? (
+                    <Sign size={26} strokeWidth={1.6} aria-hidden="true" />
+                  ) : (
+                    <img src={thumb(item)} alt="" width={160} height={90} decoding="async" />
+                  )}
+                </button>
+              );
+            })}
           </div>
         </div>
       </div>
@@ -93,11 +142,10 @@ export function Work() {
     <section id="work" aria-labelledby="work-heading" className="work-section wrap section-pad">
       <div className="section-lead">
         <div>
-          <p className="small-label">Selected projects</p>
-          <h2 id="work-heading">AI in practice</h2>
+          <h2 id="work-heading">Five projects, up close</h2>
         </div>
         <Link to="/projects" className="text-link">
-          Browse the atlas <ArrowUpRight size={16} />
+          All projects <ArrowRight size={16} />
         </Link>
       </div>
       <div className="ai-deck">
@@ -131,30 +179,18 @@ export function Work() {
           </article>
         ))}
       </div>
-    </section>
-  );
-}
-
-export function MoreWork() {
-  return (
-    <section aria-labelledby="systems-heading" className="wrap systems section-pad">
-      <div className="section-lead">
-        <div>
-          <p className="small-label">Engineering notes</p>
-          <h2 id="systems-heading">Behind the products</h2>
-        </div>
+      <div className="more-cases">
+        {caseStudies.slice(3).map((c) => (
+          <Link key={c.slug} to="/work/$slug" params={{ slug: c.slug }} className="system-row">
+            <h3>{c.name}</h3>
+            <p>{c.built}</p>
+            <ArrowUpRight size={20} />
+          </Link>
+        ))}
         <a className="text-link" href={GITHUB_URL} target="_blank" rel="noreferrer">
-          <Github size={17} /> Public code <ArrowUpRight size={15} />
+          <Github size={17} /> Public code on GitHub <ArrowUpRight size={15} />
         </a>
       </div>
-      {caseStudies.slice(3).map((c) => (
-        <Link key={c.slug} to="/work/$slug" params={{ slug: c.slug }} className="system-row">
-          <span>{c.index}</span>
-          <h3>{c.name}</h3>
-          <p>{c.built}</p>
-          <ArrowUpRight size={20} />
-        </Link>
-      ))}
     </section>
   );
 }
@@ -172,7 +208,7 @@ export function PromptLab() {
       <div className="wrap">
         <div className="section-lead">
           <div>
-            <p className="small-label">Interactive demo / PromptGrade</p>
+            <p className="small-label">Try one here: PromptGrade</p>
             <h2 id="lab-heading">Put a prompt to the test</h2>
           </div>
           <a
