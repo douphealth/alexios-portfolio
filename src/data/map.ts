@@ -1,3 +1,4 @@
+import { byName, hueOf, type NetworkItem } from "./network";
 import {
   appTopics,
   appsOnSite,
@@ -6,6 +7,8 @@ import {
   recentProjects,
   rootDomain,
   type App,
+  type CloudflarePart,
+  type MainSite,
 } from "./portfolio";
 
 export type MapNode = {
@@ -17,7 +20,11 @@ export type MapNode = {
   url?: string | undefined;
   repo?: string | undefined;
   study?: string | undefined;
-  parts?: readonly string[];
+  parts?: readonly CloudflarePart[];
+  /** The project with its picture. This portfolio has none. */
+  item?: NetworkItem | undefined;
+  /** The main hue of its picture. A family of projects shares the hue of its website. */
+  hue: number;
   /** Column 0–3 and the vertical middle, in rows. */
   column: number;
   row: number;
@@ -25,20 +32,31 @@ export type MapNode = {
 export type MapLink = { from: string; to: string };
 export type MapLabel = { text: string; column: number; row: number };
 
-export const ROW = 32;
+export const ROW = 40;
 
-const appNode = (app: App, column: number, row: number): MapNode => ({
-  id: app.url,
-  kind: "apps",
-  name: app.name,
-  note: app.discipline,
-  blurb: app.blurb,
-  url: app.url,
-  repo: app.repo,
-  study: app.caseStudy,
-  column,
-  row,
-});
+const node = (
+  kind: "websites" | "apps",
+  record: App | MainSite,
+  column: number,
+  row: number,
+  hue?: number,
+): MapNode => {
+  const item = byName(record.name);
+  return {
+    id: record.url,
+    kind,
+    name: record.name,
+    note: record.discipline,
+    blurb: record.blurb,
+    url: record.url,
+    repo: record.repo,
+    study: record.caseStudy,
+    item,
+    hue: hue ?? hueOf(item),
+    column,
+    row,
+  };
+};
 
 /**
  * Lays out the project map from the data: websites, the apps on their domains, the Cloudflare
@@ -56,24 +74,14 @@ function buildMap() {
     ...sites.filter((s) => s.apps.length > 0),
     ...sites.filter((s) => s.apps.length === 0),
   ]) {
-    const rows = Math.max(apps.length, 1);
-    nodes.push({
-      id: site.url,
-      kind: "websites",
-      name: site.name,
-      note: site.discipline,
-      blurb: site.blurb,
-      url: site.url,
-      repo: site.repo,
-      study: site.caseStudy,
-      column: 0,
-      row: row + (rows - 1) / 2,
-    });
+    const rows = Math.max(apps.length, 1.15);
+    const parent = node("websites", site, 0, row + (rows - 1) / 2);
+    nodes.push(parent);
     apps.forEach((app, i) => {
-      nodes.push(appNode(app, 1, row + i));
+      nodes.push(node("apps", app, 1, row + i, parent.hue));
       links.push({ from: site.url, to: app.url });
     });
-    row += rows + 0.35;
+    row += rows + 0.4;
   }
 
   const roots = new Set(mainSites.map((site) => rootDomain(site.url)));
@@ -82,9 +90,9 @@ function buildMap() {
   for (const topic of appTopics) {
     const apps = alone.filter((app) => app.group === topic);
     if (apps.length === 0) continue;
-    labels.push({ text: topic, column: 3, row: right });
-    apps.forEach((app, i) => nodes.push(appNode(app, 3, right + 1 + i)));
-    right += apps.length + 1.35;
+    labels.push({ text: topic, column: 3, row: right - 0.1 });
+    apps.forEach((app, i) => nodes.push(node("apps", app, 3, right + 0.75 + i)));
+    right += apps.length + 1.1;
   }
 
   const height = Math.max(row, right);
@@ -108,6 +116,8 @@ function buildMap() {
       repo: system.repo,
       study: system.caseStudy,
       parts: system.parts,
+      item: served?.item,
+      hue: served?.hue ?? 40,
       column: 2,
       row: step * i + step / 2 - 0.5,
     });

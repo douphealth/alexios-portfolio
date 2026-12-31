@@ -23,6 +23,9 @@ export function SiteFooter() {
               {k.label}
             </Link>
           ))}
+          <Link to="/" hash="services">
+            Services
+          </Link>
           <Link to="/" hash="preflight">
             URL checker
           </Link>

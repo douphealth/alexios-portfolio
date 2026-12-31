@@ -1,7 +1,7 @@
 export type ThemePreference = "day" | "night";
 export const THEME_STORAGE_KEY = "alexios-portfolio:appearance";
 export const DARK_QUERY = "(prefers-color-scheme: dark)";
-export const THEME_COLORS = { day: "#f6f2e9", night: "#0a0b0d" } as const;
+export const THEME_COLORS = { day: "#eceff0", night: "#08090b" } as const;
 const changed = "portfolio:theme-change";
 
 function isTheme(value: string | null | undefined): value is ThemePreference {

@@ -16,7 +16,7 @@ beforeEach(() => {
       },
     }),
   );
-  document.head.innerHTML = '<meta id="browser-theme" name="theme-color" content="#f6f2e9">';
+  document.head.innerHTML = '<meta id="browser-theme" name="theme-color" content="#eceff0">';
 });
 afterEach(() => {
   cleanup();
@@ -33,12 +33,12 @@ describe("Day/night appearance", () => {
     window.localStorage.setItem(THEME_STORAGE_KEY, "night");
     window.eval(BOOT_THEME);
     expect(document.documentElement.dataset["theme"]).toBe("night");
-    expect(browserColor()).toBe("#0a0b0d");
+    expect(browserColor()).toBe("#08090b");
     window.localStorage.setItem(THEME_STORAGE_KEY, "invalid");
     delete document.documentElement.dataset["theme"];
     window.eval(BOOT_THEME);
     expect(actualTheme()).toBe("day");
-    expect(browserColor()).toBe("#f6f2e9");
+    expect(browserColor()).toBe("#eceff0");
   });
   it("toggles, saves, stays stable when the device changes and returns to device mode", () => {
     render(
@@ -53,7 +53,7 @@ describe("Day/night appearance", () => {
     expect(toggle).toHaveAttribute("aria-pressed", "false");
     expect(document.documentElement.dataset["theme"]).toBe("night");
     expect(window.localStorage.getItem(THEME_STORAGE_KEY)).toBe("night");
-    expect(browserColor()).toBe("#0a0b0d");
+    expect(browserColor()).toBe("#08090b");
     dark = true;
     act(() => {
       media.dispatchEvent(new Event("change"));
@@ -67,6 +67,6 @@ describe("Day/night appearance", () => {
       media.dispatchEvent(new Event("change"));
     });
     expect(toggle).toHaveAttribute("aria-pressed", "true");
-    expect(browserColor()).toBe("#f6f2e9");
+    expect(browserColor()).toBe("#eceff0");
   });
 });

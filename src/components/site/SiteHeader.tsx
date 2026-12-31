@@ -1,6 +1,16 @@
 import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { Link, useRouterState } from "@tanstack/react-router";
-import { ArrowUpRight, Menu, Search, X } from "lucide-react";
+import {
+  AppWindow,
+  ArrowUpRight,
+  Cpu,
+  GitBranch,
+  Globe,
+  Menu,
+  Search,
+  Waypoints,
+  X,
+} from "lucide-react";
 import { ThemeToggle } from "./ThemeToggle";
 const CommandPalette = lazy(() =>
   import("./CommandPalette").then((m) => ({ default: m.CommandPalette })),
@@ -13,6 +23,16 @@ const nav = [
   ["Apps", "latest"],
   ["Cloudflare", "infrastructure"],
   ["Code", "code"],
+  ["Services", "services"],
+] as const;
+
+/** The bar at the bottom of a phone. */
+const quick = [
+  ["Map", "ecosystem", Waypoints],
+  ["Websites", "websites", Globe],
+  ["Apps", "latest", AppWindow],
+  ["Systems", "infrastructure", Cpu],
+  ["Code", "code", GitBranch],
 ] as const;
 
 /** The home page section now under the header, so the menu can show where you are. */
@@ -143,6 +163,20 @@ export function SiteHeader() {
           </nav>
         </div>
       </header>
+      <nav className="quick" aria-label="Kinds of project">
+        {quick.map(([title, hash, Icon]) => (
+          <Link
+            key={hash}
+            to="/"
+            hash={hash}
+            activeOptions={{ includeHash: true }}
+            data-here={current === hash}
+          >
+            <Icon size={21} strokeWidth={1.7} aria-hidden="true" />
+            {title}
+          </Link>
+        ))}
+      </nav>
       {open && (
         <Suspense
           fallback={

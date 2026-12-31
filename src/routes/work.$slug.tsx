@@ -25,7 +25,7 @@ export const Route = createFileRoute("/work/$slug")({
         { property: "og:title", content: title },
         { property: "og:description", content: desc },
         { property: "og:type", content: "article" },
-        { property: "og:image", content: "https://alexios-portfolio.pages.dev/ai-stack.webp" },
+        { property: "og:image", content: "https://alexios-portfolio.pages.dev/share.jpg" },
         ...(s
           ? [{ property: "og:url", content: "https://alexios-portfolio.pages.dev/work/" + s.slug }]
           : []),
@@ -63,9 +63,7 @@ function CaseStudyPage() {
               {s.name}
               <span className="text-accent">.</span>
             </h1>
-            <p className="mt-6 max-w-xl font-display text-2xl italic text-muted-foreground">
-              {s.tagline}
-            </p>
+            <p className="mt-6 max-w-xl text-2xl text-muted-foreground">{s.tagline}</p>
             <p className="story-steps">
               {s.steps.map((step, idx) => (
                 <span key={step}>

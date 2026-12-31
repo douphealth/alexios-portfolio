@@ -1,38 +1,29 @@
-import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
+import { cleanup, fireEvent, render, within } from "@testing-library/react";
 import { afterEach, describe, expect, it } from "vitest";
 import { WebsiteCollection } from "@/components/site/WebsiteCollection";
-import { mainSites } from "@/data/portfolio";
+import { appsOnSite, mainSites } from "@/data/portfolio";
+import { openLink } from "@/lib/openLink";
 
+const link = openLink({}, () => undefined);
 afterEach(cleanup);
 
 describe("Website collection", () => {
-  it("exposes a direct link and a working preview selection for every main domain", () => {
-    render(<WebsiteCollection />);
+  it("opens each website’s picture on focus, with its address, its action and its apps", () => {
+    const { container } = render(<WebsiteCollection link={link} />);
+    const slats = [...container.querySelectorAll(".slats a")];
     expect(new Set(mainSites.map((s) => s.url)).size).toBe(10);
     for (const site of mainSites) {
-      expect(screen.getByRole("link", { name: `Open ${site.name}` })).toHaveAttribute(
-        "href",
-        site.url,
-      );
-      fireEvent.click(screen.getByRole("button", { name: new RegExp(`^Preview ${site.name}`) }));
-      const preview = within(screen.getByRole("article", { name: `${site.name} preview` }));
-      expect(preview.getByRole("heading")).toHaveTextContent(site.name);
-      expect(preview.getByRole("link", { name: site.action.label })).toHaveAttribute(
+      const slat = slats.find((s) => s.textContent.startsWith(site.name))!;
+      fireEvent.focus(slat);
+      const about = within(container.querySelector<HTMLElement>(".slat-about")!);
+      expect(about.getByRole("heading", { level: 3 })).toHaveTextContent(site.name);
+      expect(about.getByRole("link", { name: "Visit website" })).toHaveAttribute("href", site.url);
+      expect(about.getByRole("link", { name: site.action.label })).toHaveAttribute(
         "href",
         site.action.url,
       );
+      for (const app of appsOnSite(site.url))
+        expect(about.getByRole("link", { name: app.name })).toHaveAttribute("href", app.url);
     }
-  });
-
-  it("combines topic and text filters, switches to a matching preview and recovers from empty results", () => {
-    render(<WebsiteCollection />);
-    fireEvent.click(screen.getByRole("button", { name: "Creative tools" }));
-    fireEvent.change(screen.getByRole("searchbox"), { target: { value: "private image" } });
-    expect(screen.getByRole("article")).toHaveAccessibleName("ImageAlchemy preview");
-    expect(screen.getByRole("status")).toHaveTextContent("1 website");
-    fireEvent.change(screen.getByRole("searchbox"), { target: { value: "no such project" } });
-    expect(screen.queryByRole("article")).toBeNull();
-    fireEvent.click(screen.getByRole("button", { name: "Reset filters" }));
-    expect(screen.getByRole("status")).toHaveTextContent("10 websites");
   });
 });
