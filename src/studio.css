@@ -1,6 +1,12 @@
 /* The home page from top to bottom, without the map (projects.css) and the list (explorer.css). */
 
 /* The colour of a room: the main hue of the picture in front, at one brightness for every hue. */
+/* Only the ring needs its angle: without this, every picture on it is restyled in every frame. */
+@property --turn {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 13deg;
+}
 @property --hue {
   syntax: "<number>";
   inherits: true;
@@ -136,7 +142,7 @@ main :focus-visible {
   }
 }
 .wall-ring {
-  transform: rotateY(var(--turn, 13deg));
+  transform: rotateY(var(--turn));
 }
 .wall-tile,
 .wall-label {
