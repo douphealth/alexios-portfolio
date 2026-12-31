@@ -6,14 +6,16 @@ import {
   caseStudies,
   mainSites,
   recentProjects,
-  cloudflarePicks,
   mailto,
   GITHUB_URL,
   CONTACT_EMAIL,
 } from "@/data/portfolio";
 import { WebsiteCollection } from "@/components/site/WebsiteCollection";
-import { AiIntro, Work, PromptLab, MoreWork } from "@/components/site/AiShowcase";
-import { PortfolioIntro, LatestWork } from "@/components/site/PortfolioShowcase";
+import { AiIntro, Work, PromptLab } from "@/components/site/AiShowcase";
+import { ProjectMap } from "@/components/site/ProjectMap";
+import { CloudflareSystems } from "@/components/site/CloudflareSystems";
+import { CodeArchive } from "@/components/site/CodeArchive";
+import { LatestWork } from "@/components/site/PortfolioShowcase";
 import { Reveal } from "@/components/site/Reveal";
 import { preflight, type Check as PCheck } from "@/lib/preflight";
 import { cn } from "@/lib/utils";
@@ -21,7 +23,7 @@ import { cn } from "@/lib/utils";
 const base = "https://alexios-portfolio.pages.dev/";
 const title = "Alexios Papaioannou | AI Tools, Agents & Product Engineering";
 const description =
-  "Explore Alexios Papaioannou’s AI projects, websites and apps, try the PromptGrade scoring engine, and see how he builds with source data and human review.";
+  "Alexios Papaioannou’s websites, web apps, Cloudflare systems and public code on one map, with five case studies and a prompt checker you can try.";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
@@ -53,6 +55,7 @@ export const Route = createFileRoute("/")({
                 "Prompt evaluation",
                 "AI-assisted publishing",
                 "AI agents",
+                "Cloudflare Workers",
                 "Technical SEO",
                 "Product engineering",
               ],
@@ -94,41 +97,22 @@ export const Route = createFileRoute("/")({
   }),
   component: Home,
 });
+
 function Home() {
   return (
     <>
       <AiIntro />
+      <ProjectMap />
       <Work />
-      <PromptLab />
-      <MoreWork />
-      <PortfolioIntro />
       <WebsiteCollection />
       <LatestWork />
-      <Lab />
-      <About />
+      <CloudflareSystems />
+      <CodeArchive />
+      <PromptLab />
       <Preflight />
+      <About />
       <Contact />
     </>
-  );
-}
-
-function Lab() {
-  return (
-    <section id="lab" className="wrap other-tools" aria-label="Cloudflare builds">
-      <div>
-        <p className="small-label">Cloudflare builds</p>
-        <h2>Tools to try</h2>
-      </div>
-      <div>
-        {cloudflarePicks.map((p) => (
-          <a target="_blank" rel="noreferrer" key={p.name} href={p.url}>
-            <span>{p.name}</span>
-            <p>{p.blurb}</p>
-            <ArrowUpRight size={17} />
-          </a>
-        ))}
-      </div>
-    </section>
   );
 }
 
@@ -138,7 +122,6 @@ function About() {
       <div className="wrap about-grid">
         <div>
           <img src={portrait} width={148} height={148} alt="Alexios Papaioannou" loading="lazy" />
-          <p className="small-label">About me</p>
         </div>
         <div>
           <h2 id="about-title">I’m Alexios Papaioannou.</h2>
@@ -157,7 +140,7 @@ function About() {
               Explore my GitHub <ArrowUpRight size={16} />
             </a>
             <Link to="/projects" className="text-link">
-              Project atlas <ArrowUpRight size={16} />
+              All projects <ArrowUpRight size={16} />
             </Link>
           </div>
         </div>
@@ -170,7 +153,6 @@ function Contact() {
   return (
     <section id="contact" className="wrap section-pad contact-area">
       <div>
-        <p className="small-label">Get in touch</p>
         <h2>
           What would you
           <br />
@@ -190,6 +172,7 @@ function Contact() {
     </section>
   );
 }
+
 function Preflight() {
   const [val, setVal] = useState("");
   const [res, setRes] = useState<{
@@ -207,8 +190,7 @@ function Preflight() {
     <section id="preflight" className="preflight-zone section-pad">
       <div className="wrap grid gap-10 lg:grid-cols-2">
         <Reveal>
-          <p className="small-label">Browser tool / Technical SEO</p>
-          <h2 className="mt-4">Check a URL</h2>
+          <h2>Check a URL</h2>
           <p className="mt-8 max-w-lg text-lg opacity-80">
             Check a URL’s structure for common search issues. This tool doesn’t fetch the page or
             check whether Google indexed it.
@@ -234,7 +216,7 @@ function Preflight() {
               Create checklist <ArrowUpRight className="size-4" />
             </button>
           </form>
-          <p className="eyebrow mt-4 opacity-60">Runs locally. Only share a public URL.</p>
+          <p className="mt-4 text-sm opacity-60">Runs in your browser. Only share a public URL.</p>
         </Reveal>
         <div
           className="min-h-[15rem] rounded-2xl border border-border bg-card p-6"
@@ -242,14 +224,13 @@ function Preflight() {
         >
           {!res && (
             <div className="flex h-full flex-col items-center justify-center text-center opacity-60">
-              <p className="font-display text-3xl italic">Your checklist appears here.</p>
-              <p className="eyebrow mt-3">8 structural checks · instant</p>
+              <p className="text-xl">Your checklist appears here.</p>
             </div>
           )}
           {res?.error && <p className="text-sun">{res.error}</p>}
           {res && !res.error && (
             <div className="animate-rise">
-              <div className="flex items-baseline justify-between gap-4 border-b border-primary-foreground/20 pb-4">
+              <div className="flex items-baseline justify-between gap-4 border-b border-border pb-4">
                 <p className="truncate font-mono text-sm opacity-80">{res.href}</p>
                 <p className="font-display text-4xl">
                   {passed}
@@ -325,9 +306,7 @@ function Intake() {
     <form onSubmit={submit} className="grid gap-4 text-left">
       <div className="grid gap-3 sm:grid-cols-2">
         <label>
-          <span className="eyebrow mb-1.5 block text-muted-foreground">
-            Your website (optional)
-          </span>
+          <span className="mb-1.5 block text-sm font-medium">Your website (optional)</span>
           <input
             value={url}
             onChange={(e) => {
@@ -340,7 +319,7 @@ function Intake() {
           />
         </label>
         <label>
-          <span className="eyebrow mb-1.5 block text-muted-foreground">Your email</span>
+          <span className="mb-1.5 block text-sm font-medium">Your email</span>
           <input
             required
             type="email"
@@ -352,9 +331,7 @@ function Intake() {
         </label>
       </div>
       <label>
-        <span className="eyebrow mb-1.5 block text-muted-foreground">
-          What do you want to achieve?
-        </span>
+        <span className="mb-1.5 block text-sm font-medium">What do you want to achieve?</span>
         <textarea
           required
           rows={3}
@@ -364,7 +341,7 @@ function Intake() {
           className={field}
         />
       </label>
-      {checklist && <p className="eyebrow text-accent">✓ Preflight checklist attached</p>}
+      {checklist && <p className="text-sm text-accent">✓ Preflight checklist attached</p>}
       <button className="btn hot mt-2">
         Open email draft <ArrowUpRight className="size-4" />
       </button>

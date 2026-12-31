@@ -1,6 +1,7 @@
 import { UseDeviceTheme } from "./ThemeToggle";
 import { Link } from "@tanstack/react-router";
 import { GITHUB_URL } from "@/data/portfolio";
+import { kinds } from "@/data/kinds";
 
 export function SiteFooter() {
   return (
@@ -11,16 +12,21 @@ export function SiteFooter() {
           Alexios Papaioannou
         </Link>
         <nav aria-label="Footer">
+          <Link to="/" hash="ecosystem">
+            Map
+          </Link>
           <Link to="/" hash="work">
-            Work
+            Case studies
           </Link>
-          <Link to="/" hash="latest">
-            Apps
-          </Link>
+          {kinds.map((k) => (
+            <Link key={k.id} to="/projects" search={{ track: k.id }}>
+              {k.label}
+            </Link>
+          ))}
           <Link to="/" hash="preflight">
             URL checker
           </Link>
-          <Link to="/projects">Atlas</Link>
+          <Link to="/projects">All projects</Link>
           <a target="_blank" rel="noreferrer" href={GITHUB_URL}>
             GitHub ↗
           </a>

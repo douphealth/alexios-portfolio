@@ -7,7 +7,17 @@ import {
   CommandItem,
   CommandList,
 } from "@/components/ui/command";
-import { caseStudies, projects, mailto, GITHUB_URL } from "@/data/portfolio";
+import { kinds } from "@/data/kinds";
+import { repos } from "@/data/inventory";
+import { KindIcon } from "./Kind";
+import {
+  caseStudies,
+  cloudflareSystems,
+  mainSites,
+  recentProjects,
+  mailto,
+  GITHUB_URL,
+} from "@/data/portfolio";
 
 export function CommandPalette({
   open,
@@ -23,62 +33,103 @@ export function CommandPalette({
   };
   return (
     <CommandDialog open={open} onOpenChange={setOpen}>
-      <CommandInput placeholder="Search case studies, projects, actions…" />
+      <CommandInput placeholder="Search every project…" />
       <CommandList>
         <CommandEmpty>Nothing matched.</CommandEmpty>
-        <CommandGroup heading="Case studies">
-          {caseStudies.map((c) => (
+        <CommandGroup heading="Go to">
+          <CommandItem onSelect={() => go(() => navigate({ to: "/", hash: "ecosystem" }))}>
+            Project map
+          </CommandItem>
+          {kinds.map((k) => (
             <CommandItem
-              key={c.slug}
-              value={`case ${c.name}`}
-              onSelect={() => go(() => navigate({ to: "/work/$slug", params: { slug: c.slug } }))}
+              key={k.id}
+              value={`go to ${k.label}`}
+              onSelect={() => go(() => navigate({ to: "/projects", search: { track: k.id } }))}
             >
-              <span className="font-mono text-xs text-accent">{c.index}</span> {c.name}
+              <KindIcon kind={k.id} size={14} /> {k.label}
+              <span className="ml-auto text-xs text-muted-foreground">{k.count}</span>
             </CommandItem>
           ))}
-        </CommandGroup>
-        <CommandGroup heading="Pages & actions">
           <CommandItem onSelect={() => go(() => navigate({ to: "/", hash: "prompt-lab" }))}>
-            Try the PromptGrade prompt lab
-          </CommandItem>
-          <CommandItem onSelect={() => go(() => navigate({ to: "/", hash: "work" }))}>
-            Explore AI projects
-          </CommandItem>
-          <CommandItem onSelect={() => go(() => navigate({ to: "/", hash: "websites" }))}>
-            Explore the main website collection
-          </CommandItem>
-          <CommandItem onSelect={() => go(() => navigate({ to: "/", hash: "latest" }))}>
-            Browse apps and tools by topic
-          </CommandItem>
-          <CommandItem onSelect={() => go(() => navigate({ to: "/projects" }))}>
-            Project atlas — every public record
+            Try the prompt lab
           </CommandItem>
           <CommandItem onSelect={() => go(() => navigate({ to: "/", hash: "preflight" }))}>
-            Run a URL preflight checklist
+            Check a URL
           </CommandItem>
           <CommandItem
             onSelect={() => go(() => window.open(GITHUB_URL, "_blank", "noopener,noreferrer"))}
           >
-            Open GitHub
+            Open GitHub profile
           </CommandItem>
           <CommandItem
-            onSelect={() => go(() => (window.location.href = mailto("Website Growth Inquiry")))}
+            onSelect={() => go(() => (window.location.href = mailto("Project enquiry")))}
           >
             Email Alexios
           </CommandItem>
         </CommandGroup>
-        <CommandGroup heading="Websites & apps">
-          {projects
-            .filter((p) => p.url)
-            .map((p) => (
-              <CommandItem
-                key={p.name}
-                value={`project ${p.name} ${p.url} ${p.discipline ?? ""} ${p.blurb}`}
-                onSelect={() => go(() => window.open(p.url, "_blank", "noopener,noreferrer"))}
-              >
-                {p.name} <span className="ml-auto text-xs text-muted-foreground">{p.category}</span>
-              </CommandItem>
-            ))}
+        <CommandGroup heading="Case studies">
+          {caseStudies.map((c) => (
+            <CommandItem
+              key={c.slug}
+              value={`case study ${c.name} ${c.kicker}`}
+              onSelect={() => go(() => navigate({ to: "/work/$slug", params: { slug: c.slug } }))}
+            >
+              {c.name}
+              <span className="ml-auto text-xs text-muted-foreground">{c.kicker}</span>
+            </CommandItem>
+          ))}
+        </CommandGroup>
+        <CommandGroup heading="Websites">
+          {mainSites.map((s) => (
+            <CommandItem
+              key={s.url}
+              value={`website ${s.name} ${s.url} ${s.discipline} ${s.blurb}`}
+              onSelect={() => go(() => window.open(s.url, "_blank", "noopener,noreferrer"))}
+            >
+              {s.name}
+              <span className="ml-auto text-xs text-muted-foreground">{s.discipline}</span>
+            </CommandItem>
+          ))}
+        </CommandGroup>
+        <CommandGroup heading="Apps and tools">
+          {recentProjects.map((p) => (
+            <CommandItem
+              key={p.url ?? p.name}
+              value={`app tool ${p.name} ${p.url ?? ""} ${p.discipline ?? ""} ${p.blurb}`}
+              onSelect={() =>
+                go(() => p.url && window.open(p.url, "_blank", "noopener,noreferrer"))
+              }
+            >
+              {p.name}
+              <span className="ml-auto text-xs text-muted-foreground">
+                {p.discipline ?? p.category}
+              </span>
+            </CommandItem>
+          ))}
+        </CommandGroup>
+        <CommandGroup heading="Cloudflare systems">
+          {cloudflareSystems.map((s) => (
+            <CommandItem
+              key={s.name}
+              value={`cloudflare ${s.name} ${s.does} ${s.parts.join(" ")}`}
+              onSelect={() => go(() => window.open(s.repo, "_blank", "noopener,noreferrer"))}
+            >
+              {s.name}
+              <span className="ml-auto text-xs text-muted-foreground">{s.parts.join(", ")}</span>
+            </CommandItem>
+          ))}
+        </CommandGroup>
+        <CommandGroup heading="Repositories">
+          {repos.map((r) => (
+            <CommandItem
+              key={r.url}
+              value={`repository ${r.name} ${r.url}`}
+              onSelect={() => go(() => window.open(r.url, "_blank", "noopener,noreferrer"))}
+            >
+              {r.name}
+              <span className="ml-auto text-xs text-muted-foreground">{r.owner}</span>
+            </CommandItem>
+          ))}
         </CommandGroup>
       </CommandList>
     </CommandDialog>

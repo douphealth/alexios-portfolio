@@ -1,8 +1,98 @@
-// Public records from the v15 source-backed inventory (3 Nov 2026). Every link was opened on 24 Dec 2026:
-// records that no longer open, private tools and addresses that only repeat a selected project were removed.
+// Public repositories and pages.dev builds. Every link was opened on 31 Dec 2026.
+// Private and internal tools are left out on purpose.
 export type Repo = { name: string; url: string; owner: string };
 export type PagesProject = { name: string; url: string };
+
+export const repoClusters = [
+  "AI, prompts & agents",
+  "Apps & decision tools",
+  "Websites",
+  "SEO, WordPress & automation",
+] as const;
+export type RepoCluster = (typeof repoClusters)[number];
+
+export const pagesClusters = ["Apps & tools", "Website previews", "SEO & WordPress tools"] as const;
+export type PagesCluster = (typeof pagesClusters)[number];
+
+/** Sorts a repository into a group by its name and address. */
+export function classifyRepo(repo: Repo): RepoCluster {
+  const key = `${repo.name} ${repo.url}`.toLowerCase();
+  if (
+    /prompt|quiz|claw|hermes|goal-forge|social-media-co-pilot|neurolinker|amzpilot|basic-app-canvas/.test(
+      key,
+    )
+  ) {
+    return "AI, prompts & agents";
+  }
+  if (
+    /signal-room|stain-solver|tender-atlas|solar-payback|check-the-tag|stop-that|cabin-volt|buy-once|fix-or-refund|border-cover|offramp|foodscan|daily-table|family-nutrition|frenchie-care|runmatch|body-recomp|mystic-blueprint|pithami|mice-solver|grow-stack|plantastic-haven-pro|wrist-wonderland|nutri-match|spiritual-calculators|form-beauty|image-alchemy/.test(
+      key,
+    )
+  ) {
+    return "Apps & decision tools";
+  }
+  if (
+    /\/(gearuptofit|gearuptofit-homepage|alexios-portfolio|affiliatemarketingforsuccess|affiliatemarketingforsuccess-app|mystical-digits|frenchyfab|micegoneguide|gearuptogrow|plantastichaven|efficientgptprompts-emergency-home)$/.test(
+      repo.url.toLowerCase(),
+    )
+  ) {
+    return "Websites";
+  }
+  return "SEO, WordPress & automation";
+}
+
+/** Sorts a pages.dev build into a group by its name and address. */
+export function classifyPagesProject(project: PagesProject): PagesCluster {
+  const key = `${project.name} ${project.url}`.toLowerCase();
+  if (/amzwp|sota-god-mode|page-perfector/.test(key)) {
+    return "SEO & WordPress tools";
+  }
+  if (
+    /\/(micegoneguide|frenchyfab|affiliatemarketingforsuccess|gearuptofit|plantastichaven|gearuptogrow|alexandra-portfolio-4fl)\.pages\.dev/.test(
+      key,
+    )
+  ) {
+    return "Website previews";
+  }
+  return "Apps & tools";
+}
+
+export function getRepoSlug(url: string): string {
+  try {
+    const parts = new URL(url).pathname.split("/").filter(Boolean);
+    return parts.slice(0, 2).join("/");
+  } catch {
+    return url;
+  }
+}
+
+/**
+ * The name of a tool without its version ending, so “sota-god-mode-005” and
+ * “sota-god-mode-014-love” count as one tool with two versions.
+ */
+export function familyOf(url: string): string {
+  const { hostname, pathname } = new URL(url);
+  let slug = (hostname.endsWith(".pages.dev") ? hostname.split(".")[0]! : pathname.split("/")[2]!)
+    .toLowerCase()
+    .replace(/^new(?=amzwp)/, "");
+  for (let before = ""; before !== slug;) {
+    before = slug;
+    slug = slug.replace(/-(?:\d+|love|lovable|test|[0-9a-f]{8})$/, "");
+  }
+  return slug;
+}
+
 export const repos: Repo[] = [
+  {
+    name: "Pithami",
+    url: "https://github.com/douphealth/pithami",
+    owner: "douphealth",
+  },
+  {
+    name: "Alexios Portfolio",
+    url: "https://github.com/douphealth/alexios-portfolio",
+    owner: "douphealth",
+  },
   {
     name: "Signalroom",
     url: "https://github.com/douphealth/signal-room",
@@ -59,7 +149,7 @@ export const repos: Repo[] = [
     owner: "douphealth",
   },
   {
-    name: "Amzwp 001",
+    name: "AmzWP 001",
     url: "https://github.com/douphealth/AmzWP-001",
     owner: "douphealth",
   },
@@ -69,7 +159,7 @@ export const repos: Repo[] = [
     owner: "douphealth",
   },
   {
-    name: "Amzwp 004",
+    name: "AmzWP 004",
     url: "https://github.com/douphealth/AmzWP-004",
     owner: "douphealth",
   },
@@ -84,7 +174,7 @@ export const repos: Repo[] = [
     owner: "douphealth",
   },
   {
-    name: "Amzwp 006 Love",
+    name: "AmzWP 006 Love",
     url: "https://github.com/douphealth/AmzWP-006-love",
     owner: "douphealth",
   },
@@ -104,7 +194,7 @@ export const repos: Repo[] = [
     owner: "douphealth",
   },
   {
-    name: "WP Html Snippet Love",
+    name: "WP HTML Snippet Love",
     url: "https://github.com/douphealth/wp-html-snippet-love",
     owner: "douphealth",
   },
@@ -119,7 +209,7 @@ export const repos: Repo[] = [
     owner: "douphealth",
   },
   {
-    name: "Amzwp 006 Lovable",
+    name: "AmzWP 006 Lovable",
     url: "https://github.com/douphealth/AmzWP-006-lovable",
     owner: "douphealth",
   },
@@ -129,22 +219,22 @@ export const repos: Repo[] = [
     owner: "douphealth",
   },
   {
-    name: "Openclaw Config",
+    name: "OpenClaw Config",
     url: "https://github.com/douphealth/openclaw-config",
     owner: "douphealth",
   },
   {
-    name: "Openclaw Config 001",
+    name: "OpenClaw Config 001",
     url: "https://github.com/douphealth/openclaw-config-001",
     owner: "douphealth",
   },
   {
-    name: "Gearuptofit",
+    name: "GearUpToFit",
     url: "https://github.com/douphealth/gearuptofit",
     owner: "douphealth",
   },
   {
-    name: "Affiliatemarketingforsuccess",
+    name: "Affiliate Marketing for Success",
     url: "https://github.com/douphealth/affiliatemarketingforsuccess",
     owner: "douphealth",
   },
@@ -154,22 +244,22 @@ export const repos: Repo[] = [
     owner: "douphealth",
   },
   {
-    name: "Frenchyfab",
+    name: "FrenchyFab",
     url: "https://github.com/douphealth/frenchyfab",
     owner: "douphealth",
   },
   {
-    name: "Micegoneguide",
+    name: "Mice Gone Guide",
     url: "https://github.com/douphealth/micegoneguide",
     owner: "douphealth",
   },
   {
-    name: "Gearuptogrow",
+    name: "GearUpToGrow",
     url: "https://github.com/douphealth/gearuptogrow",
     owner: "douphealth",
   },
   {
-    name: "Plantastichaven",
+    name: "Plantastic Haven",
     url: "https://github.com/douphealth/plantastichaven",
     owner: "douphealth",
   },
@@ -189,12 +279,12 @@ export const repos: Repo[] = [
     owner: "douphealth",
   },
   {
-    name: "Gearuptofit Runmatch AI Buddy",
+    name: "GearUpToFit RunMatch AI Buddy",
     url: "https://github.com/douphealth/gearuptofit-runmatch-ai-buddy",
     owner: "douphealth",
   },
   {
-    name: "Gearuptofit Body Recomp Os Guru",
+    name: "GearUpToFit Body Recomp OS Guru",
     url: "https://github.com/douphealth/gearuptofit-body-recomp-os-guru",
     owner: "douphealth",
   },
@@ -224,17 +314,17 @@ export const repos: Repo[] = [
     owner: "douphealth",
   },
   {
-    name: "Lovable2Wp",
+    name: "Lovable2WP",
     url: "https://github.com/douphealth/Lovable2WP",
     owner: "douphealth",
   },
   {
-    name: "Runmatch AI Buddy",
+    name: "RunMatch AI Buddy",
     url: "https://github.com/douphealth/runmatch-ai-buddy",
     owner: "douphealth",
   },
   {
-    name: "Body Recomp Os Guru",
+    name: "Body Recomp OS Guru",
     url: "https://github.com/douphealth/body-recomp-os-guru",
     owner: "douphealth",
   },
@@ -289,32 +379,32 @@ export const repos: Repo[] = [
     owner: "douphealth",
   },
   {
-    name: "Newamzwp 006 Lovable",
+    name: "New AmzWP 006 Lovable",
     url: "https://github.com/douphealth/newAmzWP-006-lovable",
     owner: "douphealth",
   },
   {
-    name: "Efficientgptprompts Emergency Home",
+    name: "Efficient GPT Prompts Emergency Home",
     url: "https://github.com/douphealth/efficientgptprompts-emergency-home",
     owner: "douphealth",
   },
   {
-    name: "Runmatch AI Buddy",
+    name: "RunMatch AI Buddy",
     url: "https://github.com/douphealth/runmatch-ai-buddy-c4c42964",
     owner: "douphealth",
   },
   {
-    name: "Gearuptofit Homepage",
+    name: "GearUpToFit Homepage",
     url: "https://github.com/douphealth/gearuptofit-homepage",
     owner: "douphealth",
   },
   {
-    name: "Growthscribe Os",
+    name: "GrowthScribe OS",
     url: "https://github.com/douphealth/growthscribe-os",
     owner: "douphealth",
   },
   {
-    name: "Amzwp",
+    name: "AmzWP",
     url: "https://github.com/douphealth/AmzWP",
     owner: "douphealth",
   },
@@ -324,7 +414,7 @@ export const repos: Repo[] = [
     owner: "douphealth",
   },
   {
-    name: "Body Recomp Os Guru",
+    name: "Body Recomp OS Guru",
     url: "https://github.com/douphealth/body-recomp-os-guru-7c1356da",
     owner: "douphealth",
   },
@@ -339,7 +429,7 @@ export const repos: Repo[] = [
     owner: "douphealth",
   },
   {
-    name: "Growthscribe Os 1",
+    name: "GrowthScribe OS 1",
     url: "https://github.com/douphealth/growthscribe-os-1",
     owner: "douphealth",
   },
@@ -349,12 +439,12 @@ export const repos: Repo[] = [
     owner: "douphealth",
   },
   {
-    name: "Runmatch AI Buddy",
+    name: "RunMatch AI Buddy",
     url: "https://github.com/douphealth/runmatch-ai-buddy-1282c193",
     owner: "douphealth",
   },
   {
-    name: "Affiliatemarketingforsuccess App",
+    name: "Affiliate Marketing for Success App",
     url: "https://github.com/douphealth/affiliatemarketingforsuccess-app",
     owner: "douphealth",
   },
@@ -369,7 +459,7 @@ export const repos: Repo[] = [
     owner: "douphealth",
   },
   {
-    name: "Family Nutrition Os",
+    name: "Family Nutrition OS",
     url: "https://github.com/douphealth/family-nutrition-os",
     owner: "douphealth",
   },
@@ -399,12 +489,12 @@ export const repos: Repo[] = [
     owner: "douphealth",
   },
   {
-    name: "Neurolinker AI",
+    name: "NeuroLinker AI",
     url: "https://github.com/papalexios001-wq/neurolinker-ai",
     owner: "papalexios001-wq",
   },
   {
-    name: "Amzpilot AI",
+    name: "AmzPilot AI",
     url: "https://github.com/papalexios001-wq/amzpilot-ai",
     owner: "papalexios001-wq",
   },
@@ -429,7 +519,7 @@ export const repos: Repo[] = [
     owner: "papalexios001-wq",
   },
   {
-    name: "Neuralmesh SEO",
+    name: "NeuralMesh SEO",
     url: "https://github.com/papalexios001-wq/neuralmesh-seo",
     owner: "papalexios001-wq",
   },
@@ -439,7 +529,7 @@ export const repos: Repo[] = [
     owner: "papalexios001-wq",
   },
   {
-    name: "WP Html Snippet",
+    name: "WP HTML Snippet",
     url: "https://github.com/papalexios001-wq/wp-html-snippet",
     owner: "papalexios001-wq",
   },
@@ -529,12 +619,12 @@ export const repos: Repo[] = [
     owner: "papalexios001-wq",
   },
   {
-    name: "Amzwp Automator",
+    name: "AmzWP Automator",
     url: "https://github.com/papalexios001-wq/AmzWP-Automator",
     owner: "papalexios001-wq",
   },
   {
-    name: "Amzwp Automator 001",
+    name: "AmzWP Automator 001",
     url: "https://github.com/papalexios001-wq/AmzWP-Automator-001",
     owner: "papalexios001-wq",
   },
@@ -600,11 +690,11 @@ export const pagesProjects: PagesProject[] = [
     url: "https://alexandra-portfolio-4fl.pages.dev/",
   },
   {
-    name: "Micegoneguide",
+    name: "Mice Gone Guide",
     url: "https://micegoneguide.pages.dev/",
   },
   {
-    name: "Affiliatemarketingforsuccess App",
+    name: "Affiliate Marketing for Success App",
     url: "https://affiliatemarketingforsuccess-app.pages.dev/",
   },
   {
@@ -612,39 +702,39 @@ export const pagesProjects: PagesProject[] = [
     url: "https://sota-god-mode-003-love.pages.dev/",
   },
   {
-    name: "Body Recomp Os Guru",
+    name: "Body Recomp OS Guru",
     url: "https://body-recomp-os-guru.pages.dev/",
   },
   {
-    name: "Frenchyfab",
+    name: "FrenchyFab",
     url: "https://frenchyfab.pages.dev/",
   },
   {
-    name: "Runmatch AI Buddy",
+    name: "RunMatch AI Buddy",
     url: "https://runmatch-ai-buddy.pages.dev/",
   },
   {
-    name: "Amzwp 006 Love",
+    name: "AmzWP 006 Love",
     url: "https://amzwp-006-love.pages.dev/",
   },
   {
-    name: "Affiliatemarketingforsuccess",
+    name: "Affiliate Marketing for Success",
     url: "https://affiliatemarketingforsuccess.pages.dev/",
   },
   {
-    name: "Gearuptofit",
+    name: "GearUpToFit",
     url: "https://gearuptofit.pages.dev/",
   },
   {
-    name: "Plantastichaven",
+    name: "Plantastic Haven",
     url: "https://plantastichaven.pages.dev/",
   },
   {
-    name: "Gearuptogrow",
+    name: "GearUpToGrow",
     url: "https://gearuptogrow.pages.dev/",
   },
   {
-    name: "Amzwp 006 Lovable",
+    name: "AmzWP 006 Lovable",
     url: "https://amzwp-006-lovable.pages.dev/",
   },
   {
@@ -652,11 +742,11 @@ export const pagesProjects: PagesProject[] = [
     url: "https://sota-god-mode-014.pages.dev/",
   },
   {
-    name: "Amzwp Automator",
+    name: "AmzWP Automator",
     url: "https://amzwp-automator.pages.dev/",
   },
   {
-    name: "Amzwp 006",
+    name: "AmzWP 006",
     url: "https://amzwp-006.pages.dev/",
   },
   {
@@ -676,7 +766,7 @@ export const pagesProjects: PagesProject[] = [
     url: "https://ai-image-engine.pages.dev/",
   },
   {
-    name: "Amzwp 005",
+    name: "AmzWP 005",
     url: "https://amzwp-005.pages.dev/",
   },
   {
@@ -704,15 +794,15 @@ export const pagesProjects: PagesProject[] = [
     url: "https://sota-god-mode-005.pages.dev/",
   },
   {
-    name: "Amzwp 004",
+    name: "AmzWP 004",
     url: "https://amzwp-004.pages.dev/",
   },
   {
-    name: "Amzwp 003",
+    name: "AmzWP 003",
     url: "https://amzwp-003.pages.dev/",
   },
   {
-    name: "Amzwp 002",
+    name: "AmzWP 002",
     url: "https://amzwp-002.pages.dev/",
   },
   {
@@ -724,11 +814,11 @@ export const pagesProjects: PagesProject[] = [
     url: "https://sota-god-mode-antigravity-003.pages.dev/",
   },
   {
-    name: "Amzwp 001",
+    name: "AmzWP 001",
     url: "https://amzwp-001.pages.dev/",
   },
   {
-    name: "Amzwp Automator 001",
+    name: "AmzWP Automator 001",
     url: "https://amzwp-automator-001.pages.dev/",
   },
   {
@@ -740,7 +830,7 @@ export const pagesProjects: PagesProject[] = [
     url: "https://page-perfector.pages.dev/",
   },
   {
-    name: "Imageforge",
+    name: "ImageForge",
     url: "https://imageforge.pages.dev/",
   },
 ];

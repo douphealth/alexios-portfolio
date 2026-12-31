@@ -53,9 +53,7 @@ button:disabled {
 :where(p, li, button, a) {
   text-wrap: pretty;
 }
-.wrap,
-.site-collection,
-.folio-latest {
+.wrap {
   width: var(--ap-width);
   margin-inline: auto;
 }
@@ -94,7 +92,6 @@ button:disabled {
 .text-link,
 .case-actions,
 .case-actions a,
-.folio-controls,
 .section-lead,
 .endbar .wrap,
 .endbar nav,
@@ -141,8 +138,7 @@ button:disabled {
   order: 3;
   gap: 0.65rem;
 }
-.icon-btn,
-.folio-controls button {
+.icon-btn {
   display: inline-grid;
   place-items: center;
   width: 42px;
@@ -151,8 +147,7 @@ button:disabled {
   border: 1px solid var(--ap-stroke);
   transition: background 0.22s;
 }
-.icon-btn:hover,
-.folio-controls button:hover {
+.icon-btn:hover {
   background: var(--ap-weak-hover);
 }
 .contact-btn {
@@ -383,37 +378,12 @@ button:disabled {
   flex: none;
   letter-spacing: 0.08em;
 }
-.section-lead,
-.folio-section-head {
+.section-lead {
   display: flex;
   align-items: end;
   justify-content: space-between;
   gap: 1.3rem;
   margin-bottom: clamp(1.7rem, 3.3vw, 3rem);
-}
-.small-label,
-.folio-kicker,
-.folio-discipline,
-.case-topic {
-  display: flex;
-  align-items: center;
-  gap: 0.68rem;
-  font: 500 0.69rem/1.45 var(--ap-mono);
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-}
-.small-label,
-.folio-kicker {
-  color: var(--ap-orange);
-  margin-bottom: 1rem;
-}
-.small-label:before,
-.folio-kicker span {
-  content: "";
-  display: inline-block;
-  width: 1.4rem;
-  height: 1.5px;
-  background: currentColor;
 }
 :is(
     .section-lead,
@@ -500,12 +470,6 @@ button:disabled {
 .release-grid li {
   padding: clamp(1.15rem, 1.8vw, 1.85rem);
 }
-.case-topic,
-.folio-discipline {
-  color: var(--ap-muted);
-  font-size: 0.64rem;
-  letter-spacing: 0.12em;
-}
 .case-body h3,
 .release-grid h3 {
   display: flex;
@@ -525,10 +489,7 @@ button:disabled {
 }
 .case-body > p:last-child,
 .release-description,
-.system-row > p,
-.other-tools a p,
-.about-grid > div > p:not(.small-label),
-.contact-area > div > p:not(.small-label) {
+.system-row > p {
   color: var(--ap-muted);
   font-size: 1rem;
   line-height: 1.53;
@@ -558,8 +519,6 @@ button:disabled {
   background: var(--ap-lab);
   color: var(--ap-lab-text);
 }
-.lab-area .small-label,
-.about-zone .small-label,
 .lab-area .text-link:hover,
 .about-zone .text-link:hover {
   color: var(--ap-orange);
@@ -576,8 +535,7 @@ button:disabled {
   gap: clamp(2rem, 5vw, 5.5rem);
   align-items: start;
 }
-.lab-input > p,
-.photo-text > div p {
+.lab-input > p {
   font-size: clamp(1.05rem, 1.35vw, 1.2rem);
   line-height: 1.55;
   max-width: 34rem;
@@ -673,9 +631,6 @@ button:disabled {
 }
 .score-head {
   align-items: center;
-}
-.score-head .case-topic {
-  color: var(--ap-orange);
 }
 .score-head > div p {
   font-size: 3.75rem;
@@ -780,8 +735,7 @@ button:disabled {
 .score-detail li b {
   font-family: var(--ap-mono);
 }
-.system-row,
-.other-tools a {
+.system-row {
   display: grid;
   align-items: center;
   gap: 1.8rem;
@@ -790,80 +744,24 @@ button:disabled {
   padding: 1.8rem 0;
   transition: color 0.24s;
 }
-.system-row:last-child,
-.other-tools a:last-child {
+.system-row:last-child {
   border-bottom: 1px solid var(--ap-stroke);
 }
 .system-row > span {
   font: 500 0.78rem var(--ap-mono);
   color: var(--ap-orange);
 }
-.system-row h3,
-.other-tools a > span {
+.system-row h3 {
   font-size: clamp(1.45rem, 2.5vw, 2.3rem);
   line-height: 1.1;
   font-weight: 530;
   letter-spacing: -0.045em;
 }
-.system-row:hover,
-.other-tools a:hover {
+.system-row:hover {
   color: var(--ap-orange);
 }
-.photo-strip,
 .preflight-zone {
   background: var(--secondary);
-}
-.photo-inner {
-  display: grid;
-  grid-template-columns: 1.35fr 1fr;
-  align-items: center;
-  gap: clamp(2rem, 5vw, 5.4rem);
-  padding-block: clamp(2.4rem, 5vw, 5.5rem);
-}
-.photo-frame {
-  display: block;
-  overflow: hidden;
-  aspect-ratio: 1.85;
-  border-radius: 1rem;
-}
-.photo-frame img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  animation: film-in 0.5s ease-out;
-}
-.photo-text h2 a {
-  display: inline-flex;
-  align-items: center;
-  gap: 1rem;
-  font-size: clamp(2rem, 3.6vw, 3.5rem);
-  letter-spacing: -0.05em;
-  line-height: 1.09;
-  font-weight: 550;
-  margin-bottom: 1rem;
-}
-.photo-text h2 svg {
-  flex: none;
-}
-.photo-text > div p {
-  color: var(--ap-muted);
-}
-.folio-controls {
-  gap: 0.65rem;
-  margin-top: 1.5rem;
-}
-.site-collection,
-.folio-latest {
-  padding-top: clamp(4rem, 7.2vw, 7rem);
-  scroll-margin-top: 76px;
-}
-.collection-heading {
-  margin-bottom: 1.9rem;
-}
-.collection-preview-copy > p.folio-kicker {
-  font-size: clamp(0.55rem, 0.9vw, 0.71rem);
-  letter-spacing: 0.06em;
-  overflow-wrap: anywhere;
 }
 .collection-row img {
   border-radius: 0.42rem;
@@ -993,19 +891,6 @@ button:disabled {
 .folio-results button {
   color: var(--foreground);
 }
-.other-tools {
-  display: grid;
-  grid-template-columns: 1fr 1.6fr;
-  gap: 3rem;
-  padding-block: clamp(4rem, 7vw, 7.2rem);
-}
-.other-tools a {
-  grid-template-columns: 1fr 1.45fr auto;
-  gap: 1rem;
-}
-.other-tools a > span {
-  font-size: 1.42rem;
-}
 .about-grid {
   grid-template-columns: 0.75fr 1.7fr;
 }
@@ -1013,12 +898,6 @@ button:disabled {
   display: block;
   border-radius: 50%;
   margin-bottom: 1.4rem;
-}
-.about-grid > div > p:not(.small-label) {
-  color: var(--ap-lab-muted);
-  margin-top: 1.3rem;
-  font-size: clamp(1.06rem, 1.45vw, 1.23rem);
-  max-width: 40em;
 }
 .about-grid .actions {
   gap: 2rem;
@@ -1034,10 +913,6 @@ button:disabled {
 }
 .preflight-zone [aria-live] p {
   overflow-wrap: anywhere;
-}
-.contact-area > div > p:not(.small-label) {
-  margin-top: 1.35rem;
-  max-width: 27rem;
 }
 .contact-area > div > p.draft-hint {
   margin-top: 0.75rem;
@@ -1154,9 +1029,6 @@ button:disabled {
     font-size: 0.79rem;
     gap: 0.25rem;
   }
-  .case-text {
-    padding: 1.1rem;
-  }
   .lab-grid {
     gap: 1.8rem;
   }
@@ -1270,10 +1142,6 @@ button:disabled {
   .dimensions button > span {
     font-size: 0.88rem;
   }
-  .other-tools {
-    grid-template-columns: 1fr;
-    gap: 1.5rem;
-  }
   .about-grid {
     grid-template-columns: 0.45fr 1.45fr;
     gap: 2rem;
@@ -1338,16 +1206,10 @@ button:disabled {
     margin-inline: auto;
     min-height: 3em;
   }
-  .section-lead,
-  .folio-section-head {
+  .section-lead {
     flex-direction: column;
     align-items: start;
     gap: 0.8rem;
-  }
-  .small-label,
-  .folio-kicker {
-    font-size: 0.65rem;
-    margin-bottom: 0.75rem;
   }
   .ai-deck,
   .release-grid {
@@ -1377,17 +1239,9 @@ button:disabled {
   .case-actions a {
     font-size: 0.85rem;
   }
-  .photo-inner,
   .about-grid,
   .contact-area {
     grid-template-columns: 1fr;
-  }
-  .photo-inner {
-    gap: 1.6rem;
-    padding-block: 3.5rem;
-  }
-  .photo-frame {
-    aspect-ratio: 1.57;
   }
   .system-row {
     grid-template-columns: auto minmax(0, 1fr) auto;
@@ -1431,14 +1285,6 @@ button:disabled {
   .dimensions {
     margin-block: 0.65rem;
   }
-  .other-tools a {
-    grid-template-columns: 1fr auto;
-    gap: 0.5rem 1rem;
-    padding-block: 1.3rem;
-  }
-  .other-tools a p {
-    grid-area: 2/1/3/3;
-  }
   .app-index section,
   .app-index ul {
     grid-template-columns: 1fr;
@@ -1455,9 +1301,6 @@ button:disabled {
   .about-grid img {
     width: 86px;
     height: 86px;
-    margin: 0;
-  }
-  .about-grid .small-label {
     margin: 0;
   }
   .endbar .wrap {
@@ -1531,9 +1374,6 @@ button:disabled {
   .sample-picker button {
     padding: 0.6rem 0.59rem;
     font-size: 0.74rem;
-  }
-  .collection-preview-copy > p.folio-kicker {
-    letter-spacing: 0;
   }
   .collection-row button {
     gap: 0.65rem;
@@ -1628,11 +1468,8 @@ html[data-theme="day"] .turn-day {
   .sample-picker button,
   .draft-box button,
   .score-detail summary,
-  .folio-controls button,
   .folio-filter button,
   .collection-topics button,
-  .photo-text h2 a,
-  .folio-latest h3 a,
   .story a.inline-flex,
   main button.rounded-full {
     position: relative;
@@ -1644,11 +1481,8 @@ html[data-theme="day"] .turn-day {
   .sample-picker button::before,
   .draft-box button::before,
   .score-detail summary::before,
-  .folio-controls button::before,
   .folio-filter button::before,
   .collection-topics button::before,
-  .photo-text h2 a::before,
-  .folio-latest h3 a::before,
   .story a.inline-flex::before,
   main button.rounded-full::before {
     content: "";
@@ -1656,15 +1490,10 @@ html[data-theme="day"] .turn-day {
     inset: -7px -3px;
   }
   .sample-picker button::before,
-  .folio-controls button::before,
   .folio-filter button::before,
   .collection-topics button::before,
   main button.rounded-full::before {
     inset: -4px -3px;
-  }
-  .photo-text h2 a::before,
-  .folio-latest h3 a::before {
-    inset: -10px -3px;
   }
   .story a.eyebrow.inline-flex::before {
     inset: -14px -3px;

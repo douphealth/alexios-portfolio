@@ -41,6 +41,7 @@ const SHOW_PITHAMI: boolean = true;
 const pithami: App = {
   name: "Pithami",
   url: "https://pithami.pages.dev/",
+  repo: "https://github.com/douphealth/pithami",
   category: "Decision tools",
   discipline: "Room planning",
   group: "Home, plants & pets",
@@ -49,7 +50,7 @@ const pithami: App = {
   shot: { src: "/apps/pithami.webp", alt: "Pithami with a furnished room seen from above" },
 };
 
-/** Newest first. The first six are shown before a visitor picks a topic. */
+/** Every app, newest first. The first six are shown before a visitor picks a topic. */
 export const recentProjects: App[] = [
   {
     name: "Best at What",
@@ -159,7 +160,6 @@ export const recentProjects: App[] = [
     },
     blurb:
       "Compare the payback period of a rooftop solar quote using local production estimates and your electricity costs.",
-    cover: { src: "/work/solarpayback.webp", alt: "Solar panels on a roof at sunset" },
   },
   {
     name: "Check The Tag",
@@ -209,7 +209,6 @@ export const recentProjects: App[] = [
       alt: "BuyOnce with a video doorbell, a camera and a smart ring",
     },
     blurb: "See which smart-device features keep working when you cancel the subscription.",
-    cover: { src: "/work/buyonce.webp", alt: "A video doorbell, security camera and smart ring" },
   },
   {
     name: "Fix or Refund?",
@@ -232,10 +231,6 @@ export const recentProjects: App[] = [
     shot: { src: "/apps/border-cover.webp", alt: "BorderCover Atlas with a car on a coast road" },
     blurb:
       "Research whether a motor policy covers a cross-border trip and trace each condition to its source.",
-    cover: {
-      src: "/work/bordercover.webp",
-      alt: "A car following a winding Mediterranean coast road",
-    },
   },
   {
     name: "Offramp",
@@ -369,6 +364,52 @@ export const recentProjects: App[] = [
       src: "/apps/mystic-blueprint.webp",
       alt: "Mystic Blueprint form for a birth name and date",
     },
+  },
+  {
+    name: "PromptGrade",
+    caseStudy: "promptgrade",
+    url: "https://promptgrade.efficientgptprompts.com/",
+    repo: "https://github.com/douphealth/neural-prompt-coach",
+    category: "AI products",
+    discipline: "Prompt design",
+    group: "AI & software",
+    blurb:
+      "Paste a prompt to inspect its structure, review a score and compare a suggested rewrite.",
+    shot: { src: "/apps/promptgrade.webp", alt: "PromptGrade with an empty box for a prompt" },
+  },
+  {
+    name: "QuizForge AI",
+    caseStudy: "quizforge-ai",
+    url: "https://quiz-forge-ai-pro.pages.dev/",
+    repo: "https://github.com/douphealth/quiz-forge-ai-pro",
+    category: "AI products",
+    discipline: "Publishing tools",
+    group: "AI & software",
+    blurb: "Turn WordPress content into a quiz and export embeddable HTML for a website.",
+    shot: { src: "/apps/quizforge-ai.webp", alt: "QuizForge AI asking for an article address" },
+  },
+  {
+    name: "Borderwise",
+    url: "https://borderwise.online/",
+    category: "Decision tools",
+    discipline: "Travel research",
+    group: "Money, work & travel",
+    blurb:
+      "Compare rental-car border rules, required documents and published fees before planning a route.",
+    shot: {
+      src: "/apps/borderwise.webp",
+      alt: "Borderwise asking: can your rental car cross the border?",
+    },
+  },
+  {
+    name: "GrowOS",
+    url: "https://grow-plan.gearuptogrow.com/",
+    repo: "https://github.com/douphealth/grow-stack-engine-945df4aa",
+    category: "Decision tools",
+    discipline: "Daily planning",
+    group: "Money, work & travel",
+    blurb: "Use a guided self-assessment to turn a personal growth goal into a daily plan.",
+    shot: { src: "/apps/growos.webp", alt: "GrowOS start page asking for your name" },
   },
 ];
 
@@ -565,47 +606,8 @@ export const mainSites: MainSite[] = [
   },
 ];
 
-export const cloudflarePicks: Project[] = [
-  {
-    name: "PromptGrade",
-    caseStudy: "promptgrade",
-    url: "https://promptgrade.efficientgptprompts.com/",
-    repo: "https://github.com/douphealth/neural-prompt-coach",
-    category: "AI products",
-    discipline: "Prompt design",
-    blurb:
-      "Paste a prompt to inspect its structure, review a score and compare a suggested rewrite.",
-  },
-  {
-    name: "GrowOS",
-    url: "https://grow-plan.gearuptogrow.com/",
-    repo: "https://github.com/douphealth/grow-stack-engine-945df4aa",
-    category: "Decision tools",
-    discipline: "Daily planning",
-    blurb: "Use a guided self-assessment to turn a personal growth goal into a daily plan.",
-  },
-  {
-    name: "QuizForge AI",
-    caseStudy: "quizforge-ai",
-    url: "https://quiz-forge-ai-pro.pages.dev/",
-    repo: "https://github.com/douphealth/quiz-forge-ai-pro",
-    category: "AI products",
-    discipline: "Publishing tools",
-    blurb: "Turn WordPress content into a quiz and export embeddable HTML for a website.",
-  },
-  {
-    name: "Borderwise",
-    url: "https://borderwise.online/",
-    category: "Decision tools",
-    discipline: "Travel research",
-    blurb:
-      "Compare rental-car border rules, required documents and published fees before planning a route.",
-  },
-];
-
 export const projects: Project[] = [
   ...mainSites,
-  ...cloudflarePicks,
   ...recentProjects,
   {
     name: "Index Engine",
@@ -758,6 +760,126 @@ export const caseStudies: CaseStudy[] = [
     live: "https://food-scan.gearuptofit.com/",
   },
 ];
+
+/** The Cloudflare parts a system uses, in the order of the table columns. */
+export const cloudflareParts = [
+  { id: "Worker", note: "Runs on its own" },
+  { id: "Pages Functions", note: "Runs with a site" },
+  { id: "D1", note: "SQL database" },
+  { id: "KV", note: "Key–value store" },
+  { id: "Durable Object", note: "Keeps state" },
+  { id: "Cron", note: "Runs on a timer" },
+] as const;
+
+export type CloudflarePart = (typeof cloudflareParts)[number]["id"];
+
+export type CloudflareSystem = {
+  name: string;
+  does: string;
+  detail: string;
+  parts: CloudflarePart[];
+  live?: string;
+  repo: string;
+  caseStudy?: string;
+};
+
+/**
+ * Projects that run their own code on Cloudflare. Each part was read in the linked repository on
+ * 31 December 2026 (wrangler files, functions/ folders and _worker.js). Don’t add a part from memory.
+ */
+export const cloudflareSystems: CloudflareSystem[] = [
+  {
+    name: "Index Engine",
+    does: "Finds pages that dropped out of search",
+    detail:
+      "A password-protected dashboard. D1 keeps decisions and run history, KV keeps the crawl results, and a timer checks every 15 minutes that the daily run worked.",
+    parts: ["Worker", "D1", "KV", "Cron"],
+    repo: "https://github.com/douphealth/index-engine",
+    caseStudy: "index-engine",
+  },
+  {
+    name: "FoodScan",
+    does: "Looks up barcodes and recorded prices",
+    detail:
+      "One Pages Worker answers the barcode, product and price pages. Recorded prices are kept in D1 with their market and date.",
+    parts: ["Pages Functions", "D1"],
+    live: "https://food-scan.gearuptofit.com/",
+    repo: "https://github.com/douphealth/foodscan",
+    caseStudy: "foodscan",
+  },
+  {
+    name: "TenderAtlas",
+    does: "Collects public procurement notices",
+    detail:
+      "Reads TED, BOAMP, KIMDIS, Find a Tender, SAM.gov and the World Bank. A timer fetches new notices every six hours and D1 makes them searchable.",
+    parts: ["Worker", "D1", "Cron"],
+    live: "https://tenderatlas.shop/",
+    repo: "https://github.com/douphealth/tender-atlas",
+  },
+  {
+    name: "Pithami",
+    does: "Takes orders for room plans",
+    detail: "Pages Functions handle checkout and payment confirmation. Orders are stored in D1.",
+    parts: ["Pages Functions", "D1"],
+    live: "https://pithami.pages.dev/",
+    repo: "https://github.com/douphealth/pithami",
+  },
+  {
+    name: "PromptGrade",
+    does: "Checks licences and payments",
+    detail:
+      "Pages Functions verify a premium licence. The prompt scoring itself runs in your browser.",
+    parts: ["Pages Functions"],
+    live: "https://promptgrade.efficientgptprompts.com/",
+    repo: "https://github.com/douphealth/neural-prompt-coach",
+    caseStudy: "promptgrade",
+  },
+  {
+    name: "OpenClaw Skills Hub",
+    does: "Sends the site’s email and serves its MCP endpoint",
+    detail:
+      "A separate Worker runs the newsletter: a Durable Object keeps subscribers and a timer sends the next message each hour. Pages Functions serve the MCP endpoint and the paid bundle.",
+    parts: ["Worker", "Pages Functions", "Durable Object", "Cron"],
+    live: "https://openclaw-skillshub.com/",
+    repo: "https://github.com/douphealth/claw-skills-hub",
+    caseStudy: "openclaw-skills-hub",
+  },
+  {
+    name: "This portfolio",
+    does: "Renders the page you are reading",
+    detail:
+      "Each page is built on the server from two typed data files, then sent to your browser.",
+    parts: ["Pages Functions"],
+    live: "https://alexios-portfolio.pages.dev/",
+    repo: "https://github.com/douphealth/alexios-portfolio",
+  },
+];
+
+/** Return the root domain (e.g. "gearuptofit.com") for matching companion apps to parent websites. */
+export function rootDomain(url: string): string {
+  try {
+    const parts = new URL(url).hostname.replace(/^www\./, "").split(".");
+    return parts.slice(-2).join(".");
+  } catch {
+    return url;
+  }
+}
+
+/** Where an app lives: on one of my websites, on its own domain, or on a pages.dev address. */
+export function homeOf(url: string): "One of my websites" | "Its own domain" | "pages.dev" {
+  if (new URL(url).hostname.endsWith(".pages.dev")) return "pages.dev";
+  return mainSites.some((s) => rootDomain(s.url) === rootDomain(url))
+    ? "One of my websites"
+    : "Its own domain";
+}
+
+export const hostOf = (url: string) => new URL(url).hostname.replace(/^www\./, "");
+
+/** The apps that live on a website’s domain, as a subdomain or a path. */
+export function appsOnSite(siteUrl: string): App[] {
+  const root = rootDomain(siteUrl);
+  return recentProjects.filter((app) => rootDomain(app.url) === root);
+}
 
 export const heroLayers = [
   { title: "Source", copy: "Start with an article, a prompt or a registry record." },

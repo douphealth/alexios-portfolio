@@ -23,13 +23,29 @@ const Command = React.forwardRef<
 ));
 Command.displayName = CommandPrimitive.displayName;
 
+/** Keeps an item only when it contains every typed word; a match near its name ranks higher. */
+export const matchWords = (value: string, search: string) => {
+  const text = value.toLowerCase();
+  const places = search
+    .toLowerCase()
+    .split(/\s+/)
+    .filter(Boolean)
+    .map((w) => text.indexOf(w));
+  return places.includes(-1) ? 0 : 1 / (1 + Math.min(...places, 500) / 100);
+};
+
 const CommandDialog = ({ children, ...props }: DialogProps) => {
   return (
     <Dialog {...props}>
       <DialogContent className="overflow-hidden p-0">
         <DialogTitle className="sr-only">Search the portfolio</DialogTitle>
-        <DialogDescription className="sr-only">Find a website, case study or action.</DialogDescription>
-        <Command className="[&_[cmdk-group-heading]]:px-2 [&_[cmdk-group-heading]]:font-medium [&_[cmdk-group-heading]]:text-muted-foreground [&_[cmdk-group]:not([hidden])_~[cmdk-group]]:pt-0 [&_[cmdk-group]]:px-2 [&_[cmdk-input-wrapper]_svg]:h-5 [&_[cmdk-input-wrapper]_svg]:w-5 [&_[cmdk-input]]:h-12 [&_[cmdk-item]]:px-2 [&_[cmdk-item]]:py-3 [&_[cmdk-item]_svg]:h-5 [&_[cmdk-item]_svg]:w-5">
+        <DialogDescription className="sr-only">
+          Find a website, case study or action.
+        </DialogDescription>
+        <Command
+          filter={matchWords}
+          className="[&_[data-selected=true]_.text-muted-foreground]:text-current [&_[cmdk-group-heading]]:px-2 [&_[cmdk-group-heading]]:font-medium [&_[cmdk-group-heading]]:text-muted-foreground [&_[cmdk-group]:not([hidden])_~[cmdk-group]]:pt-0 [&_[cmdk-group]]:px-2 [&_[cmdk-input-wrapper]_svg]:h-5 [&_[cmdk-input-wrapper]_svg]:w-5 [&_[cmdk-input]]:h-12 [&_[cmdk-item]]:px-2 [&_[cmdk-item]]:py-3 [&_[cmdk-item]_svg]:h-5 [&_[cmdk-item]_svg]:w-5"
+        >
           {children}
         </Command>
       </DialogContent>
