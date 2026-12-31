@@ -8,23 +8,18 @@
 @import "tailwindcss" source(none);
 @source "../src";
 @import "tw-animate-css";
-@import "./studio.css";
 @import "./applied.css";
+@import "./studio.css";
 @import "./projects.css";
+@import "./explorer.css";
 
 @font-face {
-  font-family: "Fraunces";
+  font-family: "Mona Sans";
   font-style: normal;
-  font-weight: 100 900;
+  font-weight: 400 900;
+  font-stretch: 75% 125%;
   font-display: swap;
-  src: url("/fonts/fraunces-latin-wght-normal.woff2") format("woff2");
-}
-@font-face {
-  font-family: "Fraunces";
-  font-style: italic;
-  font-weight: 100 900;
-  font-display: swap;
-  src: url("/fonts/fraunces-latin-wght-italic.woff2") format("woff2");
+  src: url("/fonts/mona-sans-latin.woff2") format("woff2");
 }
 @font-face {
   font-family: "Hanken Grotesk";
@@ -90,7 +85,7 @@
   --color-ink: var(--ink);
   --color-ink-foreground: var(--ink-foreground);
   --color-sun: var(--sun);
-  --font-display: "Hanken Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Mona Sans", "Hanken Grotesk", ui-sans-serif, system-ui, sans-serif;
   --font-sans: "Hanken Grotesk", ui-sans-serif, system-ui, sans-serif;
   --font-mono: ui-monospace, monospace;
   --shadow-card: var(--shadow-card);
@@ -109,27 +104,27 @@
 
 :root {
   --radius: 0.8rem;
-  --background: light-dark(#f6f2e9, #0a0b0d);
-  --foreground: light-dark(#1c1916, #f3f1e9);
-  --card: light-dark(#fffefa, #141518);
+  --background: light-dark(#eceff0, #08090b);
+  --foreground: light-dark(#13171a, #f1f4f5);
+  --card: light-dark(#fafbfb, #14171a);
   --card-foreground: var(--foreground);
-  --popover: light-dark(#fffcf6, #1b1b20);
+  --popover: light-dark(#fcfdfd, #181c1f);
   --popover-foreground: var(--foreground);
-  --primary: light-dark(#e9e2d5, #222327);
+  --primary: light-dark(#dde3e6, #202529);
   --primary-foreground: var(--foreground);
-  --secondary: light-dark(#efe8db, #1d1e22);
+  --secondary: light-dark(#dde3e6, #1a1e21);
   --secondary-foreground: var(--foreground);
-  --muted: light-dark(#eee8dd, #232429);
-  --muted-foreground: light-dark(#554c43, #b4b6bd);
-  --accent: light-dark(#9f3c14, #ff8048);
-  --accent-foreground: light-dark(#fffefa, #11100e);
+  --muted: light-dark(#e2e7ea, #20262a);
+  --muted-foreground: light-dark(#4c565d, #aab4bb);
+  --accent: light-dark(#a8390c, #ff8048);
+  --accent-foreground: light-dark(#ffffff, #11100e);
   --destructive: light-dark(#a72723, #ff9186);
   --destructive-foreground: light-dark(#fffefa, #130e0d);
-  --border: light-dark(#76615061, #ffffff32);
-  --input: light-dark(#716354b3, #e5e3dd6e);
+  --border: light-dark(#2d3d4738, #e6f1f729);
+  --input: light-dark(#4d5b65a8, #dce6ec66);
   --ring: light-dark(#a64017, #ff995e);
-  --ink: light-dark(#2d251e, #111216);
-  --ink-foreground: light-dark(#f5f0e7, #f3f1e9);
+  --ink: light-dark(#1a2024, #111417);
+  --ink-foreground: light-dark(#f2f5f6, #f1f4f5);
   --sun: light-dark(#8b350f, #ffb47b);
   --chart-1: oklch(0.646 0.222 41.116);
   --chart-2: oklch(0.6 0.118 184.704);
@@ -189,13 +184,6 @@
     outline: 2px solid var(--ring);
     outline-offset: 3px;
   }
-}
-
-@utility eyebrow {
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
 }
 @utility grain {
   background-image: var(--grain);

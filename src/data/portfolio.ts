@@ -27,10 +27,15 @@ export const appTopics = [
   "Making & fun",
 ] as const;
 
+export type AppTopic = (typeof appTopics)[number];
+
+/** Topics of the websites. */
+export const siteTopics = ["Everyday life", "Work & growth", "Creative tools"] as const;
+
 export type App = Project & {
   url: string;
   discipline: string;
-  group: (typeof appTopics)[number];
+  group: AppTopic;
   /** A real picture of the live app: 800 × 450 WebP in public/apps, under 45 KB. */
   shot: { src: string; alt: string };
 };
@@ -52,6 +57,37 @@ const pithami: App = {
 
 /** Every app, newest first. The first six are shown before a visitor picks a topic. */
 export const recentProjects: App[] = [
+  {
+    name: "Homeswitch",
+    url: "https://diakoptis.pages.dev/en/",
+    repo: "https://github.com/douphealth/diakoptis",
+    category: "Decision tools",
+    discipline: "Home internet",
+    group: "Home, plants & pets",
+    blurb:
+      "See who is on your home Wi-Fi and cut the internet for any device from one screen on your own computer.",
+    shot: { src: "/apps/homeswitch.webp", alt: "Homeswitch with a painted house and its devices" },
+  },
+  {
+    name: "Roadmuse",
+    url: "https://douphealth.github.io/roadmuse/",
+    repo: "https://github.com/douphealth/roadmuse",
+    category: "Decision tools",
+    discipline: "Route preview",
+    group: "Money, work & travel",
+    blurb:
+      "Pick two places and see the real road in 3D from the driver’s seat before you go, by car, scooter or bicycle.",
+    shot: { src: "/apps/roadmuse.webp", alt: "Roadmuse with an orange car on a coast road" },
+  },
+  {
+    name: "Kind Tide",
+    url: "https://kind-tide.gearuptofit.com/",
+    category: "Decision tools",
+    discipline: "Daily movement",
+    group: "Health & running",
+    blurb: "Get one calm answer each morning: go, go easy or rest. No watch and no account.",
+    shot: { src: "/apps/kind-tide.webp", alt: "Kind Tide with a red-sailed boat in a harbour" },
+  },
   {
     name: "Best at What",
     url: "https://pinpoint-ai-47c.pages.dev/",
@@ -411,11 +447,46 @@ export const recentProjects: App[] = [
     blurb: "Use a guided self-assessment to turn a personal growth goal into a daily plan.",
     shot: { src: "/apps/growos.webp", alt: "GrowOS start page asking for your name" },
   },
+  {
+    name: "Affiliate Toolkit",
+    url: "https://affiliatemarketingforsuccess.com/tools/",
+    category: "Decision tools",
+    discipline: "Calculators and checkers",
+    group: "Money, work & travel",
+    blurb:
+      "Use 17 free calculators, planners and page checks for a small publishing business, with no sign-up.",
+    shot: {
+      src: "/apps/affiliate-tools.webp",
+      alt: "The list of free affiliate marketing tools",
+    },
+  },
+  {
+    name: "Affiliate Marketing 101",
+    url: "https://affiliate-marketing-101.affiliatemarketingforsuccess.com/",
+    category: "Decision tools",
+    discipline: "Free course",
+    group: "Money, work & travel",
+    blurb: "Learn affiliate marketing in 12 short lessons, each with a question and a task.",
+    shot: {
+      src: "/apps/affiliate-101.webp",
+      alt: "The twelve lessons of Affiliate Marketing 101",
+    },
+  },
+  {
+    name: "Content Planner",
+    url: "https://content-optimizer-pro.affiliatemarketingforsuccess.com/",
+    category: "AI products",
+    discipline: "Topic planning",
+    group: "AI & software",
+    blurb:
+      "Turn one topic into a main page and 4 to 12 supporting pages, with the questions and links for each.",
+    shot: { src: "/apps/content-planner.webp", alt: "Content Planner with one topic to plan" },
+  },
 ];
 
 export type MainSite = Project & {
   url: string;
-  topic: "Everyday life" | "Work & growth" | "Creative tools";
+  topic: (typeof siteTopics)[number];
   discipline: string;
   image: string;
   alt: string;
@@ -880,12 +951,6 @@ export function appsOnSite(siteUrl: string): App[] {
   const root = rootDomain(siteUrl);
   return recentProjects.filter((app) => rootDomain(app.url) === root);
 }
-
-export const heroLayers = [
-  { title: "Source", copy: "Start with an article, a prompt or a registry record." },
-  { title: "Model", copy: "Use a model for drafting. Use rules where repeatability matters." },
-  { title: "Review", copy: "Show the source and leave the final decision to a person." },
-] as const;
 
 export const promptSamples = [
   { label: "First draft", text: "Write a blog post about marketing" },

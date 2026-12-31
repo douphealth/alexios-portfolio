@@ -2,8 +2,11 @@ import { cleanup, fireEvent, render, screen, waitFor, within } from "@testing-li
 import { createMemoryHistory, createRouter, RouterProvider } from "@tanstack/react-router";
 import { QueryClient } from "@tanstack/react-query";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { kindOf } from "@/data/kinds";
-import { classifyRepo, repos } from "@/data/inventory";
+import { builds, repoKinds, repos } from "@/data/inventory";
+import { kinds } from "@/data/kinds";
+import { allSites, newestApps } from "@/data/network";
+import { appTopics, cloudflareSystems } from "@/data/portfolio";
+import { find, readExplore, sortsOf, topicsOf } from "@/lib/explore";
 import { Route as rootRoute } from "@/routes/__root";
 import { AllProjects, Route as projectsRoute } from "@/routes/projects";
 
@@ -28,40 +31,71 @@ function open(url: string) {
     context: { queryClient: new QueryClient() },
   } as never);
   render(<RouterProvider router={router as never} />);
-  return router as unknown as { state: { location: { search: unknown } } };
+  return router as unknown as { state: { location: { search: Record<string, unknown> } } };
 }
 
 describe("All projects page", () => {
   it("shows every kind in its own section with its count", async () => {
     open("/projects");
-    for (const id of ["websites", "apps", "workers", "pages", "github"] as const) {
-      const { label, count } = kindOf(id);
+    for (const { label, count } of kinds)
       expect(await screen.findByRole("heading", { name: `${label} ${count}` })).toBeInTheDocument();
-    }
   });
 
-  it("opens one group from a link and keeps the choice in the address", async () => {
-    const group = classifyRepo(repos[0]!);
-    const router = open(`/projects?track=github&group=${encodeURIComponent(group)}`);
-    const size = repos.filter((r) => classifyRepo(r) === group).length;
-    const section = await screen.findByRole("region", { name: `Repositories ${size}` });
-    expect(within(section).getAllByRole("listitem")).toHaveLength(size);
+  it("opens a topic from a link, old links included, and keeps the choice in the address", async () => {
+    const topic = appTopics[0]!;
+    const router = open(`/projects?track=apps&group=${encodeURIComponent(topic)}`);
+    const size = newestApps.filter((app) => app.topic === topic).length;
+    expect(await screen.findByRole("status")).toHaveTextContent(`${size} results`);
     const tabs = screen.getByRole("group", { name: "Kind of project" });
     fireEvent.click(within(tabs).getByRole("button", { name: /^Websites/ }));
-    await waitFor(() => expect(router.state.location.search).toEqual({ track: "websites" }));
-    expect(await screen.findByRole("region", { name: "Websites 10" })).toBeInTheDocument();
-    expect(screen.queryByRole("region", { name: /^Repositories/ })).toBeNull();
+    await waitFor(() => expect(router.state.location.search["track"]).toBe("websites"));
+    expect(await screen.findByRole("status")).toHaveTextContent(`${allSites.length} results`);
   });
 
-  it("searches across kinds, ignores an unknown kind and recovers from no results", async () => {
-    open("/projects?track=nonsense&group=nothing");
-    const box = await screen.findByRole("searchbox");
-    fireEvent.change(box, { target: { value: "foodscan" } });
-    expect(screen.getByRole("region", { name: /^Apps and tools/ })).toBeInTheDocument();
-    expect(screen.getByRole("region", { name: /^Cloudflare systems/ })).toBeInTheDocument();
-    fireEvent.change(box, { target: { value: "no such project" } });
-    expect(screen.getByRole("status")).toHaveTextContent("0 results");
-    fireEvent.click(screen.getByRole("button", { name: "Clear the search" }));
-    expect(await screen.findByRole("region", { name: "Websites 10" })).toBeInTheDocument();
+  it("searches across kinds and recovers from an empty result", async () => {
+    open("/projects?track=nonsense");
+    const field = await screen.findByRole("searchbox");
+    fireEvent.change(field, { target: { value: "no such project" } });
+    fireEvent.click(await screen.findByRole("button", { name: "Show everything" }));
+    expect(field).toHaveValue("");
+    fireEvent.change(field, { target: { value: "foodscan" } });
+    await waitFor(() => expect(screen.queryByRole("heading", { name: /^Websites/ })).toBeNull());
+    for (const kind of ["Apps and tools", "Cloudflare systems", "Repositories", "Pages builds"])
+      expect(screen.getByRole("heading", { name: new RegExp("^" + kind) })).toBeInTheDocument();
+  });
+});
+
+describe("Search and filters", () => {
+  it("covers each kind once with its topics and finds everything without words", () => {
+    const all = find({});
+    expect(all.websites).toHaveLength(allSites.length);
+    expect(all.apps).toHaveLength(newestApps.length);
+    expect(all.workers).toHaveLength(cloudflareSystems.length);
+    expect(all.pages).toHaveLength(builds.length);
+    expect(all.github).toHaveLength(repos.length);
+    for (const track of ["websites", "apps", "pages", "github"] as const) {
+      const sum = topicsOf(track).reduce((n, topic) => n + topic.count, 0);
+      expect(sum).toBe(all[track].length);
+      for (const { value, count } of topicsOf(track))
+        expect(find({ track, topic: value })[track]).toHaveLength(count);
+    }
+    for (const { value, count } of topicsOf("workers"))
+      expect(find({ track: "workers", topic: value }).workers).toHaveLength(count);
+  });
+
+  it("reads only what it understands from an address", () => {
+    expect(readExplore({ track: "github", topic: repoKinds[0]!.kind, q: 7, sort: "old" })).toEqual({
+      track: "github",
+      topic: repoKinds[0]!.kind,
+      q: "7",
+      sort: "old",
+      open: undefined,
+    });
+    expect(Object.values(readExplore({ track: "x", topic: "y", open: "z" })).some(Boolean)).toBe(
+      false,
+    );
+    expect(sortsOf(undefined)).toHaveLength(0);
+    const oldest = find({ track: "github", sort: "old" }).github.map((repo) => repo.created);
+    expect(oldest).toEqual([...oldest].sort());
   });
 });

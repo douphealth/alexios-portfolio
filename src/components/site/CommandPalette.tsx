@@ -8,7 +8,7 @@ import {
   CommandList,
 } from "@/components/ui/command";
 import { kinds } from "@/data/kinds";
-import { repos } from "@/data/inventory";
+import { repos, repoUrl } from "@/data/inventory";
 import { KindIcon } from "./Kind";
 import {
   caseStudies,
@@ -122,12 +122,12 @@ export function CommandPalette({
         <CommandGroup heading="Repositories">
           {repos.map((r) => (
             <CommandItem
-              key={r.url}
-              value={`repository ${r.name} ${r.url}`}
-              onSelect={() => go(() => window.open(r.url, "_blank", "noopener,noreferrer"))}
+              key={repoUrl(r)}
+              value={`repository ${repoUrl(r)} ${r.purpose}`}
+              onSelect={() => go(() => window.open(repoUrl(r), "_blank", "noopener,noreferrer"))}
             >
               {r.name}
-              <span className="ml-auto text-xs text-muted-foreground">{r.owner}</span>
+              <span className="ml-auto text-xs text-muted-foreground">{r.language}</span>
             </CommandItem>
           ))}
         </CommandGroup>

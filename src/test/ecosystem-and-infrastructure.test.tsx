@@ -4,15 +4,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { CloudflareSystems } from "@/components/site/CloudflareSystems";
 import { CodeArchive } from "@/components/site/CodeArchive";
 import { ProjectMap } from "@/components/site/ProjectMap";
-import {
-  classifyPagesProject,
-  classifyRepo,
-  familyOf,
-  pagesClusters,
-  pagesProjects,
-  repoClusters,
-  repos,
-} from "@/data/inventory";
+import { builds, repoKinds, repos, repoUrl } from "@/data/inventory";
 import { kindOf, kinds } from "@/data/kinds";
 import { connectedTo, projectMap } from "@/data/map";
 import {
@@ -25,50 +17,41 @@ import {
   recentProjects,
   rootDomain,
 } from "@/data/portfolio";
+import { openLink } from "@/lib/openLink";
 
 vi.mock("@tanstack/react-router", () => ({
   Link: ({
     to,
     children,
     params,
-    search,
-    className,
   }: {
     to: string;
     children: ReactNode;
     params?: { slug?: string };
-    search?: Record<string, string>;
-    className?: string;
-  }) => (
-    <a
-      className={className}
-      href={
-        to.replace("$slug", params?.slug ?? "") + (search ? "?" + new URLSearchParams(search) : "")
-      }
-    >
-      {children}
-    </a>
-  ),
+  }) => <a href={to.replace("$slug", params?.slug ?? "")}>{children}</a>,
 }));
 
+const link = openLink({}, () => undefined);
 afterEach(cleanup);
 
 describe("One set of kinds", () => {
   it("counts every kind from its own data, in one order", () => {
-    expect(kinds.map((k) => k.id)).toEqual(["websites", "apps", "workers", "pages", "github"]);
+    expect(kinds.map((k) => k.id)).toEqual(["websites", "apps", "workers", "github", "pages"]);
     expect(kindOf("websites").count).toBe(mainSites.length);
     expect(kindOf("apps").count).toBe(recentProjects.length);
     expect(kindOf("workers").count).toBe(cloudflareSystems.length);
-    expect(kindOf("pages").count).toBe(pagesProjects.length);
     expect(kindOf("github").count).toBe(repos.length);
+    expect(kindOf("pages").count).toBe(builds.length);
   });
 
-  it("puts every repository and Pages build in a known group, once", () => {
-    for (const repo of repos) expect(repoClusters).toContain(classifyRepo(repo));
-    for (const page of pagesProjects) expect(pagesClusters).toContain(classifyPagesProject(page));
-    expect(new Set(repos.map((r) => r.url.toLowerCase())).size).toBe(repos.length);
-    expect(new Set(pagesProjects.map((p) => p.url)).size).toBe(pagesProjects.length);
-    expect(new Set(repos.map((r) => familyOf(r.url))).size).toBeLessThan(repos.length);
+  it("lists every repository and build once, with real dates", () => {
+    expect(new Set(repos.map((repo) => repoUrl(repo).toLowerCase())).size).toBe(repos.length);
+    expect(new Set(builds.map((build) => build.url)).size).toBe(builds.length);
+    for (const repo of repos) {
+      // A fork brings along the pushes from before it was made.
+      if (repo.kind !== "fork") expect(repo.created <= repo.updated, repo.name).toBe(true);
+      expect(repo.purpose.length, repo.name).toBeGreaterThan(10);
+    }
   });
 });
 
@@ -79,65 +62,75 @@ describe("Project map", () => {
     expect(byId.size).toBe(mainSites.length + recentProjects.length + cloudflareSystems.length);
     for (const { from, to } of projectMap.links) {
       const [a, b] = [byId.get(from)!, byId.get(to)!];
-      if (b.kind === "apps") expect(rootDomain(b.url!)).toBe(rootDomain(a.url!));
-      else expect(hostOf(b.url!)).toBe(hostOf(a.url!));
+      if (b.kind === "workers") expect(a.url).toBe(b.url);
+      else expect(rootDomain(a.url!)).toBe(rootDomain(b.url!));
     }
-    expect(appsOnSite("https://gearuptofit.com/").map((a) => a.name)).toContain("FoodScan");
+    for (const n of projectMap.nodes) expect(n.row).toBeLessThan(projectMap.rows);
   });
 
-  it("follows a project’s lines and shows its links until the selection is cleared", () => {
-    const { container } = render(<ProjectMap />);
-    const node = container.querySelector<HTMLButtonElement>('.map-node[data-kind="websites"]')!;
-    const site = mainSites.find((s) => s.name === node.textContent)!;
-    fireEvent.click(node);
-    expect(node).toHaveAttribute("aria-pressed", "true");
-    const detail = within(container.querySelector<HTMLElement>("#map-detail")!);
-    expect(detail.getByText(site.blurb)).toBeInTheDocument();
-    expect(detail.getByRole("link", { name: "Open" })).toHaveAttribute("href", site.url);
-    const lit = container.querySelectorAll('.map-node[data-on="true"]');
-    expect(lit).toHaveLength(connectedTo(site.url).size);
-    fireEvent.click(detail.getByRole("button", { name: "Clear selection" }));
-    expect(node).toHaveAttribute("aria-pressed", "false");
-    expect(container.querySelector(".map-node[data-on]")).toBeNull();
+  it("follows one line without lighting its neighbours", () => {
+    const site = mainSites.find((s) => appsOnSite(s.url).length > 1)!;
+    const [app, other] = appsOnSite(site.url);
+    const lit = connectedTo(app!.url);
+    expect(lit.has(site.url)).toBe(true);
+    expect(lit.has(other!.url)).toBe(false);
+    expect(connectedTo(site.url).has(other!.url)).toBe(true);
   });
 
-  it("highlights the projects with a case study and counts each study once", () => {
-    const { container } = render(<ProjectMap />);
+  it("shows the details of a selected project and filters by what exists", () => {
+    render(<ProjectMap link={link} />);
+    const [node] = projectMap.nodes.filter((n) => n.study && n.repo && n.kind === "workers");
+    const buttons = screen.getAllByRole("button", { name: new RegExp("^" + node!.name) });
+    fireEvent.click(buttons.at(-1)!);
+    expect(screen.getByText(node!.blurb)).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Case study" })).toHaveAttribute(
+      "href",
+      "/work/" + node!.study,
+    );
+    fireEvent.click(screen.getByRole("button", { name: "Clear selection" }));
+    expect(screen.queryByText(node!.blurb)).toBeNull();
     fireEvent.click(screen.getByRole("button", { name: `Has a case study ${caseStudies.length}` }));
-    const lit = [...container.querySelectorAll('.map-node[data-on="true"] > span')];
-    expect(lit).toHaveLength(projectMap.nodes.filter((n) => n.study).length);
+    expect(screen.getAllByRole("button").filter((b) => b.dataset["on"] === "true").length).toBe(
+      projectMap.nodes.filter((n) => n.study).length,
+    );
   });
 });
 
-describe("Cloudflare systems and code", () => {
-  it("lists each system with the parts it uses and a link to its public code", () => {
+describe("Cloudflare systems", () => {
+  it("states used and unused parts in words and links only to public code", () => {
     render(<CloudflareSystems />);
-    const parts = cloudflareParts.map((p) => p.id);
-    for (const system of cloudflareSystems) {
-      const row = screen.getByRole("heading", { name: system.name }).closest("tr")!;
-      const used = [...row.querySelectorAll('td[data-used="true"] .parts-name')];
-      expect(used.map((c) => c.textContent)).toEqual(parts.filter((p) => system.parts.includes(p)));
+    const rows = screen.getAllByRole("row").slice(1);
+    expect(rows).toHaveLength(cloudflareSystems.length);
+    for (const [i, row] of rows.entries()) {
+      const system = cloudflareSystems[i]!;
+      expect(within(row).getAllByText("used")).toHaveLength(system.parts.length);
+      expect(within(row).getAllByRole("cell")).toHaveLength(cloudflareParts.length);
       expect(within(row).getByRole("link", { name: "Code" })).toHaveAttribute("href", system.repo);
+      if (system.live) expect(hostOf(system.live)).not.toMatch(/dashboard|admin/);
     }
-    expect(JSON.stringify(cloudflareSystems)).not.toMatch(
-      /mission.?control|writer.?control|link.?forge|backlink|social-growth|webmarketingbooks|poreia/i,
-    );
+  });
+});
+
+describe("Public code", () => {
+  it("draws one block for each repository and filters the list under it", () => {
+    const { container } = render(<CodeArchive />);
+    expect(container.querySelectorAll(".skyline-months a")).toHaveLength(repos.length);
+    const list = () => container.querySelectorAll(".repo-list:not(.build-list) li").length;
+    expect(list()).toBe(12);
+    fireEvent.click(screen.getByRole("button", { name: `Show all ${repos.length} repositories` }));
+    expect(list()).toBe(repos.length);
+    const versions = repos.filter((repo) => repo.kind === "version").length;
+    fireEvent.click(screen.getByRole("button", { name: `Other versions ${versions}` }));
+    expect(list()).toBe(versions);
+    expect(container.querySelectorAll(".skyline-months a[data-off=false]")).toHaveLength(versions);
+    fireEvent.click(screen.getByRole("button", { name: `Other versions ${versions}` }));
+    fireEvent.change(screen.getByRole("searchbox"), { target: { value: "no such code" } });
+    expect(screen.getByText(/No repository matches/)).toBeInTheDocument();
   });
 
-  it("draws one square per record and links every group to its list", () => {
+  it("gives every kind of repository a share and keeps the builds in one list", () => {
     const { container } = render(<CodeArchive />);
-    expect(container.querySelectorAll('[data-kind="pages"] .squares a')).toHaveLength(
-      pagesProjects.length,
-    );
-    expect(container.querySelectorAll('[data-kind="github"] .squares a')).toHaveLength(
-      repos.length,
-    );
-    const lists = screen.getAllByRole("link", { name: /^See the list/ });
-    expect(
-      lists.map((a) => new URL(a.getAttribute("href")!, "https://x.test").searchParams),
-    ).toEqual([
-      ...pagesClusters.map((group) => new URLSearchParams({ track: "pages", group })),
-      ...repoClusters.map((group) => new URLSearchParams({ track: "github", group })),
-    ]);
+    for (const { kind } of repoKinds) expect(repos.some((repo) => repo.kind === kind)).toBe(true);
+    expect(container.querySelectorAll(".build-list li")).toHaveLength(builds.length);
   });
 });

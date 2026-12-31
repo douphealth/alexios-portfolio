@@ -1,13 +1,14 @@
+import { builds, repos } from "./inventory";
 import { appsOnSite, cloudflareSystems, mainSites, recentProjects } from "./portfolio";
-import { pagesProjects, repos } from "./inventory";
 
 const hosts = mainSites.filter((site) => appsOnSite(site.url).length > 0).length;
+const forks = repos.filter((repo) => repo.kind === "fork").length;
 
-export type KindId = "websites" | "apps" | "workers" | "pages" | "github";
+export type KindId = "websites" | "apps" | "workers" | "github" | "pages";
 
 /**
  * The five kinds of project. This is the only place that sets their order, name and count;
- * the hero, the map, the sections, the menu and the project list all read it.
+ * the first screen, the map, the sections, the menu and the project list all read it.
  */
 export const kinds: {
   id: KindId;
@@ -25,7 +26,7 @@ export const kinds: {
     count: mainSites.length,
     hash: "websites",
     short: "On their own domains",
-    blurb: `Sites I publish on their own domains. ${hosts} of them also host apps.`,
+    blurb: `I write, design and run all of them. ${hosts} also have apps of their own.`,
   },
   {
     id: "apps",
@@ -34,7 +35,7 @@ export const kinds: {
     count: recentProjects.length,
     hash: "latest",
     short: "Open and use them now",
-    blurb: "Small web apps that each help with one job. All of them are live.",
+    blurb: "Each one answers a single question. All of them are live.",
   },
   {
     id: "workers",
@@ -44,16 +45,7 @@ export const kinds: {
     hash: "infrastructure",
     short: "Workers and functions",
     blurb:
-      "Projects that run their own code on Cloudflare, and which parts each one uses. Each entry comes from the project’s public code.",
-  },
-  {
-    id: "pages",
-    label: "Pages builds",
-    one: "Pages build",
-    count: pagesProjects.length,
-    hash: "code",
-    short: "On pages.dev addresses",
-    blurb: "Builds on Cloudflare Pages, including previews and earlier versions.",
+      "Projects that run their own code on Cloudflare, and the parts each one is made of. You can check every part in the public code.",
   },
   {
     id: "github",
@@ -62,7 +54,16 @@ export const kinds: {
     count: repos.length,
     hash: "code",
     short: "Public code on GitHub",
-    blurb: "Public code on GitHub, across two accounts.",
+    blurb: `A year of public code. One block is one repository, standing on the month it began. ${forks} of them are forks.`,
+  },
+  {
+    id: "pages",
+    label: "Pages builds",
+    one: "Pages build",
+    count: builds.length,
+    hash: "builds",
+    short: "On pages.dev addresses",
+    blurb: "Everything that opens on a pages.dev address, earlier versions included.",
   },
 ];
 

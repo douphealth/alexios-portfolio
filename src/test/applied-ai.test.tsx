@@ -1,8 +1,8 @@
 import type { ReactNode } from "react";
 import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { AiIntro, PromptLab, Work } from "@/components/site/AiShowcase";
-import { caseStudies, heroLayers, promptSamples } from "@/data/portfolio";
+import { PromptLab, Work } from "@/components/site/AiShowcase";
+import { caseStudies, promptSamples } from "@/data/portfolio";
 import { scorePrompt, RUBRIC } from "@/lib/promptScore";
 import { preflight } from "@/lib/preflight";
 
@@ -21,27 +21,17 @@ vi.mock("@tanstack/react-router", () => ({
 afterEach(cleanup);
 
 describe("Applied AI portfolio", () => {
-  it("explains all three layers and links each new case study to the right product", () => {
-    render(
-      <>
-        <AiIntro />
-        <Work />
-      </>,
-    );
-    for (const { title, copy } of heroLayers) {
-      const button = screen.getByRole("button", { name: title });
-      fireEvent.click(button);
-      expect(button).toHaveAttribute("aria-pressed", "true");
-      expect(screen.getByText(copy)).toBeInTheDocument();
-    }
+  it("links each case study to its page and to the right product", () => {
+    render(<Work />);
     const cards = screen.getAllByRole("article");
-    expect(cards).toHaveLength(3);
+    expect(cards).toHaveLength(caseStudies.length);
     for (const [i, card] of cards.entries()) {
       const project = caseStudies[i]!;
       const links = within(card).getAllByRole("link");
       expect(links[0]).toHaveAttribute("href", "/work/" + project.slug);
-      expect(links[2]).toHaveAttribute("href", project.live);
-      expect(project.proof?.url).toContain(project.repo + "/blob/");
+      if (project.live) expect(links[2]).toHaveAttribute("href", project.live);
+      else expect(links).toHaveLength(2);
+      if (project.proof) expect(project.proof.url).toContain(project.repo + "/blob/");
     }
   });
   it("matches the scoring report and does not treat the substring in 'specific' as a condition", () => {

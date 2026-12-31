@@ -1,23 +1,28 @@
-import { useMemo, useState } from "react";
+import { useMemo, useState, type CSSProperties } from "react";
 import { Link } from "@tanstack/react-router";
 import { ArrowRight, ArrowUpRight, ChevronDown, X } from "lucide-react";
-import { appsOnSite, mainSites } from "@/data/portfolio";
 import { connectedTo, projectMap, ROW, type MapNode } from "@/data/map";
+import { allSites, byName } from "@/data/network";
+import { appsOnSite, cloudflareParts, mainSites } from "@/data/portfolio";
+import type { OpenLink } from "@/lib/openLink";
+import { partIcons } from "./CloudflareSystems";
 import { KindIcon } from "./Kind";
+import { ProjectPicture } from "./ProjectPicture";
 
 /** Left edge and width of each column, in percent of the map. */
 const COLUMNS = [
-  { x: 0, w: 24 },
-  { x: 31, w: 18 },
-  { x: 56, w: 18 },
-  { x: 81, w: 19 },
+  { x: 0, w: 22.5 },
+  { x: 28, w: 21 },
+  { x: 55, w: 18 },
+  { x: 79.5, w: 20.5 },
 ] as const;
-const PAD = 8;
+const PAD = 12;
 const { nodes, links, labels, rows } = projectMap;
 const height = rows * ROW + PAD * 2;
 const middle = (row: number) => PAD + (row + 0.5) * ROW;
 const hosts = mainSites.filter((site) => appsOnSite(site.url).length > 0);
 const byId = new Map(nodes.map((n) => [n.id, n]));
+const hue = (value: number) => ({ "--hue": value }) as CSSProperties;
 
 function linePath(from: MapNode, to: MapNode) {
   const [a, b] = [middle(from.row), middle(to.row)];
@@ -41,7 +46,7 @@ const lenses = [
   { id: "study", label: "Has a case study", test: (n: MapNode) => n.study },
 ] as const;
 
-export function ProjectMap() {
+export function ProjectMap({ link }: { link: OpenLink }) {
   const [lens, setLens] = useState<(typeof lenses)[number]["id"]>("all");
   const [picked, setPicked] = useState<string | null>(null);
   const [hovered, setHovered] = useState<string | null>(null);
@@ -54,7 +59,7 @@ export function ProjectMap() {
   const shown = byId.get(active ?? "");
 
   return (
-    <section id="ecosystem" aria-labelledby="map-title" className="map-zone section-pad">
+    <section id="ecosystem" aria-labelledby="map-title" className="map-zone">
       <div className="wrap">
         <div className="map-head">
           <div>
@@ -64,7 +69,7 @@ export function ProjectMap() {
               Cloudflare code that runs behind a project.
             </p>
             <p className="map-narrow">
-              {hosts.length} of my websites also host apps. Open one to see which.
+              {hosts.length} of my websites also have apps of their own. Open one to see them.
             </p>
           </div>
           <div className="segmented" role="group" aria-label="Highlight projects">
@@ -86,34 +91,43 @@ export function ProjectMap() {
         </div>
 
         <div className="map-desktop">
-          <div id="map-detail" className="map-detail" aria-live="polite">
+          <div
+            id="map-detail"
+            className="map-detail"
+            aria-live="polite"
+            data-empty={!shown}
+            style={hue(shown?.hue ?? 0)}
+          >
             {shown ? (
               <Detail node={shown} pinned={picked === shown.id} close={() => setPicked(null)} />
             ) : (
-              <p className="map-hint">
-                Point at a project to follow its lines and read what it does. Select it to keep it
-                open.
-              </p>
+              <>
+                <p className="map-hint">
+                  Point at a project to follow its lines and read what it does. Select it to keep it
+                  open.
+                </p>
+                <ul className="map-key" aria-label="Cloudflare parts">
+                  {cloudflareParts.map(({ id, note }) => {
+                    const Icon = partIcons[id];
+                    return (
+                      <li key={id}>
+                        <Icon size={16} aria-hidden="true" /> <b>{id}</b>{" "}
+                        {note.replace(/^[A-Z](?=[a-z])/, (letter) => letter.toLowerCase())}
+                      </li>
+                    );
+                  })}
+                </ul>
+              </>
             )}
           </div>
           <div className="map-columns" aria-hidden="true">
-            {(
-              [
-                ["websites", "Websites"],
-                ["apps", "Apps on those websites"],
-                ["workers", "Cloudflare systems"],
-                ["apps", "Apps on their own"],
-              ] as const
-            ).map(([kind, title], i) => (
-              <span
-                key={title}
-                data-kind={kind}
-                style={{ left: COLUMNS[i]!.x + "%", width: COLUMNS[i]!.w + "%" }}
-              >
-                <i />
-                {title}
-              </span>
-            ))}
+            {["Websites", "Apps on those websites", "Cloudflare systems", "Apps on their own"].map(
+              (title, i) => (
+                <span key={title} style={{ left: COLUMNS[i]!.x + "%", width: COLUMNS[i]!.w + "%" }}>
+                  {title}
+                </span>
+              ),
+            )}
           </div>
           <div
             className="map-canvas"
@@ -128,7 +142,7 @@ export function ProjectMap() {
                   <path
                     key={from + to}
                     d={linePath(source, byId.get(to)!)}
-                    data-kind={source.kind}
+                    style={hue(source.hue)}
                     data-on={Boolean(active && lit?.has(from) && lit.has(to))}
                   />
                 );
@@ -157,6 +171,7 @@ export function ProjectMap() {
                 aria-pressed={picked === node.id}
                 aria-controls="map-detail"
                 style={{
+                  ...hue(node.hue),
                   left: COLUMNS[node.column]!.x + "%",
                   width: COLUMNS[node.column]!.w + "%",
                   top: middle(node.row),
@@ -167,14 +182,25 @@ export function ProjectMap() {
                   setHovered(null);
                 }}
               >
+                {node.item && !node.parts && (
+                  <ProjectPicture item={node.item} decorative sizes="80px" />
+                )}
                 <span>{node.name}</span>
-                {node.parts && <small>{node.parts.join(" + ")}</small>}
+                {node.parts && (
+                  <small>
+                    {node.parts.map((part) => {
+                      const Icon = partIcons[part];
+                      return <Icon key={part} size={14} aria-label={part} />;
+                    })}
+                    {node.parts.length === 1 ? node.parts[0] : `${node.parts.length} parts`}
+                  </small>
+                )}
               </button>
             ))}
           </div>
         </div>
 
-        <SiteTree />
+        <SiteTree link={link} />
       </div>
     </section>
   );
@@ -183,67 +209,75 @@ export function ProjectMap() {
 function Detail({ node, pinned, close }: { node: MapNode; pinned: boolean; close: () => void }) {
   return (
     <>
-      <KindIcon kind={node.kind} />
+      {node.item ? (
+        <ProjectPicture item={node.item} decorative eager sizes="230px" />
+      ) : (
+        <KindIcon kind={node.kind} />
+      )}
       <div>
         <p className="map-detail-name">
           {node.name} <span>{node.note}</span>
         </p>
         <p>{node.blurb}</p>
+        <div className="map-detail-links">
+          {node.url && (
+            <a href={node.url} target="_blank" rel="noreferrer">
+              Open <ArrowUpRight size={15} />
+            </a>
+          )}
+          {node.repo && (
+            <a href={node.repo} target="_blank" rel="noreferrer">
+              Code <ArrowUpRight size={15} />
+            </a>
+          )}
+          {node.study && (
+            <Link to="/work/$slug" params={{ slug: node.study }}>
+              Case study <ArrowRight size={15} />
+            </Link>
+          )}
+        </div>
       </div>
-      <div className="map-detail-links">
-        {node.url && (
-          <a href={node.url} target="_blank" rel="noreferrer">
-            Open <ArrowUpRight size={15} />
-          </a>
-        )}
-        {node.repo && (
-          <a href={node.repo} target="_blank" rel="noreferrer">
-            Code <ArrowUpRight size={15} />
-          </a>
-        )}
-        {node.study && (
-          <Link to="/work/$slug" params={{ slug: node.study }}>
-            Case study <ArrowRight size={15} />
-          </Link>
-        )}
-        {pinned && (
-          <button type="button" className="icon-btn" aria-label="Clear selection" onClick={close}>
-            <X size={16} />
-          </button>
-        )}
-      </div>
+      {pinned && (
+        <button type="button" className="icon-btn" aria-label="Clear selection" onClick={close}>
+          <X size={16} />
+        </button>
+      )}
     </>
   );
 }
 
 /** The same connections for narrow screens, where four columns don’t fit. */
-function SiteTree() {
+function SiteTree({ link }: { link: OpenLink }) {
   return (
     <ul className="map-tree" aria-label="Websites and the apps on their domains">
-      {hosts.map((site) => {
-        const apps = appsOnSite(site.url);
+      {allSites.map((site) => {
+        const apps = appsOnSite(site.url!);
+        if (!apps.length) return null;
         return (
-          <li key={site.url}>
+          <li key={site.id}>
             <details>
               <summary>
-                <KindIcon kind="websites" size={16} />
+                <ProjectPicture item={site} decorative sizes="100px" />
                 <span>
                   <b>{site.name}</b>
-                  <small>{site.discipline}</small>
+                  <small>
+                    {apps.length} {apps.length === 1 ? "app" : "apps"}
+                  </small>
                 </span>
-                <em>
-                  {apps.length} {apps.length === 1 ? "app" : "apps"}
-                </em>
-                <ChevronDown size={17} />
+                <ChevronDown size={20} aria-hidden="true" />
               </summary>
               <ul>
-                {apps.map((app) => (
-                  <li key={app.url}>
-                    <a href={app.url} target="_blank" rel="noreferrer">
-                      {app.name} <small>{app.discipline}</small>
-                    </a>
-                  </li>
-                ))}
+                {apps.map((app) => {
+                  const item = byName(app.name);
+                  return (
+                    <li key={app.url}>
+                      <a {...link(item)}>
+                        <ProjectPicture item={item} decorative sizes="42vw" />
+                        <b>{app.name}</b>
+                      </a>
+                    </li>
+                  );
+                })}
               </ul>
             </details>
           </li>
