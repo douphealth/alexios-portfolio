@@ -5,15 +5,17 @@ import {
   ArrowUpRight,
   Check,
   ChevronDown,
-  Github,
+  Cloud,
   Play,
   RotateCcw,
   X,
 } from "lucide-react";
 import { Link } from "@tanstack/react-router";
-import { caseStudies, heroLayers, promptSamples, GITHUB_URL } from "@/data/portfolio";
+import { caseStudies, cloudflareSystems, heroLayers, promptSamples } from "@/data/portfolio";
+import { kinds } from "@/data/kinds";
 import { scorePrompt, RUBRIC } from "@/lib/promptScore";
 import { CaseArt } from "./Illustrations";
+import { KindIcon } from "./Kind";
 import portrait from "@/assets/alexios-portrait.webp";
 
 export function AiIntro() {
@@ -40,8 +42,8 @@ export function AiIntro() {
             it checked and what still needs your judgment.
           </p>
           <div className="actions">
-            <a href="#work" className="btn hot">
-              Explore my work <ArrowDown size={17} />
+            <a href="#ecosystem" className="btn hot">
+              See all my projects <ArrowDown size={17} />
             </a>
             <a href="#prompt-lab" className="btn quiet">
               <Play size={14} fill="currentColor" /> Try the prompt lab
@@ -84,6 +86,22 @@ export function AiIntro() {
           </div>
         </div>
       </div>
+
+      <nav className="wrap kind-index" aria-label="Kinds of project">
+        <ul>
+          {kinds.map((k) => (
+            <li key={k.id} data-kind={k.id}>
+              <a href={"#" + k.hash}>
+                <KindIcon kind={k.id} />
+                <strong>{k.count}</strong>
+                <span>
+                  {k.label} <small>{k.short}</small>
+                </span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
     </section>
   );
 }
@@ -93,12 +111,12 @@ export function Work() {
     <section id="work" aria-labelledby="work-heading" className="work-section wrap section-pad">
       <div className="section-lead">
         <div>
-          <p className="small-label">Selected projects</p>
-          <h2 id="work-heading">AI in practice</h2>
+          <h2 id="work-heading">Case studies</h2>
+          <p>
+            Five projects explained: the problem, what I built, and what the code does and doesn’t
+            prove. The drawings are illustrations; 91 is PromptGrade’s score for its sample prompt.
+          </p>
         </div>
-        <Link to="/projects" className="text-link">
-          Browse the atlas <ArrowUpRight size={16} />
-        </Link>
       </div>
       <div className="ai-deck">
         {caseStudies.slice(0, 3).map((c) => (
@@ -108,7 +126,7 @@ export function Work() {
                 <CaseArt slug={c.slug} steps={c.steps} />
               </div>
               <div className="case-body">
-                <p className="case-topic">{c.kicker}</p>
+                <p className="case-kicker">{c.kicker}</p>
                 <h3>
                   {c.name}
                   <ArrowUpRight size={22} />
@@ -117,45 +135,165 @@ export function Work() {
               </div>
             </Link>
             <div className="case-actions">
-              <Link
-                to="/work/$slug"
-                params={{ slug: c.slug }}
-                aria-label={"Read the " + c.name + " case study"}
-              >
+              <Link to="/work/$slug" params={{ slug: c.slug }} aria-label={"Case study: " + c.name}>
                 Case study <ArrowRight size={15} />
               </Link>
-              <a href={c.live} rel="noreferrer" target="_blank" aria-label={"Open " + c.name}>
+              <a
+                href={c.live}
+                rel="noreferrer"
+                target="_blank"
+                aria-label={"Open project: " + c.name}
+              >
                 Open project <ArrowUpRight size={15} />
               </a>
             </div>
           </article>
         ))}
       </div>
+      <div className="systems">
+        {caseStudies.slice(3).map((c) => {
+          const system = cloudflareSystems.find((s) => s.caseStudy === c.slug);
+          return (
+            <Link key={c.slug} to="/work/$slug" params={{ slug: c.slug }} className="system-row">
+              <div>
+                <h3>{c.name}</h3>
+                {system && (
+                  <span className="system-parts">
+                    <Cloud size={14} aria-hidden="true" /> {system.parts.join(", ")}
+                  </span>
+                )}
+              </div>
+              <p>{c.built}</p>
+              <ArrowUpRight size={20} />
+            </Link>
+          );
+        })}
+      </div>
     </section>
   );
 }
 
-export function MoreWork() {
+const RADAR_SHORT: Record<string, string> = {
+  clarity: "Clarity",
+  structure: "Structure",
+  specificity: "Specific",
+  tokenEfficiency: "Tokens",
+  reasoning: "Reason",
+  outputControl: "Output",
+  edgeCases: "Guards",
+  reusability: "Reuse",
+};
+
+function PromptRadar({
+  dimensions,
+  activeKey,
+  empty,
+  onSelect,
+}: {
+  dimensions: ReturnType<typeof scorePrompt>["dimensions"];
+  activeKey: string;
+  empty: boolean;
+  onSelect: (key: string) => void;
+}) {
+  const cx = 110;
+  const cy = 110;
+  const maxR = 72;
+  const count = dimensions.length;
+
+  const pointAt = (index: number, ratio: number) => {
+    const angle = (Math.PI * 2 * index) / count - Math.PI / 2;
+    return {
+      x: cx + Math.cos(angle) * maxR * ratio,
+      y: cy + Math.sin(angle) * maxR * ratio,
+    };
+  };
+
+  const polygonPoints = dimensions
+    .map((d, i) => {
+      const p = pointAt(i, empty ? 0.04 : Math.max(d.score, 6) / 100);
+      return `${p.x.toFixed(1)},${p.y.toFixed(1)}`;
+    })
+    .join(" ");
+
   return (
-    <section aria-labelledby="systems-heading" className="wrap systems section-pad">
-      <div className="section-lead">
-        <div>
-          <p className="small-label">Engineering notes</p>
-          <h2 id="systems-heading">Behind the products</h2>
-        </div>
-        <a className="text-link" href={GITHUB_URL} target="_blank" rel="noreferrer">
-          <Github size={17} /> Public code <ArrowUpRight size={15} />
-        </a>
-      </div>
-      {caseStudies.slice(3).map((c) => (
-        <Link key={c.slug} to="/work/$slug" params={{ slug: c.slug }} className="system-row">
-          <span>{c.index}</span>
-          <h3>{c.name}</h3>
-          <p>{c.built}</p>
-          <ArrowUpRight size={20} />
-        </Link>
-      ))}
-    </section>
+    <svg
+      viewBox="-14 0 248 220"
+      className="prompt-radar"
+      role="img"
+      aria-label="Your prompt’s eight scores drawn as a radar chart. The same scores are listed below."
+    >
+      {[0.25, 0.5, 0.75, 1].map((ring) => {
+        const pts = dimensions
+          .map((_, i) => {
+            const p = pointAt(i, ring);
+            return `${p.x.toFixed(1)},${p.y.toFixed(1)}`;
+          })
+          .join(" ");
+        return (
+          <polygon
+            key={ring}
+            points={pts}
+            fill="none"
+            stroke="var(--ap-lab-border)"
+            strokeWidth={ring === 1 ? 1.2 : 0.9}
+          />
+        );
+      })}
+      {dimensions.map((d, i) => {
+        const outer = pointAt(i, 1);
+        const label = pointAt(i, 1.27);
+        const active = d.key === activeKey;
+        return (
+          <g key={d.key}>
+            <line
+              x1={cx}
+              y1={cy}
+              x2={outer.x}
+              y2={outer.y}
+              stroke={active ? "var(--ap-orange)" : "var(--ap-lab-border)"}
+              strokeWidth={active ? 1.4 : 0.9}
+            />
+            <text
+              x={label.x}
+              y={label.y + 3}
+              textAnchor="middle"
+              fontSize="10.5"
+              fill={active ? "var(--ap-orange)" : "var(--ap-lab-muted)"}
+              fontWeight={active ? 700 : 500}
+              style={{ cursor: "pointer" }}
+              onClick={() => onSelect(d.key)}
+            >
+              {RADAR_SHORT[d.key] ?? d.label.slice(0, 6)}
+            </text>
+          </g>
+        );
+      })}
+      <polygon
+        points={polygonPoints}
+        fill="var(--ap-orange)"
+        fillOpacity={empty ? 0.08 : 0.22}
+        stroke="var(--ap-orange)"
+        strokeWidth="2"
+        strokeLinejoin="round"
+      />
+      {dimensions.map((d, i) => {
+        const p = pointAt(i, empty ? 0.04 : Math.max(d.score, 6) / 100);
+        const active = d.key === activeKey;
+        return (
+          <circle
+            key={d.key}
+            cx={p.x}
+            cy={p.y}
+            r={active ? 4.5 : 3}
+            fill={active ? "var(--ap-orange)" : "var(--ap-lab-card)"}
+            stroke="var(--ap-orange)"
+            strokeWidth="1.6"
+            style={{ cursor: "pointer" }}
+            onClick={() => onSelect(d.key)}
+          />
+        );
+      })}
+    </svg>
   );
 }
 
@@ -172,7 +310,6 @@ export function PromptLab() {
       <div className="wrap">
         <div className="section-lead">
           <div>
-            <p className="small-label">Interactive demo / PromptGrade</p>
             <h2 id="lab-heading">Put a prompt to the test</h2>
           </div>
           <a
@@ -239,15 +376,23 @@ export function PromptLab() {
             </p>
           </div>
           <div className="lab-report">
-            <div className="score-head">
+            <div className="score-head score-head-radar">
               <div>
-                <span className="case-topic">Structure score</span>
+                <span className="score-label">Structure score</span>
                 <p aria-live="polite" aria-atomic="true">
                   {empty ? "—" : result.overallScore}
                   <small> / 100</small>
                 </p>
+                <span className="score-subnote">
+                  Choose a dimension to inspect the scoring rules.
+                </span>
               </div>
-              <p>Choose a dimension to inspect the scoring rules.</p>
+              <PromptRadar
+                dimensions={result.dimensions}
+                activeKey={detail}
+                empty={empty}
+                onSelect={setDetail}
+              />
             </div>
             <div className="dimensions" role="group" aria-label="Inspect scoring dimensions">
               {result.dimensions.map((d) => (

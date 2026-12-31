@@ -14,7 +14,7 @@ describe("Website collection", () => {
         "href",
         site.url,
       );
-      fireEvent.click(screen.getByRole("button", { name: `Preview ${site.name}` }));
+      fireEvent.click(screen.getByRole("button", { name: new RegExp(`^Preview ${site.name}`) }));
       const preview = within(screen.getByRole("article", { name: `${site.name} preview` }));
       expect(preview.getByRole("heading")).toHaveTextContent(site.name);
       expect(preview.getByRole("link", { name: site.action.label })).toHaveAttribute(

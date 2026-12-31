@@ -1,5 +1,5 @@
 import { lazy, Suspense, useEffect, useRef, useState } from "react";
-import { Link } from "@tanstack/react-router";
+import { Link, useRouterState } from "@tanstack/react-router";
 import { ArrowUpRight, Menu, Search, X } from "lucide-react";
 import { ThemeToggle } from "./ThemeToggle";
 const CommandPalette = lazy(() =>
@@ -7,18 +7,43 @@ const CommandPalette = lazy(() =>
 );
 
 const nav = [
-  ["Work", "work"],
-  ["Prompt lab", "prompt-lab"],
+  ["Map", "ecosystem"],
+  ["Case studies", "work"],
   ["Websites", "websites"],
   ["Apps", "latest"],
-  ["About", "about"],
+  ["Cloudflare", "infrastructure"],
+  ["Code", "code"],
 ] as const;
+
+/** The home page section now under the header, so the menu can show where you are. */
+function useCurrentSection() {
+  const path = useRouterState({ select: (s) => s.location.pathname });
+  const [current, setCurrent] = useState<string | null>(null);
+  useEffect(() => {
+    setCurrent(null);
+    if (path !== "/") return;
+    const watch = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries)
+          setCurrent((now) => (e.isIntersecting ? e.target.id : now === e.target.id ? null : now));
+      },
+      { rootMargin: "-30% 0px -69% 0px" },
+    );
+    for (const [, hash] of nav) {
+      const section = document.getElementById(hash);
+      if (section) watch.observe(section);
+    }
+    return () => watch.disconnect();
+  }, [path]);
+  return { path, current };
+}
 
 export function SiteHeader() {
   const search = useRef<HTMLButtonElement>(null);
   const menu = useRef<HTMLButtonElement>(null);
   const [open, setOpen] = useState(false);
   const [expanded, setExpanded] = useState(false);
+  const { path, current } = useCurrentSection();
   useEffect(() => {
     function key(e: KeyboardEvent) {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
@@ -67,7 +92,7 @@ export function SiteHeader() {
             <button
               type="button"
               ref={search}
-              aria-label="Open command palette"
+              aria-label="Search all projects"
               aria-haspopup="dialog"
               className="icon-btn"
               onClick={() => {
@@ -99,11 +124,19 @@ export function SiteHeader() {
             onClick={() => setExpanded(false)}
           >
             {nav.map(([title, hash]) => (
-              <Link key={hash} to="/" hash={hash}>
+              <Link
+                key={hash}
+                to="/"
+                hash={hash}
+                activeOptions={{ includeHash: true }}
+                data-here={current === hash}
+              >
                 {title}
               </Link>
             ))}
-            <Link to="/projects">Project atlas</Link>
+            <Link to="/projects" data-here={path === "/projects"}>
+              All projects
+            </Link>
             <a className="mobile-only" href="/#contact">
               Get in touch <ArrowUpRight size={16} />
             </a>
