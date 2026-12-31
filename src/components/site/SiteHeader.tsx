@@ -1,18 +1,23 @@
 import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { Link } from "@tanstack/react-router";
-import { ArrowUpRight, Menu, Search, X } from "lucide-react";
+import {
+  AppWindow,
+  ArrowUpRight,
+  FolderGit2,
+  Globe,
+  Mail,
+  Menu,
+  Search,
+  Workflow,
+  X,
+} from "lucide-react";
+import { categories } from "@/lib/explore";
 import { ThemeToggle } from "./ThemeToggle";
 const CommandPalette = lazy(() =>
   import("./CommandPalette").then((m) => ({ default: m.CommandPalette })),
 );
 
-const nav = [
-  ["The map", "map"],
-  ["How it works", "logic"],
-  ["Programs", "programs"],
-  ["Case studies", "work"],
-  ["About", "about"],
-] as const;
+const icons = { website: Globe, app: AppWindow, program: Workflow, code: FolderGit2 };
 
 export function SiteHeader() {
   const search = useRef<HTMLButtonElement>(null);
@@ -98,18 +103,44 @@ export function SiteHeader() {
             data-open={expanded}
             onClick={() => setExpanded(false)}
           >
-            {nav.map(([title, hash]) => (
-              <Link key={hash} to="/" hash={hash}>
-                {title}
+            {categories.map((c) => (
+              <Link key={c.type} to="/projects" search={{ type: c.type }}>
+                {c.label} <small>{c.count}</small>
               </Link>
             ))}
-            <Link to="/projects">All projects</Link>
+            <Link to="/" hash="services" className="nav-services">
+              Services
+            </Link>
+            <Link to="/" hash="work" className="menu-only">
+              Case studies
+            </Link>
+            <Link to="/" hash="about" className="menu-only">
+              How I work
+            </Link>
+            <Link to="/try" className="menu-only">
+              Try two tools
+            </Link>
             <a className="mobile-only" href="/#contact">
               Get in touch <ArrowUpRight size={16} />
             </a>
           </nav>
         </div>
       </header>
+      <nav className="quick" aria-label="Categories">
+        {categories.map((c) => {
+          const Icon = icons[c.type];
+          return (
+            <Link key={c.type} to="/projects" search={{ type: c.type }}>
+              <Icon size={21} strokeWidth={1.7} aria-hidden="true" />
+              {c.type === "code" ? "Repos" : c.label}
+            </Link>
+          );
+        })}
+        <Link to="/" hash="contact">
+          <Mail size={21} strokeWidth={1.7} aria-hidden="true" />
+          Contact
+        </Link>
+      </nav>
       {open && (
         <Suspense
           fallback={

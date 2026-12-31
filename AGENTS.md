@@ -30,6 +30,8 @@ use the editor.
 <!-- LOVABLE:END -->
 
 ## Project rules
-- Portfolio content (projects, case studies, contact) lives in `src/data/portfolio.ts`; the public repo/Pages snapshot lives in `src/data/inventory.ts`. Edit data there, not in components — keeps pages consistent.
-- The map on the home page and the /projects gallery read `src/data/network.ts`: who each project is for, what it does, what it gives, and which programs look after which sites. Every app or website there needs a record in `portfolio.ts` first. Figures carry the date they were counted (`COUNTED_ON`).
+- Portfolio content (projects, case studies, contact) lives in `src/data/portfolio.ts`; the public repositories live in `src/data/inventory.ts`, the services in `src/data/services.ts`. Edit data there, not in components — keeps pages consistent.
+- The first screen, the explorer (home page and /projects) and the project panel read `src/data/network.ts`: who each project is for, what it does, what it gives, and which programs look after which sites. Every app or website there needs a record in `portfolio.ts` first. Figures carry the date they were counted (`COUNTED_ON`).
+- The explorer keeps its state in the address (`type`, `topic`, `q`, `sort`, `open`). Search, filters and order live in `src/lib/explore.ts`, the look in `src/explorer.css` and `src/home.css`.
+- `inventory.ts` lists public repositories only, each with a purpose taken from its own description, README or project record. Private and internal tools are never named; the tests check this. Every service in `services.ts` names three projects that show it.
 - Never publish invented metrics, uptime, testimonials or traffic claims; diagrams are labelled illustrative — accuracy is the brand.

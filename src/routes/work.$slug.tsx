@@ -50,7 +50,7 @@ function CaseStudyPage() {
         <Link
           to="/"
           hash="work"
-          className="eyebrow inline-flex items-center gap-2 text-muted-foreground hover:text-foreground"
+          className="inline-flex min-h-11 items-center gap-2 text-muted-foreground hover:text-foreground"
         >
           <ArrowLeft className="size-3" /> All case studies
         </Link>
@@ -111,7 +111,7 @@ function CaseStudyPage() {
                   </a>
                 )}
                 {x.b === s.evidence && s.slug === "promptgrade" && (
-                  <Link to="/" hash="prompt-lab" className="text-link mt-5">
+                  <Link to="/try" hash="prompt-lab" className="text-link mt-5">
                     Try the scoring engine <ArrowUpRight size={16} />
                   </Link>
                 )}

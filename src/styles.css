@@ -8,9 +8,9 @@
 @import "tailwindcss" source(none);
 @source "../src";
 @import "tw-animate-css";
-@import "./studio.css";
 @import "./applied.css";
-@import "./network.css";
+@import "./home.css";
+@import "./explorer.css";
 
 @font-face {
   font-family: "Fraunces";

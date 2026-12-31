@@ -1,11 +1,12 @@
 /**
  * How everything fits together: the websites, the apps made for them and the programs that look after them.
- * Names, addresses and source links come from portfolio.ts. This file adds, for each one, who it is for,
+ * Names, addresses and topics come from portfolio.ts, source links from inventory.ts. This file adds, for each one, who it is for,
  * what it does and what a person leaves with.
  *
  * Figures were counted on the live sites on 30 December 2026 (COUNTED_ON). Count again before changing one.
  */
-import { projects } from "./portfolio";
+import { repos, repoUrl } from "./inventory";
+import { cloudflarePicks, mainSites, projects, recentProjects } from "./portfolio";
 
 export const COUNTED_ON = "30 December 2026";
 
@@ -14,6 +15,8 @@ export type NetworkItem = {
   id: string;
   name: string;
   kind: Kind;
+  /** One of appTopics for an app, one of siteTopics for a website. */
+  topic?: string | undefined;
   subject: string;
   /** Who it is for. */
   who: string;
@@ -28,7 +31,7 @@ export type NetworkItem = {
   shot?: { src: string; alt: string };
 };
 
-type Draft = Omit<NetworkItem, "id" | "name" | "kind" | "url" | "repo" | "caseStudy" | "shot"> & {
+type Draft = Pick<NetworkItem, "subject" | "who" | "does" | "gives" | "built"> & {
   shot: string;
   alt: string;
 };
@@ -39,6 +42,15 @@ const slug = (name: string) =>
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/^-|-$/g, "");
 
+/** The public code that runs this project today, if there is any. */
+const codeOf = (name: string) => {
+  const repo = repos.find((r) => r.kind === "live" && r.item === name);
+  return repo && repoUrl(repo);
+};
+const topicOf = (name: string) =>
+  mainSites.find((s) => s.name === name)?.topic ??
+  [...recentProjects, ...cloudflarePicks].find((a) => a.name === name)?.group;
+
 function make(kind: Kind, name: string, { shot, alt, ...text }: Draft): NetworkItem {
   const record = projects.find((p) => p.name === name);
   if (!record) throw new Error(`${name} is missing from portfolio.ts`);
@@ -46,9 +58,10 @@ function make(kind: Kind, name: string, { shot, alt, ...text }: Draft): NetworkI
     id: slug(name),
     name,
     kind,
+    topic: topicOf(name),
     ...text,
     url: record.url,
-    repo: record.repo,
+    repo: codeOf(name),
     caseStudy: record.caseStudy,
     shot: { src: shot, alt },
   };
@@ -567,8 +580,9 @@ export type Program = NetworkItem & {
   sign: "find" | "read" | "link" | "offer" | "control";
 };
 
-const program = (p: Omit<Program, "id" | "kind" | "who" | "does" | "gives">): Program => ({
+const program = (p: Omit<Program, "id" | "kind" | "who" | "does" | "gives" | "repo">): Program => ({
   ...p,
+  repo: codeOf(p.name),
   id: slug(p.name),
   kind: "Program",
   who: "Me, as the publisher of the sites",
@@ -585,7 +599,6 @@ export const programs: Program[] = [
     decides: "Names the reason a page is missing from search and ranks the repairs.",
     stops: "No page is retired until I approve it.",
     built: "Python, with a private dashboard on Cloudflare",
-    repo: "https://github.com/douphealth/index-engine",
     caseStudy: "index-engine",
     sites: true,
   }),
@@ -634,75 +647,49 @@ export const programs: Program[] = [
 export const allSites = [...families.map((f) => f.site), ...toolSites];
 export const allApps = [...families.flatMap((f) => f.apps), ...groups.flatMap((g) => g.apps)];
 export const everything: NetworkItem[] = [...allSites, ...allApps, ...programs];
+/** Apps in the order of portfolio.ts: newest first. */
+export const newestApps = [...recentProjects, ...cloudflarePicks].map((record) =>
+  allApps.find((item) => item.name === record.name)!,
+);
+export const byId = (id: string | undefined) => everything.find((item) => item.id === id);
 export const byName = (name: string) => everything.find((item) => item.name === name)!;
 
-/** The small version of a picture, 320 × 180, for lists. */
+/** The small version of a picture, 320 × 180. */
 export const thumb = (item: NetworkItem) =>
   item.shot?.src.replace(/^\/(apps|sites)\//, "/thumbs/") ?? "";
+
+const named = (names: string[]) => names.map(byName);
+
+/** Two apps of each topic for the first screen, chosen for how different they look. */
+export const frontApps = named([
+  "Best at What",
+  "Signalroom",
+  "Kind Tide",
+  "FoodScan",
+  "Homeswitch",
+  "Pithami",
+  "Roadmuse",
+  "Borderwise",
+  "Plaka",
+  "Your Year",
+]);
+
+/** Nine for the explorer on the home page. The first one is shown large. */
+export const highlights = named([
+  "Roadmuse",
+  "Mystical Digits",
+  "Best at What",
+  "Homeswitch",
+  "Plantastic Haven",
+  "Offramp",
+  "BorderCover Atlas",
+  "Affiliate Marketing for Success",
+  "Fitness Plan",
+]);
 
 /** Which website an app was made for, if any. */
 export const homeOf = (item: NetworkItem) =>
   families.find((family) => family.apps.includes(item))?.site;
-
-/** One real question, followed from the article to the app to the program behind it. */
-export type Journey = {
-  question: string;
-  site: string;
-  siteText: string;
-  app: string;
-  appText: string;
-  program: string;
-  checks: string[];
-};
-export const journeys: Journey[] = [
-  {
-    question: "Which running shoes should I buy?",
-    site: "GearUpToFit",
-    siteText:
-      "The guides explain what separates one shoe from another. Every reader gets the same page.",
-    app: "Shoe Finder",
-    appText:
-      "Ten questions later, this reader has one pair to try, the reasons and what would change them.",
-    program: "Amazon Engine",
-    checks: [
-      "The link opens the right product",
-      "The product is still sold",
-      "The page says it earns from the link",
-      "Each change can be undone",
-    ],
-  },
-  {
-    question: "Does this plant need water today?",
-    site: "Plantastic Haven",
-    siteText:
-      "The guide says how the plant likes to live. It can’t see the pot, the window or the season.",
-    app: "Topsoil",
-    appText:
-      "It learns how fast that one pot dries, so today’s answer is about today, in this home.",
-    program: "AEO Engine",
-    checks: [
-      "AI crawlers can open the page",
-      "The answer comes near the top",
-      "Links lead somewhere that exists",
-      "Bigger edits wait for me",
-    ],
-  },
-  {
-    question: "What do I do about the mouse in the kitchen?",
-    site: "Mice Gone Guide",
-    siteText:
-      "Thirty guides cover signs, traps, cleaning and gaps. At night, nobody wants to read thirty guides.",
-    app: "Mouse Control Planner",
-    appText: "Seven questions give an order of work: today, this week and after, with the sources.",
-    program: "Index Engine",
-    checks: [
-      "Google and Bing know the page",
-      "If not, the reason has a name",
-      "The repairs are in order of value",
-      "No page is retired without me",
-    ],
-  },
-];
 
 /** How I decide what to build. Each rule names the projects that show it. */
 export const rules: { title: string; text: string; seen: string[] }[] = [
@@ -725,26 +712,6 @@ export const rules: { title: string; text: string; seen: string[] }[] = [
     title: "Ask for as little as possible",
     text: "Where an app can work without an account, it does. What you type stays on your own device.",
     seen: ["Topsoil", "Kind Tide", "ImageAlchemy"],
-  },
-];
-
-/** Where the websites, apps and programs run. */
-export const runs: { place: string; what: string }[] = [
-  {
-    place: "WordPress",
-    what: "Eight content sites, with page designs and tools I wrote for them.",
-  },
-  {
-    place: "Cloudflare",
-    what: "Most of the apps. Each page is sent from a data centre near the visitor.",
-  },
-  {
-    place: "GitHub",
-    what: "The code, its tests, and the timetable that starts the AEO and Amazon engines.",
-  },
-  {
-    place: "My own computer",
-    what: "Index Engine runs from here and reports to its private dashboard.",
   },
 ];
 

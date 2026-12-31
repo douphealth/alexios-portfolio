@@ -1,8 +1,8 @@
 # Alexios Papaioannou’s portfolio
 
-The portfolio opens with three applied AI case studies and a working [PromptGrade lab](https://alexios-portfolio.pages.dev/#prompt-lab). It also includes ten independent websites, a collection of apps by topic, Cloudflare deployments and two engineering case studies.
+Every website, app, program and public repository by Alexios Papaioannou, on one first screen and in one explorer, together with the work he does for clients. Two small tools, a [prompt score](https://alexios-portfolio.pages.dev/try#prompt-lab) and a URL check, run in the browser.
 
-**[Open the portfolio](https://alexios-portfolio.pages.dev/) · [Browse the project atlas](https://alexios-portfolio.pages.dev/projects)**
+**[Open the portfolio](https://alexios-portfolio.pages.dev/) · [Browse every project](https://alexios-portfolio.pages.dev/projects)**
 
 ## Explore the work
 
@@ -21,7 +21,7 @@ The portfolio opens with three applied AI case studies and a working [PromptGrad
 
 ## Apps by topic
 
-The **More from the studio** section shows the six newest apps with a picture of the live app. Visitors can pick a topic, or open the full list.
+The explorer sorts the apps by topic, newest first. Each card opens a panel with the live link, the code and what the app does.
 
 | Topic | Apps |
 | --- | --- |
@@ -50,21 +50,26 @@ bun run build
 
 ## Portfolio data
 
-The featured work, main websites, project descriptions, contact links and case studies live in [portfolio.ts](src/data/portfolio.ts). Each main website has a destination, a reader task and a matching image. Optimized website artwork lives in [public/network](public/network). Historical repository and Pages records live separately in [inventory.ts](src/data/inventory.ts).
+| File | What it holds |
+| --- | --- |
+| [portfolio.ts](src/data/portfolio.ts) | Contact, main websites, apps, topics and case studies |
+| [network.ts](src/data/network.ts) | Who each project is for, what it does and gives, the programs, and the choices for the first screen |
+| [inventory.ts](src/data/inventory.ts) | Public repositories with purpose, language and last update |
+| [services.ts](src/data/services.ts) | What a client can ask for, each with three projects that show it |
 
-To add an app, put it first in `recentProjects` with a topic from `appTopics`, one plain sentence and a picture of the live app in [public/apps](public/apps) (800 × 450 WebP, under 45 KB). The section order, topic counts, search, atlas and structured data follow from that entry. A prepared entry can wait behind a flag such as `SHOW_PITHAMI`.
+To add an app, put it first in `recentProjects` with a topic from `appTopics`, one plain sentence and a picture of the live app in [public/apps](public/apps) (800 × 450 WebP, under 45 KB), then add its record to `network.ts` and its small picture to `thumbs`. Counts, topics, search, the panel and the structured data follow from those entries.
 
-The homepage renders the main website links on the server. Visitors can filter the collection, preview a project, or open its website directly. The searchable atlas is available at **/projects**, and case studies have permanent **/work/** routes.
+The explorer on the home page and at **/projects** keeps its state in the address, for example `/projects?type=app&topic=health-running` or `/projects?q=solar`, so any view can be shared. Its logic is in [explore.ts](src/lib/explore.ts). Case studies have permanent **/work/** addresses.
 
 ## Interactive prompt lab
 
 The [local evaluator](src/lib/promptScore.ts) uses the scoring portion of [PromptGrade v2](https://github.com/douphealth/neural-prompt-coach/blob/1af14baff885dd8eb8fd8f0742a22c5276b4efb6/src/lib/promptAnalyzer.ts). It checks eight structural dimensions without storing or transmitting prompt text. A score describes prompt structure, not the truth of a model response. When updating the rubric, keep the linked [scoring report](https://github.com/douphealth/neural-prompt-coach/blob/1af14baff885dd8eb8fd8f0742a22c5276b4efb6/docs/scoring-consistency.md), examples and [regression tests](src/test/applied-ai.test.tsx) aligned.
 
-## Appearance and website artwork
+## Appearance
 
 Day/night follows the device by default. The sun/moon control saves a visitor’s choice in their browser, and **Use device theme** in the footer restores the default. Site-wide color tokens adapt without a flash or a server request.
 
-The website explorer’s original project illustrations are in [public/network/studio](public/network/studio). Keep thumbnail, medium and large images separate so the page only requests the size it needs. Illustrations are labelled and don't depict actual product interfaces.
+Pictures of websites and apps are screenshots of the live pages. Private programs have no screenshot; they show a sign and the question they answer.
 
 ## Deployment
 

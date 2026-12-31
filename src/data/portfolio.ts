@@ -26,11 +26,12 @@ export const appTopics = [
   "Money, work & travel",
   "Making & fun",
 ] as const;
+export type AppTopic = (typeof appTopics)[number];
 
 export type App = Project & {
   url: string;
   discipline: string;
-  group: (typeof appTopics)[number];
+  group: AppTopic;
   /** A real picture of the live app: 800 × 450 WebP in public/apps, under 45 KB. */
   shot: { src: string; alt: string };
 };
@@ -437,9 +438,12 @@ export const recentProjects: App[] = [
   },
 ];
 
+/** Topics of the main websites. */
+export const siteTopics = ["Everyday life", "Work & growth", "Creative tools"] as const;
+
 export type MainSite = Project & {
   url: string;
-  topic: "Everyday life" | "Work & growth" | "Creative tools";
+  topic: (typeof siteTopics)[number];
   discipline: string;
   image: string;
   alt: string;
@@ -630,7 +634,7 @@ export const mainSites: MainSite[] = [
   },
 ];
 
-export const cloudflarePicks: Project[] = [
+export const cloudflarePicks: (Project & { group: AppTopic })[] = [
   {
     name: "PromptGrade",
     caseStudy: "promptgrade",
@@ -638,6 +642,7 @@ export const cloudflarePicks: Project[] = [
     repo: "https://github.com/douphealth/neural-prompt-coach",
     category: "AI products",
     discipline: "Prompt design",
+    group: "AI & software",
     blurb:
       "Paste a prompt to inspect its structure, review a score and compare a suggested rewrite.",
   },
@@ -647,6 +652,7 @@ export const cloudflarePicks: Project[] = [
     repo: "https://github.com/douphealth/grow-stack-engine-945df4aa",
     category: "Decision tools",
     discipline: "Daily planning",
+    group: "Money, work & travel",
     blurb: "Use a guided self-assessment to turn a personal growth goal into a daily plan.",
   },
   {
@@ -656,6 +662,7 @@ export const cloudflarePicks: Project[] = [
     repo: "https://github.com/douphealth/quiz-forge-ai-pro",
     category: "AI products",
     discipline: "Publishing tools",
+    group: "AI & software",
     blurb: "Turn WordPress content into a quiz and export embeddable HTML for a website.",
   },
   {
@@ -663,6 +670,7 @@ export const cloudflarePicks: Project[] = [
     url: "https://borderwise.online/",
     category: "Decision tools",
     discipline: "Travel research",
+    group: "Money, work & travel",
     blurb:
       "Compare rental-car border rules, required documents and published fees before planning a route.",
   },
@@ -823,22 +831,6 @@ export const caseStudies: CaseStudy[] = [
     live: "https://food-scan.gearuptofit.com/",
   },
 ];
-
-/** The three layers in the picture on the first screen. The counts come from network.ts. */
-export const heroLayers = [
-  {
-    title: "Websites",
-    copy: "answer the questions people type into a search box: running, dogs, plants, mice, prompts.",
-  },
-  {
-    title: "Apps",
-    copy: "take over when the answer depends on you: your feet, your plant, your suitcase.",
-  },
-  {
-    title: "Programs",
-    copy: "check the sites every day, repair the small things and bring me the decisions.",
-  },
-] as const;
 
 export const promptSamples = [
   { label: "First draft", text: "Write a blog post about marketing" },
