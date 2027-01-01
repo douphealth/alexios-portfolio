@@ -422,7 +422,7 @@ export const recentProjects: App[] = [
     discipline: "Publishing tools",
     group: "AI & software",
     blurb:
-      "Turn WordPress content into a quiz and export embeddable HTML for a website. Paused for now: the page opens, but it cannot draft new quizzes.",
+      "Turn an article into a quiz with free AI, review it, then publish it under a link or export embeddable HTML for a website.",
     shot: { src: "/apps/quizforge-ai.webp", alt: "QuizForge AI asking for an article address" },
   },
   {
@@ -747,22 +747,22 @@ export const caseStudies: CaseStudy[] = [
     problem:
       "Turning a finished article into a quiz meant copying text between a CMS, an AI tool and an editor.",
     built:
-      "A WordPress import, model-assisted drafting and a separate review and HTML export flow.",
+      "An article import, model-assisted drafting with a second check, and a separate review and HTML export flow.",
     steps: ["Import", "Generate", "Review"],
     why: "The hard part is not writing four choices. It is keeping each answer attached to the source material while giving an editor a chance to catch a plausible but incorrect question.",
     implementation:
-      "A WordPress proxy retrieves the article. An edge function passes the selected content and quiz settings to a model through OpenRouter. Questions return as structured data. Saving the quiz and exporting embeddable HTML are separate operations, so the draft can be checked before publication.",
+      "The server reads the article, through the WordPress REST API where there is one. A model on Cloudflare Workers AI drafts more questions than were asked for. A second call answers every question from the article without seeing which answer is marked, and questions where the two disagree are dropped. Saving, publishing and exporting are separate steps, so the draft can be reviewed first.",
     evidence:
-      "The generation code specifies question types, answer formats and explanations. Its validation handles the shape of the response. A well-formed response can still be factually wrong, so I keep editorial review in the workflow.",
+      "In a trial with seven deliberately wrong and seven right answers, run twice, the check let none of the wrong ones through and dropped none of the right ones. That is a small sample, and a question can still be poorly chosen, so editorial review stays in the workflow.",
     measurement:
       "Review a sample against the source, classify wrong answers separately from formatting errors and record how often an editor has to rewrite a question. Those failure modes need different fixes.",
     repo: "https://github.com/douphealth/quiz-forge-ai-pro",
     live: "https://quiz-forge-ai-pro.pages.dev/",
     proof: {
-      url: "https://github.com/douphealth/quiz-forge-ai-pro/blob/7d3dd0e1eb7248f31effefa22e61e645cb78cbfb/supabase/functions/gemini-analyze/index.ts",
+      url: "https://github.com/douphealth/quiz-forge-ai-pro/blob/dc78751855c253de05a1ea4a09914a5b2b7a74ea/src/shared/quiz.ts",
       label: "Generation pipeline",
     },
-    technologies: ["WordPress REST", "Edge functions", "OpenRouter"],
+    technologies: ["WordPress REST", "Workers AI", "Durable Objects"],
   },
   {
     slug: "openclaw-skills-hub",
