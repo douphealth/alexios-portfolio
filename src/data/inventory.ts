@@ -257,6 +257,15 @@ export const repos: Repo[] = [
     updated: "2026-12-11",
   },
   {
+    name: "form-beauty-studio",
+    kind: "live",
+    item: "ImageAlchemy",
+    purpose: "Compresses and converts images in the browser. Nothing is uploaded.",
+    language: "TypeScript",
+    created: "2026-04-15",
+    updated: "2026-12-10",
+  },
+  {
     name: "daily-table-nutrition",
     kind: "live",
     item: "The Daily Table",
@@ -273,15 +282,6 @@ export const repos: Repo[] = [
     language: "HTML",
     created: "2026-11-17",
     updated: "2026-11-26",
-  },
-  {
-    name: "image-alchemy-pro",
-    kind: "live",
-    item: "ImageAlchemy",
-    purpose: "Compresses and converts images in the browser. Nothing is uploaded.",
-    language: "TypeScript",
-    created: "2026-02-24",
-    updated: "2026-11-19",
   },
   {
     name: "offramp",
@@ -305,7 +305,8 @@ export const repos: Repo[] = [
     name: "quiz-forge-ai-pro",
     kind: "live",
     item: "QuizForge AI",
-    purpose: "Drafts a quiz from WordPress content and exports it as HTML.",
+    purpose:
+      "Drafts a quiz from WordPress content and exports it as HTML. Paused for now: it cannot draft new quizzes.",
     language: "TypeScript",
     created: "2026-03-24",
     updated: "2026-04-03",
@@ -345,7 +346,7 @@ export const repos: Repo[] = [
   {
     name: "affiliatemarketingforsuccess-app",
     kind: "tool",
-    purpose: "A site auditor, topic map and link builder for WordPress, in one app.",
+    purpose: "A demo of a site auditor, topic map and link builder, with example data.",
     language: "TypeScript",
     created: "2026-06-05",
     updated: "2026-06-05",
@@ -432,13 +433,13 @@ export const repos: Repo[] = [
     updated: "2026-12-18",
   },
   {
-    name: "form-beauty-studio",
+    name: "image-alchemy-pro",
     kind: "version",
     item: "ImageAlchemy",
-    purpose: "Another version of ImageAlchemy.",
+    purpose: "An earlier version of ImageAlchemy.",
     language: "TypeScript",
-    created: "2026-04-15",
-    updated: "2026-12-10",
+    created: "2026-02-24",
+    updated: "2026-11-19",
   },
   {
     name: "plantastic-haven-pro",
@@ -1148,7 +1149,7 @@ export const builds: Build[] = [
     name: "Affiliate Marketing for Success App",
     url: "https://affiliatemarketingforsuccess-app.pages.dev/",
     kind: "tool",
-    purpose: "Site auditor, topic map and link builder in one app.",
+    purpose: "Demo of a site auditor, topic map and link builder.",
   },
   {
     name: "AI Image Engine",
