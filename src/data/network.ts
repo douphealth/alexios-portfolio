@@ -560,9 +560,9 @@ export const groups: Group[] = [
       app("QuizForge AI", {
         subject: "Publishing tools",
         who: "Editors who want a quiz from an article",
-        does: "Imports the article and drafts the questions with a model.",
-        gives: "A quiz to review, edit and export. Paused for now: it cannot draft new quizzes.",
-        built: REACT + ", with a Supabase database",
+        does: "Reads the article, drafts the questions with AI and answers each one a second time as a check.",
+        gives: "A quiz to review, edit, publish under a link or export.",
+        built: REACT + ", with its own database on Cloudflare",
         shot: "/apps/quizforge.webp",
         alt: "QuizForge AI turning an article into a quiz",
       }),

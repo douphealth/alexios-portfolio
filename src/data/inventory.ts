@@ -306,7 +306,7 @@ export const repos: Repo[] = [
     kind: "live",
     item: "QuizForge AI",
     purpose:
-      "Drafts a quiz from WordPress content and exports it as HTML. Paused for now: it cannot draft new quizzes.",
+      "Turns an article into a quiz with free AI, checks the answers and exports it as HTML.",
     language: "TypeScript",
     created: "2026-03-24",
     updated: "2026-04-03",
