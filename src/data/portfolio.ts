@@ -421,7 +421,8 @@ export const recentProjects: App[] = [
     category: "AI products",
     discipline: "Publishing tools",
     group: "AI & software",
-    blurb: "Turn WordPress content into a quiz and export embeddable HTML for a website.",
+    blurb:
+      "Turn WordPress content into a quiz and export embeddable HTML for a website. Paused for now: the page opens, but it cannot draft new quizzes.",
     shot: { src: "/apps/quizforge-ai.webp", alt: "QuizForge AI asking for an article address" },
   },
   {
@@ -654,7 +655,7 @@ export const mainSites: MainSite[] = [
       label: "Open the image resizer",
       url: "https://imagealchemy.app/tools/image-resizer",
     },
-    repo: "https://github.com/douphealth/image-alchemy-pro",
+    repo: "https://github.com/douphealth/form-beauty-studio",
     flagship: true,
   },
   {

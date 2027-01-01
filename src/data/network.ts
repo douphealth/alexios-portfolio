@@ -561,7 +561,7 @@ export const groups: Group[] = [
         subject: "Publishing tools",
         who: "Editors who want a quiz from an article",
         does: "Imports the article and drafts the questions with a model.",
-        gives: "A quiz to review, edit and export. A person publishes it.",
+        gives: "A quiz to review, edit and export. Paused for now: it cannot draft new quizzes.",
         built: REACT + ", with a Supabase database",
         shot: "/apps/quizforge.webp",
         alt: "QuizForge AI turning an article into a quiz",
