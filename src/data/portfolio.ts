@@ -602,7 +602,6 @@ export const mainSites: MainSite[] = [
       label: "Explore the calculators",
       url: "https://mysticaldigits.com/numerology-calculators/",
     },
-    repo: "https://github.com/douphealth/mystical-digits",
   },
   {
     name: "Mice Gone Guide",
